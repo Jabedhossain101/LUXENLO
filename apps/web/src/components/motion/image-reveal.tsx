@@ -32,9 +32,9 @@ export function ImageReveal({
   className,
   from = 'bottom',
   delay = 0,
-  duration = 1.4,
-  scaleFrom = 1.22,
-  start = 'top 85%',
+  duration = 1.15,
+  scaleFrom = 1.16,
+  start = 'top 88%',
 }: ImageRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
 

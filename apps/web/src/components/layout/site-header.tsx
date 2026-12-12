@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFavorites } from '../../hooks/use-favorites';
+import { BrandLockup } from './brand-logo';
 import { PortalAccessModal } from './portal-access-modal';
 
 const NAV_LINKS = [
@@ -78,10 +79,10 @@ export function SiteHeader() {
       <header
         data-scrolled={isScrolled ? 'true' : 'false'}
         className={cn(
-          'fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+          'fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
           transparentOverHero
             ? 'border-b border-[#F7F5EF]/15 bg-transparent text-[#F7F5EF]'
-            : 'border-b border-[#14251E]/12 bg-[#F7F5EF]/95 text-[#14251E] shadow-[0_10px_30px_-24px_rgba(16,21,18,0.4)] backdrop-blur-md',
+            : 'border-b border-[#D6BF8B]/20 bg-[#14251E] text-[#F7F5EF] shadow-[0_14px_34px_-22px_rgba(16,21,18,0.65)]',
         )}
       >
         <Container
@@ -93,17 +94,10 @@ export function SiteHeader() {
         >
           <Link
             href="/"
-            className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="group inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4"
             aria-label="Luxenlo Home"
           >
-            <span
-              aria-hidden="true"
-              className={cn(
-                'h-2 w-2 rotate-45 transition-colors duration-300',
-                transparentOverHero ? 'bg-[#D6BF8B]' : 'bg-[#14251E] group-hover:bg-[#C2A66B]',
-              )}
-            />
-            <span className="font-serif text-[26px] font-medium tracking-[0.26em]">LUXENLO</span>
+            <BrandLockup tone="light" size="md" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
@@ -116,13 +110,7 @@ export function SiteHeader() {
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
                     'lux-underline py-1 text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors',
-                    transparentOverHero
-                      ? isActive
-                        ? 'text-[#D6BF8B]'
-                        : 'text-[#F7F5EF]/90 hover:text-[#D6BF8B]'
-                      : isActive
-                        ? 'text-[#14251E]'
-                        : 'text-[#101512]/70 hover:text-[#14251E]',
+                    isActive ? 'text-[#D6BF8B]' : 'text-[#F7F5EF]/92 hover:text-[#D6BF8B]',
                   )}
                 >
                   {link.label}
@@ -135,12 +123,7 @@ export function SiteHeader() {
             {favoritesCount > 0 ? (
               <Link
                 href="/properties"
-                className={cn(
-                  'inline-flex items-center gap-1.5 px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors',
-                  transparentOverHero
-                    ? 'text-[#D6BF8B] hover:text-[#F7F5EF]'
-                    : 'text-[#14251E] hover:text-[#7A6532]',
-                )}
+                className="inline-flex items-center gap-1.5 px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D6BF8B] transition-colors hover:text-[#F7F5EF]"
                 aria-label={`${favoritesCount} saved residences in shortlist`}
                 title="Saved in shortlist"
               >
@@ -152,12 +135,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setPortalOpen(true)}
-              className={cn(
-                'lux-underline px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors',
-                transparentOverHero
-                  ? 'text-[#F7F5EF]/90 hover:text-[#D6BF8B]'
-                  : 'text-[#14251E]/80 hover:text-[#14251E]',
-              )}
+              className="lux-underline px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F7F5EF]/92 transition-colors hover:text-[#D6BF8B]"
             >
               Sign In
             </button>
@@ -165,7 +143,7 @@ export function SiteHeader() {
             <Link
               href="/contact?topic=listing"
               className={buttonVariants({
-                variant: transparentOverHero ? 'secondary' : 'primary',
+                variant: 'secondary',
                 size: 'sm',
               })}
             >
@@ -181,12 +159,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label="Open navigation menu"
-            className={cn(
-              'inline-flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors lg:hidden',
-              transparentOverHero
-                ? 'border-[#F7F5EF]/40 text-[#F7F5EF] hover:border-[#D6BF8B]'
-                : 'border-[#14251E]/25 text-[#14251E] hover:border-[#14251E]',
-            )}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#F7F5EF]/40 text-[#F7F5EF] transition-colors hover:border-[#D6BF8B] lg:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -217,7 +190,14 @@ export function SiteHeader() {
             >
               <div className="space-y-8">
                 <div className="flex items-center justify-between border-b border-[#D6BF8B]/20 pb-5">
-                  <span className="font-serif text-2xl font-medium tracking-[0.26em]">LUXENLO</span>
+                  <Link
+                    href="/"
+                    onClick={closeMobileMenu}
+                    aria-label="Luxenlo Home"
+                    className="group inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    <BrandLockup tone="light" size="sm" />
+                  </Link>
                   <button
                     ref={closeButtonRef}
                     type="button"

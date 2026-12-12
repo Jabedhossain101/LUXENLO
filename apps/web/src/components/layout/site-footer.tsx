@@ -2,6 +2,7 @@ import { PROPERTY_CATEGORIES } from '@luxenlo/types';
 import { Container } from '@luxenlo/ui';
 import Link from 'next/link';
 import { buildPropertiesUrl, CATEGORY_LABELS } from '../../lib/catalog/format';
+import { BrandLockup } from './brand-logo';
 import { NewsletterForm } from './newsletter-form';
 
 export function SiteFooter() {
@@ -13,10 +14,10 @@ export function SiteFooter() {
             <div className="space-y-2.5">
               <Link
                 href="/"
-                className="inline-flex items-center gap-3 font-serif text-3xl font-medium tracking-[0.26em] text-[#F7F5EF]"
+                aria-label="Luxenlo Home"
+                className="group inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-[#D6BF8B]" />
-                LUXENLO
+                <BrandLockup tone="light" size="lg" />
               </Link>
               <p className="type-eyebrow !text-[10px] text-[#D6BF8B]">Beyond Ordinary Living</p>
             </div>

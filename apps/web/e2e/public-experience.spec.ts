@@ -69,9 +69,16 @@ test.describe('Luxenlo Phase 02.1 Public Experience', () => {
 
     const header = page.locator('header').first();
     await expect(header).toHaveAttribute('data-scrolled', 'false');
+    await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(header).toHaveCSS('backdrop-filter', 'none');
 
     await page.evaluate(() => window.scrollTo(0, 320));
     await expect(header).toHaveAttribute('data-scrolled', 'true');
+    await expect(header).toHaveCSS('background-color', 'rgb(20, 37, 30)');
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header).toHaveAttribute('data-scrolled', 'false');
+    await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => window.scrollTo(0, 0));

@@ -34,10 +34,10 @@ const EMPHASIS_PATTERN = /^_(.+)_([.,;:!?]*)$/;
 export const HERO_SLIDES: readonly HeroSlide[] = [
   {
     id: 'dubai-pavilion',
-    imageSrc: '/images/prop-villa-dubai.jpg',
+    imageSrc: '/images/hero-twilight-1.jpg',
     imageAlt:
-      'Contemporary cantilevered limestone waterfront pavilion with illuminated infinity reflection pool at blue hour',
-    objectPosition: 'center 58%',
+      'Contemporary architectural residence in charcoal steel and warm cedar with illuminated double-height glass pavilion at twilight',
+    objectPosition: 'center 42%',
     locationLabel: 'Palm Jumeirah · Dubai',
     residenceName: 'Crescent Limestone Pavilion',
     residenceHref: '/properties/pavilion-palm-crescent-dubai',
@@ -48,10 +48,10 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
   },
   {
     id: 'lake-como-villa',
-    imageSrc: '/images/prop-villa-como.jpg',
+    imageSrc: '/images/hero-twilight-2.jpg',
     imageAlt:
-      'Modernist limestone villa overlooking Lake Como with still infinity pool and cypress trees at golden hour',
-    objectPosition: 'center 52%',
+      'Illuminated Mediterranean stone luxury villa overlooking a glowing turquoise infinity pool under a deep blue-hour twilight sky',
+    objectPosition: 'center 54%',
     locationLabel: 'Bellagio · Lake Como',
     residenceName: 'Villa Serbelloni Horizon',
     residenceHref: '/properties/villa-bellagio-lake-como',
@@ -62,10 +62,10 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
   },
   {
     id: 'monaco-terrace',
-    imageSrc: '/images/prop-waterfront-monaco.jpg',
+    imageSrc: '/images/hero-twilight-3.jpg',
     imageAlt:
-      'Sunlit travertine cliffside terrace with frameless glass balustrades overlooking the Mediterranean at sunset',
-    objectPosition: 'center 55%',
+      'Modernist blue-hour residence featuring a warm illuminated cedar louvered glass atrium and basalt stone courtyard',
+    objectPosition: 'center 46%',
     locationLabel: "Côte d'Azur · Monaco",
     residenceName: 'Terrasses du Cap Waterfront',
     residenceHref: '/properties/residence-cap-ferrat-horizon',
@@ -152,10 +152,12 @@ export function HeroSlider() {
 
     const words = Array.from(textRoot.querySelectorAll('.lux-word'));
     const fadeItems = Array.from(textRoot.querySelectorAll('[data-hero-fade]'));
+    const ctaItems = Array.from(textRoot.querySelectorAll('[data-hero-cta]'));
 
     if (prefersReducedMotion()) {
       markReady(words);
       markReady(fadeItems);
+      markReady(ctaItems);
       if (progressEl) {
         progressEl.style.transform = 'scaleX(1)';
       }
@@ -166,6 +168,7 @@ export function HeroSlider() {
     const ctx = gsap.context(() => {
       markReady(words);
       markReady(fadeItems);
+      markReady(ctaItems);
 
       gsap.fromTo(
         words,
@@ -174,7 +177,7 @@ export function HeroSlider() {
           yPercent: 0,
           autoAlpha: 1,
           duration: 1.05,
-          stagger: 0.06,
+          stagger: 0.065,
           ease: 'power4.out',
           clearProps: 'transform,opacity,visibility',
         },
@@ -182,26 +185,44 @@ export function HeroSlider() {
 
       gsap.fromTo(
         fadeItems,
-        { y: 20, autoAlpha: 0 },
+        { y: 22, autoAlpha: 0 },
         {
           y: 0,
           autoAlpha: 1,
           duration: 0.85,
-          stagger: 0.1,
-          delay: 0.18,
+          stagger: 0.12,
+          delay: 0.16,
           ease: 'power3.out',
           clearProps: 'transform,opacity,visibility',
         },
       );
 
+      if (ctaItems.length > 0) {
+        gsap.fromTo(
+          ctaItems,
+          { y: 22, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.85,
+            stagger: 0.12,
+            delay: 0.34,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility',
+          },
+        );
+      }
+
       if (imageEl) {
         gsap.fromTo(
           imageEl,
-          { scale: 1.08 },
+          { scale: 1.09 },
           {
             scale: 1.0,
             duration: SLIDE_DURATION_MS / 1000,
             ease: 'power1.out',
+            force3D: true,
+            clearProps: 'transform',
           },
         );
       }
@@ -266,17 +287,14 @@ export function HeroSlider() {
                 isActive ? 'z-[1] opacity-100' : 'z-0 opacity-0',
               )}
             >
-              <div
-                ref={isActive ? activeImageRef : undefined}
-                className="relative h-full w-full will-change-transform"
-              >
+              <div ref={isActive ? activeImageRef : undefined} className="relative h-full w-full">
                 <Image
                   src={slide.imageSrc}
                   alt={slide.imageAlt}
                   fill
                   priority={index === 0}
                   sizes="100vw"
-                  quality={82}
+                  quality={95}
                   style={{ objectPosition: slide.objectPosition ?? 'center' }}
                   className="object-cover"
                 />
@@ -285,16 +303,16 @@ export function HeroSlider() {
           );
         })}
 
-        {/* Localized top scrim for transparent navbar legibility */}
+        {/* Minimal top scrim to complement naturally dark twilight skies */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-40 bg-gradient-to-b from-[#101512]/55 via-[#101512]/20 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-32 bg-gradient-to-b from-[#101512]/38 via-[#101512]/10 to-transparent"
         />
 
-        {/* Localized bottom-left scrim behind typography — keeps upper/right architecture bright and readable */}
+        {/* Localized bottom-left scrim behind typography — keeps upper/right architecture bright and sharp */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(18deg,rgba(16,21,18,0.78)_0%,rgba(16,21,18,0.42)_38%,rgba(16,21,18,0.08)_68%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 z-[2] bg-[linear-gradient(20deg,rgba(16,21,18,0.72)_0%,rgba(16,21,18,0.34)_34%,rgba(16,21,18,0.04)_62%,transparent_100%)]"
         />
       </div>
 
@@ -341,13 +359,11 @@ export function HeroSlider() {
               {currentSlide.subtitle}
             </p>
 
-            <div
-              data-hero-fade=""
-              data-motion=""
-              className="flex flex-wrap items-center gap-4 pt-2"
-            >
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/properties"
+                data-hero-cta=""
+                data-motion=""
                 className={buttonVariants({ variant: 'secondary', size: 'lg' })}
               >
                 Explore Collection
@@ -355,6 +371,8 @@ export function HeroSlider() {
               </Link>
               <Link
                 href="/agencies"
+                data-hero-cta=""
+                data-motion=""
                 className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
               >
                 Private Agencies

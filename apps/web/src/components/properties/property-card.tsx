@@ -45,7 +45,7 @@ export function PropertyCard({
           }
           priority={priorityImage}
           quality={82}
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
       <div
@@ -58,7 +58,7 @@ export function PropertyCard({
   return (
     <article
       className={cn(
-        'group relative overflow-hidden rounded-[2px] border border-[#101512]/10 bg-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#14251E]/25 hover:shadow-[var(--lux-shadow-subtle)]',
+        'group relative overflow-hidden rounded-[2px] border border-[#101512]/10 bg-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#D6BF8B]/75 hover:shadow-[var(--lux-shadow-subtle)] motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         isList ? 'grid md:grid-cols-12' : 'flex flex-col',
       )}
     >

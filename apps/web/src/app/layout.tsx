@@ -13,6 +13,7 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '../components/layout/site-footer';
 import { SiteHeader } from '../components/layout/site-header';
 import { MotionProvider } from '../components/motion/motion-provider';
+import { PageTransition } from '../components/motion/page-transition';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -58,8 +59,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </a>
         <MotionProvider>
           <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
+          <main id="main-content" className="flex flex-1 flex-col">
+            <PageTransition>{children}</PageTransition>
           </main>
           <SiteFooter />
         </MotionProvider>
