@@ -288,7 +288,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
               type="button"
               onClick={() => setDrawerOpen(true)}
               className={buttonVariants({
-                variant: 'secondary',
+                variant: 'outline',
                 size: 'sm',
                 className: 'lg:hidden',
               })}
@@ -427,7 +427,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
                     setDrawerOpen(false);
                     router.push('/properties');
                   }}
-                  className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
                 >
                   Clear All
                 </button>

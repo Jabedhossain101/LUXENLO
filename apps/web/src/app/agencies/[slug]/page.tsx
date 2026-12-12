@@ -44,14 +44,14 @@ export default async function AgencyDetailPage({ params }: AgencyDetailPageProps
   const associatedAgents = allAgents.filter((agent) => agency.agentSlugs.includes(agent.slug));
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Agencies', href: '/agencies' },
           { label: agency.name },
         ]}
-        eyebrow={`Demonstration Agency · Est. ${agency.foundedYear}`}
+        eyebrow={`Private Brokerage · Est. ${agency.foundedYear}`}
         title={agency.name}
         subtitle={agency.tagline}
       />

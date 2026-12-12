@@ -5,6 +5,7 @@ export * from './components/container';
 export * from './components/demo-notice';
 export * from './components/divider';
 export * from './components/empty-state';
+export * from './components/icons';
 export * from './components/section-heading';
 export * from './components/surface-card';
 export * from './utils/cn';

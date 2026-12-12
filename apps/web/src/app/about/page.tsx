@@ -30,7 +30,7 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
         eyebrow="Beyond Ordinary Living"
@@ -75,10 +75,7 @@ export default function AboutPage() {
               >
                 Explore Residences
               </Link>
-              <Link
-                href="/pricing"
-                className={buttonVariants({ variant: 'secondary', size: 'md' })}
-              >
+              <Link href="/pricing" className={buttonVariants({ variant: 'outline', size: 'md' })}>
                 Agency Platform Plans
               </Link>
             </div>

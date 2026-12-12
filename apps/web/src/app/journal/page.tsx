@@ -33,12 +33,12 @@ export default async function JournalPage({ searchParams }: JournalPageProps) {
   const articles = await catalogRepository.getJournalArticles(activeCategory);
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Journal' }]}
         eyebrow="Editorial Perspectives"
         title="The Luxenlo Journal"
-        subtitle="Original demonstration essays examining architectural permanence, material honesty, and cross-border real estate craft."
+        subtitle="Essays examining architectural permanence, material honesty, and cross-border real estate craft."
       />
 
       <Container size="wide" className="mt-10 space-y-10">

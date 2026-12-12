@@ -15,7 +15,7 @@ export default async function FaqPage() {
   const groups = await catalogRepository.getFaqGroups();
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
         eyebrow="Platform Clarity"

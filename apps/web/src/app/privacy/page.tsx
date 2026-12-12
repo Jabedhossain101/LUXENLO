@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]}
         eyebrow="Legal & Transparency"

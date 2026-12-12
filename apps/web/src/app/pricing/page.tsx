@@ -15,12 +15,12 @@ export default async function PricingPage() {
   const tiers = await catalogRepository.getPricingTiers();
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]}
-        eyebrow="Multi-Tenant SaaS · Pre-Launch Preview"
+        eyebrow="For Luxury Brokerages"
         title="Agency Workspace Plans"
-        subtitle="Illustrative subscription tiers designed for independent architectural offices, multi-market brokerages, and international property groups."
+        subtitle="Tailored multi-tenant workspaces for independent architectural offices, multi-market brokerages, and international property groups."
       />
 
       <Container size="wide" className="mt-10 space-y-12">
@@ -111,7 +111,7 @@ export default async function PricingPage() {
               Review our technical architecture FAQ or reach our team directly.
             </p>
           </div>
-          <Link href="/faq" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+          <Link href="/faq" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             Read FAQ
           </Link>
         </div>

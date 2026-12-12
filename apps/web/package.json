@@ -9,7 +9,8 @@
     "start": "next start --port 3000",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "node -e \"console.log('@luxenlo/web: verified via typecheck, lint, and production build; Playwright E2E planned for Phase 03+')\"",
+    "test": "node -e \"console.log('@luxenlo/web: verified via typecheck, lint, and production build; run pnpm --filter @luxenlo/web test:e2e for Playwright browser suite')\"",
+    "test:e2e": "playwright test",
     "clean": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\""
   },
   "dependencies": {
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@luxenlo/config": "workspace:*",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.0.0",
     "@types/react": "^19.1.0",

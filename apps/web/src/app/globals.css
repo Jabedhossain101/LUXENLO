@@ -1,38 +1,53 @@
 @import 'tailwindcss';
-@source '../../../packages/ui/src';
+/* Resolves from apps/web/src/app → <repo>/packages/ui/src. The previous path
+   (../../../packages/ui/src) pointed at apps/packages and silently dropped every
+   utility class used only inside @luxenlo/ui (e.g. button px-8 / py-4). */
+@source '../../../../packages/ui/src';
 
 :root {
-  /* Brand & Surface Colors */
+  /* Brand */
   --lux-primary: #14251e;
   --lux-primary-hover: #1d352b;
+  --lux-primary-deep: #0e1a15;
   --lux-accent: #d6bf8b;
   --lux-accent-strong: #c2a66b;
+  --lux-gold-ink: #7a6532; /* gold for text on light surfaces — 5.1:1 on ivory */
   --lux-bg: #f7f5ef;
   --lux-surface: #ffffff;
   --lux-surface-muted: #efece3;
   --lux-dark: #101512;
   --lux-dark-surface: #171e1a;
 
-  /* Ink & Border Tokens */
-  --lux-ink-primary: #101512;
-  --lux-ink-secondary: rgba(16, 21, 18, 0.72);
-  --lux-ink-muted: rgba(16, 21, 18, 0.54);
-  --lux-border-subtle: rgba(16, 21, 18, 0.1);
-  --lux-border-strong: rgba(20, 37, 30, 0.28);
-  --lux-border-gold: rgba(214, 191, 139, 0.34);
+  /* Ink */
+  --lux-ink: #101512;
+  --lux-ink-secondary: rgba(16, 21, 18, 0.74);
+  --lux-ink-muted: rgba(16, 21, 18, 0.62);
+  --lux-border: rgba(16, 21, 18, 0.12);
+  --lux-border-strong: rgba(20, 37, 30, 0.3);
+  --lux-border-gold: rgba(214, 191, 139, 0.4);
 
-  /* Radii & Shadows */
+  /* Radii / shadow */
   --lux-radius-none: 0px;
   --lux-radius-xs: 2px;
   --lux-radius-sm: 4px;
-  --lux-shadow-subtle: 0 12px 36px -18px rgba(16, 21, 18, 0.16);
-  --lux-shadow-elevated: 0 28px 64px -24px rgba(16, 21, 18, 0.28);
+  --lux-shadow-subtle: 0 14px 40px -22px rgba(16, 21, 18, 0.28);
+  --lux-shadow-elevated: 0 40px 80px -30px rgba(16, 21, 18, 0.42);
 
-  /* Motion & Layering */
+  /* Layout */
+  --lux-container: 90rem;
+  --lux-gutter: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  --lux-section: clamp(5rem, 3rem + 7vw, 10rem);
+  --lux-header-h: 5.5rem;
+
+  /* Motion */
   --lux-duration-fast: 180ms;
   --lux-duration-base: 320ms;
-  --lux-duration-editorial: 700ms;
-  --lux-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --lux-duration-editorial: 900ms;
+  --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lux-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layering */
+  --lux-z-base: 1;
   --lux-z-sticky: 40;
   --lux-z-drawer: 50;
   --lux-z-modal: 60;
@@ -43,6 +58,7 @@
   --color-lux-primary-hover: #1d352b;
   --color-lux-accent: #d6bf8b;
   --color-lux-accent-strong: #c2a66b;
+  --color-lux-gold-ink: #7a6532;
   --color-lux-bg: #f7f5ef;
   --color-lux-surface: #ffffff;
   --color-lux-surface-muted: #efece3;
@@ -50,23 +66,103 @@
   --color-lux-dark-surface: #171e1a;
 
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* ---------- Fluid typography (named "type-*" so tailwind-merge never confuses them with colours) ---------- */
+@utility type-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 1.35rem + 6.4vw, 7.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+}
+@utility type-title-xl {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.5rem + 3.8vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+}
+@utility type-title-lg {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 1.4rem + 2.5vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.014em;
+}
+@utility type-title-md {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+@utility type-title-sm {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+  line-height: 1.18;
+}
+@utility type-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.18rem);
+  line-height: 1.75;
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+}
+
+@utility container-lux {
+  width: 100%;
+  max-width: var(--lux-container);
+  margin-inline: auto;
+  padding-inline: var(--lux-gutter);
+}
+@utility section-y {
+  padding-block: var(--lux-section);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: var(--lux-bg);
-    color: var(--lux-ink-primary);
+    color: var(--lux-ink);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     background-color: var(--lux-bg);
-    color: var(--lux-ink-primary);
+    color: var(--lux-ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
   }
 
   ::selection {
@@ -76,20 +172,89 @@
 
   :focus-visible {
     outline: 2px solid var(--lux-accent-strong);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  /* Native selects: keep OS popup legible while the closed state is custom styled */
+  select {
+    color-scheme: light;
+  }
+}
 
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+/* ---------- Motion gate ----------
+   Elements that GSAP will animate carry [data-motion]. They are only hidden when
+   (a) the inline script in <head> confirmed JS is running AND the visitor has not
+   requested reduced motion (it adds .js to <html>), and (b) GSAP has not yet taken
+   over (it sets data-ready). If hydration never happens, the fallback animation
+   reveals everything after 3.5s, so content is never permanently hidden. */
+.js [data-motion]:not([data-ready]) {
+  opacity: 0;
+  animation: lux-motion-fallback 0.6s var(--lux-ease) 3.5s forwards;
+}
+@keyframes lux-motion-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Masked word reveal */
+.lux-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.lux-word {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Animated link underline */
+.lux-underline {
+  position: relative;
+}
+.lux-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s var(--lux-ease);
+}
+.lux-underline:hover::after,
+.lux-underline:focus-visible::after,
+.lux-underline[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Slow, continuous hero drift fallback used when GSAP is not driving the zoom */
+@keyframes lux-kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

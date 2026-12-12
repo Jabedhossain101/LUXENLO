@@ -53,10 +53,11 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
   ]);
 
   return (
-    <div className="pb-24 pt-20">
-      <section className="border-b border-[#101512]/10 bg-[#EFECE3]/60 py-10 sm:py-12">
+    <div className="pb-24 pt-[86px]">
+      <section className="border-b border-[#101512]/10 bg-[#EFECE3]/65 py-12 sm:py-16">
         <Container size="wide" className="space-y-6">
           <Breadcrumb
+            linkComponent={Link}
             items={[
               { label: 'Home', href: '/' },
               { label: 'Properties', href: '/properties' },
@@ -65,17 +66,14 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
           />
 
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <Badge variant="forest">{formatIntentLabel(property.intent)}</Badge>
                 <Badge variant="status">{CATEGORY_LABELS[property.category]}</Badge>
-                <Badge variant="subtle">Demonstration Dossier</Badge>
               </div>
-              <h1 className="font-serif text-4xl font-medium leading-[1.08] text-[#14251E] sm:text-5xl lg:text-6xl">
-                {property.title}
-              </h1>
+              <h1 className="type-title-xl text-[#14251E]">{property.title}</h1>
               <p className="inline-flex items-center gap-2 text-sm text-[#101512]/75">
-                <MapPin className="h-4 w-4 text-[#C2A66B]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#7A6532]" aria-hidden="true" />
                 {property.city}, {property.country}
               </p>
             </div>

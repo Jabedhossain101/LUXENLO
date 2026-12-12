@@ -43,14 +43,14 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
   ]);
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Advisors', href: '/agents' },
           { label: agent.name },
         ]}
-        eyebrow="Demonstration Advisor Profile"
+        eyebrow="Private Advisor"
         title={agent.name}
         subtitle={`${agent.roleTitle} · ${agent.specialization}`}
       />

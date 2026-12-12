@@ -1,59 +1,59 @@
 'use client';
 
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { type ReactNode, useEffect, useRef } from 'react';
-
-gsap.registerPlugin(ScrollTrigger);
+import { type ReactNode, useRef } from 'react';
+import { ensureGsap, prefersReducedMotion, useIsoLayoutEffect } from '../../lib/motion';
 
 interface ParallaxFrameProps {
   children: ReactNode;
   className?: string;
+  /** Travel as a percentage of the target's own height (each direction). */
+  strength?: number;
 }
 
-export function ParallaxFrame({ children, className }: ParallaxFrameProps) {
-  const wrapperRef = useRef<HTMLDivElement | null>(null);
+/**
+ * Scrubbed parallax for the first [data-parallax-target] inside. The target must be taller
+ * than its overflow-hidden frame (e.g. an absolutely positioned image with -inset-y-[12%]).
+ * Uses gsap.matchMedia so desktop/mobile strengths and reduced-motion are handled and reverted.
+ */
+export function ParallaxFrame({ children, className, strength = 9 }: ParallaxFrameProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) {
+  useIsoLayoutEffect(() => {
+    const root = ref.current;
+    if (!root || prefersReducedMotion()) {
       return;
     }
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    const target = wrapper.querySelector('[data-parallax-target]');
+    const target = root.querySelector('[data-parallax-target]');
     if (!target) {
       return;
     }
 
-    const ctx = gsap.context(() => {
+    const { gsap } = ensureGsap();
+    const mm = gsap.matchMedia();
+
+    mm.add({ desktop: '(min-width: 768px)', mobile: '(max-width: 767px)' }, (context) => {
+      const amount = context.conditions?.desktop ? strength : strength * 0.55;
       gsap.fromTo(
         target,
-        { yPercent: -5 },
+        { yPercent: -amount },
         {
-          yPercent: 5,
+          yPercent: amount,
           ease: 'none',
           scrollTrigger: {
-            trigger: wrapper,
+            trigger: root,
             start: 'top bottom',
             end: 'bottom top',
             scrub: true,
           },
         },
       );
-    }, wrapper);
+    });
 
-    return () => {
-      ctx.revert();
-    };
-  }, []);
+    return () => mm.revert();
+  }, [strength]);
 
   return (
-    <div ref={wrapperRef} className={className}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

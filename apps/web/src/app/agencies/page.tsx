@@ -16,12 +16,12 @@ export default async function AgenciesPage() {
   const agencies = await catalogRepository.getAgencies();
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Agencies' }]}
-        eyebrow="Multi-Tenant Workspaces · Demonstration Directory"
-        title="Luxury Brokerage Houses"
-        subtitle="Illustrative agency profiles demonstrating how independent firms showcase regional expertise and curated properties on Luxenlo."
+        eyebrow="Private Brokerage Houses"
+        title="Partner Agencies"
+        subtitle="Independent architectural brokerages curating exceptional residences across Europe, the United Kingdom, and Switzerland."
       />
 
       <Container size="wide" className="mt-10 space-y-10">
@@ -67,7 +67,7 @@ export default async function AgenciesPage() {
                 <Link
                   href={`/agencies/${agency.slug}`}
                   className={buttonVariants({
-                    variant: 'secondary',
+                    variant: 'outline',
                     size: 'sm',
                     className: 'w-full',
                   })}

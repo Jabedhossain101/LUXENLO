@@ -16,12 +16,12 @@ export default async function AgentsPage() {
   const agents = await catalogRepository.getAgents();
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Advisors' }]}
-        eyebrow="Private Representation · Demonstration Directory"
+        eyebrow="Private Representation"
         title="International Advisors"
-        subtitle="Illustrative specialist advisor profiles demonstrating portfolio attribution and private client inquiry flows."
+        subtitle="Specialist advisors representing architectural residences and heritage domains across global markets."
       />
 
       <Container size="wide" className="mt-10 space-y-10">
@@ -66,7 +66,7 @@ export default async function AgentsPage() {
                 <Link
                   href={`/agents/${agent.slug}`}
                   className={buttonVariants({
-                    variant: 'secondary',
+                    variant: 'outline',
                     size: 'sm',
                     className: 'w-full',
                   })}

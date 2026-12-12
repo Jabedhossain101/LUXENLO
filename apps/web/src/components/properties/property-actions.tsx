@@ -39,7 +39,7 @@ export function PropertyActions({ propertyId, title }: PropertyActionsProps) {
         onClick={() => toggleFavorite(propertyId)}
         aria-pressed={saved}
         className={buttonVariants({
-          variant: saved ? 'primary' : 'secondary',
+          variant: saved ? 'primary' : 'outline',
           size: 'sm',
         })}
       >

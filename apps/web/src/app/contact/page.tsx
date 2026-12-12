@@ -32,7 +32,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       : 'general';
 
   return (
-    <div className="pb-24 pt-20">
+    <div className="pb-24 pt-[86px]">
       <PageHero
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
         eyebrow="Private Correspondence"

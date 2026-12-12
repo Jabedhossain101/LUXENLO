@@ -48,7 +48,7 @@
 
 ## 5. Motion, Accessibility & Visual Assets
 
-- **GSAP + ScrollTrigger (`HeroReveal`, `ScrollReveal`, `ParallaxFrame`):** Reserved for scroll-triggered entrances and controlled parallax (`transform`/`opacity` only, `gsap.context()` cleanup via `ctx.revert()`, skipped when `prefers-reduced-motion: reduce)`).
+- **GSAP + ScrollTrigger (`HeroSlider`, `Reveal`, `ImageReveal`, `WordReveal`, `ParallaxFrame`):** Reserved for cinematic hero sequencing, masked word entrances, clip-path curtain reveals, and scrubbed parallax (`gsap.context()` cleanup via `ctx.revert()`, skipped when `prefers-reduced-motion: reduce)`, backed by a pre-paint `.js` motion gate with 3.5s CSS fallback so content is never permanently hidden).
 - **Motion (`MotionConfig reducedMotion="user"`):** Reserved for UI state transitions (mobile navigation drawer, filter drawer, gallery lightbox, FAQ accordion, portal modal, favorite tap micro-interaction).
 - **Scrolling Policy:** Native browser scrolling is preserved intentionally (Lenis omitted) to guarantee zero scroll-hijacking and clean keyboard/reduced-motion accessibility.
-- **Icons & Visual Assets:** `lucide-react` UI icons paired with local architectural photography in `apps/web/public/images/` and bespoke SVG floor plans in `apps/web/public/images/floorplans/`.
+- **Icons & Visual Assets:** `lucide-react` + custom directional SVG arrows (`@luxenlo/ui`) paired with self-hosted original architectural `.jpg` assets in `apps/web/public/images/` (generated exclusively for Luxenlo; optimized at runtime to AVIF/WebP via `next/image`), 2 bespoke monogram SVGs (`agent-2.svg`, `agent-3.svg`), and 3 architectural floor plan SVGs (`apps/web/public/images/floorplans/`).

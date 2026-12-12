@@ -1,15 +1,16 @@
 import { propertySearchParamsSchema } from '@luxenlo/validation';
 import {
-  Breadcrumb,
+  ArrowLeftIcon,
+  ArrowRightIcon,
   buttonVariants,
   cn,
   Container,
   DemoNotice,
   EmptyState,
-  SectionHeading,
 } from '@luxenlo/ui';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageHero } from '../../components/layout/page-hero';
 import { PropertiesExplorer } from '../../components/properties/properties-explorer';
 import { PropertyCard } from '../../components/properties/property-card';
 import { buildPropertiesUrl } from '../../lib/catalog/format';
@@ -48,29 +49,22 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
   const isList = appliedFilters.view === 'list';
 
   return (
-    <div className="pb-24 pt-20">
-      <section className="border-b border-[#D6BF8B]/20 bg-[#14251E] py-16 text-[#F7F5EF] sm:py-20">
-        <Container size="wide" className="space-y-6">
-          <Breadcrumb tone="dark" items={[{ label: 'Home', href: '/' }, { label: 'Properties' }]} />
-          <SectionHeading
-            eyebrow="International Portfolio"
-            title="Curated Luxury Residences"
-            subtitle="Explore architectural villas, penthouses, estates, and heritage commercial properties across global markets."
-            tone="dark"
-          />
-        </Container>
-      </section>
+    <div className="pb-24 pt-[86px]">
+      <PageHero
+        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Properties' }]}
+        eyebrow="International Portfolio"
+        title="Curated Luxury Residences"
+        subtitle="Explore architectural villas, penthouses, waterfront homes, estates, and heritage commercial properties across global markets."
+      />
 
       <Container size="wide" className="mt-10 space-y-8">
-        <DemoNotice message="All listings below belong to Luxenlo's typed demonstration dataset. Live multi-tenant publishing and Mapbox spatial search arrive in Phases 03–04." />
-
         <PropertiesExplorer filters={appliedFilters} totalResults={total} locations={locations} />
 
         {items.length === 0 ? (
           <EmptyState
             eyebrow="No Exact Matches"
             title="No residences match the selected criteria."
-            description="Adjust your price bracket, location, or bedroom filters to browse the broader demonstration portfolio."
+            description="Adjust your price bracket, location, or bedroom filters to browse the broader collection."
             action={
               <Link
                 href="/properties"
@@ -83,7 +77,7 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
         ) : (
           <div
             className={cn(
-              isList ? 'flex flex-col gap-6' : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3',
+              isList ? 'flex flex-col gap-7' : 'grid gap-7 md:grid-cols-2 lg:grid-cols-3',
             )}
           >
             {items.map((property) => (
@@ -101,15 +95,16 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
             aria-label="Property pagination"
             className="flex flex-wrap items-center justify-between gap-4 border-t border-[#101512]/10 pt-8"
           >
-            <p className="text-xs uppercase tracking-[0.18em] text-[#101512]/60">
+            <p className="type-eyebrow !text-[10px] text-[#101512]/60">
               Page {page} of {totalPages}
             </p>
             <div className="flex items-center gap-2">
               {page > 1 ? (
                 <Link
                   href={buildPropertiesUrl({ ...appliedFilters, page: page - 1 })}
-                  className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
                 >
+                  <ArrowLeftIcon />
                   Previous
                 </Link>
               ) : null}
@@ -131,14 +126,20 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
               {page < totalPages ? (
                 <Link
                   href={buildPropertiesUrl({ ...appliedFilters, page: page + 1 })}
-                  className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
                 >
                   Next
+                  <ArrowRightIcon />
                 </Link>
               ) : null}
             </div>
           </nav>
         ) : null}
+
+        <DemoNotice
+          label="Portfolio Notice"
+          message="Residences shown in this catalog belong to an illustrative demonstration portfolio."
+        />
       </Container>
     </div>
   );

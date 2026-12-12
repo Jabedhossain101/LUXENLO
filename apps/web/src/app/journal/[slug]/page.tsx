@@ -38,10 +38,11 @@ export default async function JournalArticlePage({ params }: JournalArticlePageP
   const related = allArticles.filter((item) => item.slug !== article.slug).slice(0, 2);
 
   return (
-    <article className="pb-24 pt-20">
+    <article className="pb-24 pt-[86px]">
       <header className="border-b border-[#101512]/10 bg-[#EFECE3]/65 py-14 sm:py-16">
         <Container size="narrow" className="space-y-6">
           <Breadcrumb
+            linkComponent={Link}
             items={[
               { label: 'Home', href: '/' },
               { label: 'Journal', href: '/journal' },
@@ -82,7 +83,7 @@ export default async function JournalArticlePage({ params }: JournalArticlePageP
         </div>
 
         <div className="border-t border-[#101512]/10 pt-8">
-          <Link href="/journal" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+          <Link href="/journal" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Journal
           </Link>

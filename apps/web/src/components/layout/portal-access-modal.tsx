@@ -96,7 +96,7 @@ export function PortalAccessModal({ open, onClose }: PortalAccessModalProps) {
                 <Link
                   href="/contact?topic=agency-partnership"
                   onClick={onClose}
-                  className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
                 >
                   Partner Inquiry
                 </Link>
