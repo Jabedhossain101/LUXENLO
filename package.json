@@ -1,0 +1,36 @@
+{
+  "name": "luxenlo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Luxenlo — Beyond Ordinary Living. International luxury real estate and multi-tenant property management SaaS platform.",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "turbo run clean",
+    "db:generate": "pnpm --filter @luxenlo/database db:generate",
+    "db:migrate": "pnpm --filter @luxenlo/database db:migrate",
+    "docker:up": "docker compose -f infrastructure/docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f infrastructure/docker/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-turbo": "^2.8.20",
+    "globals": "^17.4.0",
+    "prettier": "^3.8.1",
+    "turbo": "^2.8.20",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.1"
+  }
+}

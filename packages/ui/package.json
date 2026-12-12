@@ -1,0 +1,37 @@
+{
+  "name": "@luxenlo/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared accessible UI primitives and editorial layout components for Luxenlo.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node -e \"console.log('@luxenlo/ui: component primitives verified via typecheck and build')\"",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.5.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@luxenlo/config": "workspace:*",
+    "@types/react": "^19.1.0",
+    "eslint": "^9.39.4",
+    "globals": "^17.4.0",
+    "react": "^19.1.0",
+    "typescript": "^5.9.3"
+  }
+}

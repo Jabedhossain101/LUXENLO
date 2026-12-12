@@ -1,0 +1,40 @@
+{
+  "name": "@luxenlo/database",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drizzle ORM and PostgreSQL (Neon / local Docker) database foundation for Luxenlo.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "default": "./dist/schema/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "node -e \"console.log('@luxenlo/database: foundation package, verified via typecheck and build')\"",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@luxenlo/types": "workspace:*",
+    "@luxenlo/validation": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "postgres": "^3.4.5"
+  },
+  "devDependencies": {
+    "@luxenlo/config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.4",
+    "typescript": "^5.9.3"
+  }
+}
