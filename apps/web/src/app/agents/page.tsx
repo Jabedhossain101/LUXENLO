@@ -1,8 +1,8 @@
 import { Badge, buttonVariants, Container, DemoNotice } from '@luxenlo/ui';
 import { ArrowRight, Globe2, MapPin } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
+import { AdvisorMonogram } from '../../components/advisors/advisor-monogram';
 import { PageHero } from '../../components/layout/page-hero';
 import { catalogRepository } from '../../lib/catalog/repository';
 
@@ -34,13 +34,7 @@ export default async function AgentsPage() {
               className="flex flex-col overflow-hidden rounded-[2px] border border-[#101512]/10 bg-white"
             >
               <div className="relative aspect-[3/4] overflow-hidden bg-[#14251E]">
-                <Image
-                  src={agent.portraitImage}
-                  alt={agent.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover"
-                />
+                <AdvisorMonogram name={agent.name} location={agent.location} />
               </div>
 
               <div className="flex flex-1 flex-col justify-between space-y-5 p-7">

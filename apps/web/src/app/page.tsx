@@ -8,6 +8,7 @@ import {
 } from '@luxenlo/ui';
 import Image from 'next/image';
 import Link from 'next/link';
+import { AdvisorMonogram } from '../components/advisors/advisor-monogram';
 import { HeroSlider } from '../components/home/hero-slider';
 import { ImageReveal } from '../components/motion/image-reveal';
 import { ParallaxFrame } from '../components/motion/parallax-frame';
@@ -358,12 +359,10 @@ export default async function HomePage() {
                   className="group flex flex-col overflow-hidden rounded-[2px] border border-[#101512]/10 bg-white transition-shadow duration-300 hover:shadow-[var(--lux-shadow-subtle)]"
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-[#14251E]">
-                    <Image
-                      src={agent.portraitImage}
-                      alt={agent.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
+                    <AdvisorMonogram
+                      name={agent.name}
+                      location={agent.location}
+                      className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   </div>
                   <div className="space-y-2 p-7">

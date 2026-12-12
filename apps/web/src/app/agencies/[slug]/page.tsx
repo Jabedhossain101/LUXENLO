@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AdvisorMonogram } from '../../../components/advisors/advisor-monogram';
 import { PageHero } from '../../../components/layout/page-hero';
 import { PropertyCard } from '../../../components/properties/property-card';
 import { DEMO_AGENCIES } from '../../../lib/catalog/demo-data';
@@ -112,13 +113,7 @@ export default async function AgencyDetailPage({ params }: AgencyDetailPageProps
                   className="flex items-center gap-4 rounded-[2px] border border-[#101512]/10 bg-white p-5 transition-colors hover:border-[#14251E]/35"
                 >
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[2px] bg-[#14251E]">
-                    <Image
-                      src={agent.portraitImage}
-                      alt={agent.name}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
+                    <AdvisorMonogram name={agent.name} location={agent.location} variant="avatar" />
                   </div>
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C2A66B]">

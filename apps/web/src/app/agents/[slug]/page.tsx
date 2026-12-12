@@ -1,9 +1,9 @@
 import { Badge, Container, DemoNotice } from '@luxenlo/ui';
 import { Building2, Globe2, Mail, MapPin, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AdvisorMonogram } from '../../../components/advisors/advisor-monogram';
 import { ContactForm } from '../../../components/forms/contact-form';
 import { PageHero } from '../../../components/layout/page-hero';
 import { PropertyCard } from '../../../components/properties/property-card';
@@ -61,14 +61,7 @@ export default async function AgentDetailPage({ params }: AgentDetailPageProps) 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-[#14251E]">
-              <Image
-                src={agent.portraitImage}
-                alt={agent.name}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
+              <AdvisorMonogram name={agent.name} location={agent.location} />
             </div>
 
             <div className="space-y-4 rounded-[2px] border border-[#101512]/10 bg-white p-6 text-sm">

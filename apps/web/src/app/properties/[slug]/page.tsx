@@ -1,9 +1,9 @@
 import { Badge, Breadcrumb, Container, DemoNotice, Divider } from '@luxenlo/ui';
 import { Bath, BedDouble, Building2, Calendar, Check, MapPin, Maximize2 } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AdvisorMonogram } from '../../../components/advisors/advisor-monogram';
 import { FloorPlanTabs } from '../../../components/properties/floor-plan-tabs';
 import { PropertyActions } from '../../../components/properties/property-actions';
 import { PropertyCard } from '../../../components/properties/property-card';
@@ -210,13 +210,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
                 </p>
                 <div className="mt-4 flex items-center gap-4">
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[#D6BF8B]/40">
-                    <Image
-                      src={agent.portraitImage}
-                      alt={agent.name}
-                      fill
-                      sizes="64px"
-                      className="object-cover"
-                    />
+                    <AdvisorMonogram name={agent.name} location={agent.location} variant="avatar" />
                   </div>
                   <div>
                     <Link
