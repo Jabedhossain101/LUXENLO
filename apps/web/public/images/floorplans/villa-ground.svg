@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" fill="#F7F5EF" />
+  <rect x="32" y="32" width="896" height="536" stroke="#14251E" stroke-opacity="0.22" stroke-width="1" />
+
+  <!-- Outer structural walls -->
+  <rect x="90" y="90" width="780" height="360" stroke="#14251E" stroke-width="3" fill="#FFFFFF" fill-opacity="0.7" />
+  <!-- Terrace / Infinity pool -->
+  <rect x="90" y="450" width="780" height="86" stroke="#14251E" stroke-width="1.5" stroke-dasharray="6 4" fill="#EFECE3" />
+  <rect x="190" y="468" width="440" height="50" stroke="#14251E" stroke-width="1.5" fill="#14251E" fill-opacity="0.08" />
+
+  <!-- Interior partitions -->
+  <line x1="330" y1="90" x2="330" y2="450" stroke="#14251E" stroke-width="2" />
+  <line x1="630" y1="90" x2="630" y2="450" stroke="#14251E" stroke-width="2" />
+  <line x1="90" y1="265" x2="330" y2="265" stroke="#14251E" stroke-width="2" />
+  <line x1="630" y1="265" x2="870" y2="265" stroke="#14251E" stroke-width="2" />
+
+  <!-- Door & window openings (gold accents) -->
+  <line x1="330" y1="165" x2="330" y2="225" stroke="#D6BF8B" stroke-width="4" />
+  <line x1="630" y1="165" x2="630" y2="225" stroke="#D6BF8B" stroke-width="4" />
+  <line x1="360" y1="450" x2="600" y2="450" stroke="#D6BF8B" stroke-width="5" />
+  <line x1="150" y1="90" x2="270" y2="90" stroke="#D6BF8B" stroke-width="4" />
+
+  <!-- Architectural Labels -->
+  <g fill="#14251E" font-family="Georgia, serif" font-size="16" letter-spacing="1.2">
+    <text x="480" y="255" text-anchor="middle">GRAND SALON &amp; GALLERY</text>
+    <text x="210" y="175" text-anchor="middle">ATRIUM FOYER</text>
+    <text x="210" y="355" text-anchor="middle">CULINARY PAVILION</text>
+    <text x="750" y="175" text-anchor="middle">LIBRARY SUITE</text>
+    <text x="750" y="355" text-anchor="middle">PRIMARY LOGGIA</text>
+  </g>
+  <g fill="#14251E" fill-opacity="0.65" font-family="sans-serif" font-size="11" letter-spacing="2">
+    <text x="480" y="280" text-anchor="middle">12.4M × 11.2M · DOUBLE HEIGHT</text>
+    <text x="210" y="197" text-anchor="middle">7.8M × 5.6M</text>
+    <text x="210" y="377" text-anchor="middle">7.8M × 6.0M</text>
+    <text x="750" y="197" text-anchor="middle">7.8M × 5.6M</text>
+    <text x="750" y="377" text-anchor="middle">7.8M × 6.0M</text>
+    <text x="410" y="497" text-anchor="middle">INFINITY REFLECTION POOL · 22.0M</text>
+    <text x="765" y="497" text-anchor="middle">LIMESTONE LOGGIA</text>
+  </g>
+
+  <!-- Scale bar -->
+  <line x1="90" y1="62" x2="210" y2="62" stroke="#D6BF8B" stroke-width="2" />
+  <text x="90" y="54" fill="#14251E" font-family="sans-serif" font-size="10" letter-spacing="2.2">GROUND PAVILION · ILLUSTRATIVE ARCHITECTURAL PLAN (SCALE 1:100)</text>
+</svg>

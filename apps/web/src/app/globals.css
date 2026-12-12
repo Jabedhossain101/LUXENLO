@@ -1,29 +1,82 @@
 @import 'tailwindcss';
 @source '../../../packages/ui/src';
 
+:root {
+  /* Brand & Surface Colors */
+  --lux-primary: #14251e;
+  --lux-primary-hover: #1d352b;
+  --lux-accent: #d6bf8b;
+  --lux-accent-strong: #c2a66b;
+  --lux-bg: #f7f5ef;
+  --lux-surface: #ffffff;
+  --lux-surface-muted: #efece3;
+  --lux-dark: #101512;
+  --lux-dark-surface: #171e1a;
+
+  /* Ink & Border Tokens */
+  --lux-ink-primary: #101512;
+  --lux-ink-secondary: rgba(16, 21, 18, 0.72);
+  --lux-ink-muted: rgba(16, 21, 18, 0.54);
+  --lux-border-subtle: rgba(16, 21, 18, 0.1);
+  --lux-border-strong: rgba(20, 37, 30, 0.28);
+  --lux-border-gold: rgba(214, 191, 139, 0.34);
+
+  /* Radii & Shadows */
+  --lux-radius-none: 0px;
+  --lux-radius-xs: 2px;
+  --lux-radius-sm: 4px;
+  --lux-shadow-subtle: 0 12px 36px -18px rgba(16, 21, 18, 0.16);
+  --lux-shadow-elevated: 0 28px 64px -24px rgba(16, 21, 18, 0.28);
+
+  /* Motion & Layering */
+  --lux-duration-fast: 180ms;
+  --lux-duration-base: 320ms;
+  --lux-duration-editorial: 700ms;
+  --lux-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --lux-z-sticky: 40;
+  --lux-z-drawer: 50;
+  --lux-z-modal: 60;
+}
+
 @theme inline {
   --color-lux-primary: #14251e;
+  --color-lux-primary-hover: #1d352b;
   --color-lux-accent: #d6bf8b;
+  --color-lux-accent-strong: #c2a66b;
   --color-lux-bg: #f7f5ef;
+  --color-lux-surface: #ffffff;
+  --color-lux-surface-muted: #efece3;
   --color-lux-dark: #101512;
+  --color-lux-dark-surface: #171e1a;
+
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--lux-bg);
+    color: var(--lux-ink-primary);
   }
 
   body {
-    background-color: var(--color-lux-bg);
-    color: var(--color-lux-dark);
+    background-color: var(--lux-bg);
+    color: var(--lux-ink-primary);
     font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: #14251e;
-    color: #f7f5ef;
+    background-color: var(--lux-primary);
+    color: var(--lux-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lux-accent-strong);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

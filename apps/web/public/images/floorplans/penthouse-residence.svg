@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" fill="#F7F5EF" />
+  <rect x="32" y="32" width="896" height="536" stroke="#14251E" stroke-opacity="0.22" stroke-width="1" />
+
+  <!-- Wrap-around sky terrace -->
+  <rect x="86" y="88" width="788" height="440" stroke="#14251E" stroke-width="1.5" stroke-dasharray="5 4" fill="#EFECE3" />
+  <!-- Interior penthouse envelope -->
+  <rect x="150" y="140" width="660" height="330" stroke="#14251E" stroke-width="3" fill="#FFFFFF" fill-opacity="0.82" />
+
+  <!-- Partitions -->
+  <line x1="410" y1="140" x2="410" y2="470" stroke="#14251E" stroke-width="2" />
+  <line x1="625" y1="140" x2="625" y2="470" stroke="#14251E" stroke-width="2" />
+  <line x1="150" y1="305" x2="410" y2="305" stroke="#14251E" stroke-width="2" />
+  <line x1="625" y1="295" x2="810" y2="295" stroke="#14251E" stroke-width="2" />
+
+  <!-- Glazed openings -->
+  <line x1="440" y1="140" x2="600" y2="140" stroke="#D6BF8B" stroke-width="5" />
+  <line x1="440" y1="470" x2="600" y2="470" stroke="#D6BF8B" stroke-width="5" />
+  <line x1="150" y1="185" x2="150" y2="265" stroke="#D6BF8B" stroke-width="4" />
+
+  <g fill="#14251E" font-family="Georgia, serif" font-size="15" letter-spacing="1.1">
+    <text x="518" y="295" text-anchor="middle">PANORAMIC DRAWING ROOM</text>
+    <text x="280" y="220" text-anchor="middle">PRIVATE LIFT &amp; GALLERY</text>
+    <text x="280" y="385" text-anchor="middle">FORMAL DINING &amp; CELLAR</text>
+    <text x="718" y="215" text-anchor="middle">PRIMARY SUITE</text>
+    <text x="718" y="380" text-anchor="middle">DRESSING &amp; SPA</text>
+  </g>
+  <g fill="#14251E" fill-opacity="0.65" font-family="sans-serif" font-size="11" letter-spacing="2">
+    <text x="518" y="320" text-anchor="middle">9.6M × 11.4M · DUAL EXPOSURE</text>
+    <text x="480" y="118" text-anchor="middle">WRAP-AROUND SKY TERRACE · 142 SQM</text>
+    <text x="480" y="505" text-anchor="middle">SOUTH-FACING LOGGIA</text>
+  </g>
+
+  <line x1="86" y1="62" x2="206" y2="62" stroke="#D6BF8B" stroke-width="2" />
+  <text x="86" y="54" fill="#14251E" font-family="sans-serif" font-size="10" letter-spacing="2.2">PENTHOUSE LEVEL · ILLUSTRATIVE ARCHITECTURAL PLAN (SCALE 1:100)</text>
+</svg>

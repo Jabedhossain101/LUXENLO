@@ -4,18 +4,26 @@
 
 - **Brand:** Luxenlo
 - **Tagline:** _Beyond Ordinary Living_
-- **Direction:** Ultra-luxury architectural editorial aesthetic inspired by high-craft international residences—prioritizing generous whitespace, crisp hairline borders, restrained contrast, and timeless typography over flashy gradients or generic SaaS templates.
+- **Direction:** Ultra-luxury architectural editorial aesthetic prioritizing generous whitespace, crisp hairline borders, restrained contrast, asymmetric gallery compositions, and timeless serif/sans typography over generic SaaS templates or flashy gradients.
 
 ---
 
-## 2. Color Palette
+## 2. Semantic Design Tokens (`apps/web/src/app/globals.css`)
 
-| Token                 | Hex       | Role                                                                                 |
-| :-------------------- | :-------- | :----------------------------------------------------------------------------------- |
-| `--color-lux-primary` | `#14251E` | Deep Architectural Forest Green — hero surfaces, primary buttons, editorial headings |
-| `--color-lux-accent`  | `#D6BF8B` | Warm Champagne Gold — hairline borders, eyebrows, luxury badges, active highlights   |
-| `--color-lux-bg`      | `#F7F5EF` | Warm Alabaster Canvas — primary light background                                     |
-| `--color-lux-dark`    | `#101512` | Obsidian Charcoal — body typography, dark editorial sections, footer                 |
+| Token                                        | Value                            | Role                                                               |
+| :------------------------------------------- | :------------------------------- | :----------------------------------------------------------------- |
+| `--lux-primary` / `--color-lux-primary`      | `#14251E`                        | Deep Emerald — hero surfaces, primary actions, headings            |
+| `--lux-primary-hover`                        | `#1D352B`                        | Deep Emerald hover state                                           |
+| `--lux-accent` / `--color-lux-accent`        | `#D6BF8B`                        | Champagne Gold — hairline borders, eyebrows, luxury badges         |
+| `--lux-accent-strong`                        | `#C2A66B`                        | Muted Gold for high-legibility light-surface accents & focus rings |
+| `--lux-bg` / `--color-lux-bg`                | `#F7F5EF`                        | Warm Ivory — primary editorial canvas                              |
+| `--lux-surface`                              | `#FFFFFF`                        | Crisp architectural card surface                                   |
+| `--lux-surface-muted`                        | `#EFECE3`                        | Warm stone alternating section background                          |
+| `--lux-dark` / `--color-lux-dark`            | `#101512`                        | Charcoal Black — body ink, dark editorial panels, footer           |
+| `--lux-radius-xs` / `--lux-radius-sm`        | `2px` / `4px`                    | Architectural square-leaning corners                               |
+| `--lux-duration-fast` / `base` / `editorial` | `180ms` / `320ms` / `700ms`      | Controlled motion pacing                                           |
+| `--lux-ease-editorial`                       | `cubic-bezier(0.22, 1, 0.36, 1)` | Decelerated architectural easing curve                             |
+| `--lux-z-sticky` / `drawer` / `modal`        | `40` / `50` / `60`               | Predictable overlay layering                                       |
 
 ---
 
@@ -23,32 +31,24 @@
 
 - **Heading Font (`--font-serif`):** `Cormorant Garamond` (weights `400`, `500`, `600`, `700`)
 - **Body Font (`--font-sans`):** `Manrope` (weights `400`, `500`, `600`, `700`)
-- **Delivery:** Self-hosted via `@fontsource/cormorant-garamond` and `@fontsource/manrope` in `apps/web/src/app/layout.tsx` so typography renders reliably offline and in deterministic CI builds.
+- **Delivery:** Self-hosted via `@fontsource/cormorant-garamond` and `@fontsource/manrope` in `apps/web/src/app/layout.tsx` so typography builds deterministically offline and in CI.
 
 ---
 
 ## 4. Shared UI Primitives (`@luxenlo/ui`)
 
-Implemented in Phase 01:
-
-- `Container` — Responsive horizontal rhythm (`narrow`, `default`, `wide`)
-- `SectionHeading` — Editorial eyebrow + serif display heading + restrained subtitle (`light` / `dark` tones)
-- `SurfaceCard` — Crisp hairline-bordered container (`light` / `dark` tones)
-- `Badge` — `gold`, `forest`, `subtle`, and `status` pill variants
-- `Button` — `primary`, `secondary`, and `ghost` variants with visible keyboard focus outlines
-- `cn()` — Class merging utility (`clsx` + `tailwind-merge`)
+- `Container`, `SectionHeading`, `SurfaceCard`, `Badge`, `Button` + `buttonVariants` (`primary`, `secondary`, `gold`, `ghost`, `subtle`)
+- `Divider` (`light`, `dark`, `gold`)
+- `Breadcrumb` (accessible semantic `<nav aria-label="Breadcrumb">`)
+- `EmptyState`
+- `DemoNotice` (transparent indicator for demonstration catalog & pre-backend workflows)
+- `cn()` class merge utility (`clsx` + `tailwind-merge`)
 
 ---
 
-## 5. Accessibility & Motion Standards
+## 5. Motion, Accessibility & Visual Assets
 
-- **Contrast:** Light and dark combinations maintain WCAG AA readability.
-- **Keyboard Navigation:** Semantic landmarks (`header`, `nav`, `main`, `footer`), skip-to-content link, and high-visibility focus rings.
-- **Reduced Motion:** `globals.css` enforces `@media (prefers-reduced-motion: reduce)` globally, disabling non-essential transitions and smooth scrolling when requested by the user's OS.
-
----
-
-## 6. Planned Design System Additions (Phase 03+)
-
-- **shadcn/ui** interactive primitives (dialogs, drawers, command search, data tables, tabs) built atop Tailwind v4 and Luxenlo tokens
-- **GSAP + Motion + Lenis** smooth editorial scrolling and restrained architectural reveal choreography (all strictly gated behind reduced-motion checks)
+- **GSAP + ScrollTrigger (`HeroReveal`, `ScrollReveal`, `ParallaxFrame`):** Reserved for scroll-triggered entrances and controlled parallax (`transform`/`opacity` only, `gsap.context()` cleanup via `ctx.revert()`, skipped when `prefers-reduced-motion: reduce)`).
+- **Motion (`MotionConfig reducedMotion="user"`):** Reserved for UI state transitions (mobile navigation drawer, filter drawer, gallery lightbox, FAQ accordion, portal modal, favorite tap micro-interaction).
+- **Scrolling Policy:** Native browser scrolling is preserved intentionally (Lenis omitted) to guarantee zero scroll-hijacking and clean keyboard/reduced-motion accessibility.
+- **Icons & Visual Assets:** `lucide-react` UI icons paired with local architectural photography in `apps/web/public/images/` and bespoke SVG floor plans in `apps/web/public/images/floorplans/`.
