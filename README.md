@@ -28,7 +28,7 @@ Luxenlo is structured as a **pnpm + Turborepo monorepo** implementing a **modula
 
 ### Prerequisites
 
-- **Node.js** `>= 20.0.0` (verified with Node `v24.15.0`)
+- **Node.js** `>= 24.9.0` (Node 24 LTS; `.nvmrc` pinned to `24.15.0`)
 - **pnpm** `>= 9.0.0`
 - **Docker** (optional for Phase 01 liveness; required when running local PostgreSQL/Redis)
 

@@ -2,6 +2,8 @@
 
 Provides local **PostgreSQL 16** and **Redis 7** services for development and integration testing.
 
+> **Node.js Runtime Alignment:** Application processes (`@luxenlo/api`, `@luxenlo/web`, `@luxenlo/worker`) and future container images target **Node.js 24 LTS (`>= 24.9.0`)** as specified in `.nvmrc` and root `package.json`.
+
 ## Usage
 
 From the repository root:

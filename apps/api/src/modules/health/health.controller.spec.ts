@@ -3,7 +3,14 @@ import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { createApp } from '../../bootstrap';
 
 describe('HealthController & Core HTTP Pipeline (v1)', () => {
-  let app: NestFastifyApplication;
+  let app: NestFastifyApplication | undefined;
+
+  function getApp(): NestFastifyApplication {
+    if (!app) {
+      throw new Error('Test Fastify application failed to initialize');
+    }
+    return app;
+  }
 
   beforeAll(async () => {
     app = await createApp({
@@ -17,11 +24,14 @@ describe('HealthController & Core HTTP Pipeline (v1)', () => {
   });
 
   afterAll(async () => {
-    await app.close();
+    if (app) {
+      await app.close();
+      app = undefined;
+    }
   });
 
   it('GET /api/v1/health returns honest liveness status and x-request-id', async () => {
-    const response = await app.inject({
+    const response = await getApp().inject({
       method: 'GET',
       url: '/api/v1/health',
       headers: {
@@ -43,7 +53,7 @@ describe('HealthController & Core HTTP Pipeline (v1)', () => {
   });
 
   it('GET /api/v1/health/ready returns 503 when DATABASE_URL is not configured', async () => {
-    const response = await app.inject({
+    const response = await getApp().inject({
       method: 'GET',
       url: '/api/v1/health/ready',
     });
@@ -56,7 +66,7 @@ describe('HealthController & Core HTTP Pipeline (v1)', () => {
   });
 
   it('returns standardized ApiErrorResponse envelope for unknown routes', async () => {
-    const response = await app.inject({
+    const response = await getApp().inject({
       method: 'GET',
       url: '/api/v1/non-existent-route',
     });
@@ -69,7 +79,7 @@ describe('HealthController & Core HTTP Pipeline (v1)', () => {
   });
 
   it('allows configured CORS origins and blocks unconfigured origins', async () => {
-    const allowedResponse = await app.inject({
+    const allowedResponse = await getApp().inject({
       method: 'GET',
       url: '/api/v1/health',
       headers: {
@@ -80,7 +90,7 @@ describe('HealthController & Core HTTP Pipeline (v1)', () => {
     expect(allowedResponse.statusCode).toBe(200);
     expect(allowedResponse.headers['access-control-allow-origin']).toBe('http://localhost:3000');
 
-    const blockedResponse = await app.inject({
+    const blockedResponse = await getApp().inject({
       method: 'GET',
       url: '/api/v1/health',
       headers: {

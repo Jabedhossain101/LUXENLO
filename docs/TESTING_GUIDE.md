@@ -10,7 +10,9 @@ Luxenlo enforces automated verification across every workspace before code can b
    - `@luxenlo/api`: `ZodValidationPipe` unit tests (`Jest` + `ts-jest`)
    - `@luxenlo/worker`: `WorkerRuntime` startup/check mode and queue registry tests (`Jest` + `ts-jest`)
 3. **API HTTP Integration Tests (Implemented in Phase 01):**
-   - `@luxenlo/api`: `createApp()` + Fastify `app.inject()` verifying `/api/v1/health`, `/api/v1/health/ready` (`503` when DB unconfigured), `404` `ApiErrorResponse` envelope, `x-request-id` propagation, and CORS origin enforcement.
+
+- `@luxenlo/api`: `createApp()` + Fastify `app.inject()` verifying `/api/v1/health`, `/api/v1/health/ready` (`503` when DB unconfigured), `404` `ApiErrorResponse` envelope, `x-request-id` propagation, and CORS origin enforcement. Runs on **Node.js `>= 24.9.0`** with `node --experimental-vm-modules` and `ts-jest` (`useESM: true`) so Jest 30 natively evaluates ESM dependencies (`@nestjs/*` 12 and `path-to-regexp` 9 required by `@fastify/middie`).
+
 4. **End-to-End Browser Tests (Planned for Phase 03+):**
    - Playwright suite for critical buyer, agent, and agency admin user journeys.
 

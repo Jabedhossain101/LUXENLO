@@ -2,12 +2,12 @@
 
 ## 1. Prerequisites
 
-| Tool                    | Minimum Version      | Notes                                                         |
-| :---------------------- | :------------------- | :------------------------------------------------------------ |
-| Node.js                 | `>= 20.0.0`          | Verified with `v24.15.0`                                      |
-| pnpm                    | `>= 9.0.0`           | Verified with `12.29.0`                                       |
-| Git                     | `>= 2.40`            | Configure LF line endings on Windows (`core.autocrlf=input`)  |
-| Docker Desktop / Engine | Optional in Phase 01 | Required for running local PostgreSQL 16 & Redis 7 containers |
+| Tool                    | Minimum Version      | Notes                                                                                                                                 |
+| :---------------------- | :------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| Node.js                 | `>= 24.9.0`          | Node 24 LTS (`.nvmrc`: `24.15.0`); required for Jest 30 native `require(esm)` with NestJS 12 / `@fastify/middie` / `path-to-regexp` 9 |
+| pnpm                    | `>= 9.0.0`           | Verified with `12.29.0`                                                                                                               |
+| Git                     | `>= 2.40`            | Configure LF line endings on Windows (`core.autocrlf=input`)                                                                          |
+| Docker Desktop / Engine | Optional in Phase 01 | Required for running local PostgreSQL 16 & Redis 7 containers                                                                         |
 
 ### Windows Compatibility Notes
 

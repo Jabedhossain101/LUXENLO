@@ -5,7 +5,7 @@
   "description": "Luxenlo — Beyond Ordinary Living. International luxury real estate and multi-tenant property management SaaS platform.",
   "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=24.9.0",
     "pnpm": ">=9.0.0"
   },
   "scripts": {

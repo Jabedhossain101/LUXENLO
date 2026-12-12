@@ -32,17 +32,18 @@
 
 ## 3. Verification Log (Executed on Final Phase 01 Tree)
 
-| Check              | Command                                            | Result                                                                                                                 |
-| :----------------- | :------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| Dependency Install | `pnpm.cmd install`                                 | Passed (`0` exit code; `pnpm@12.29.0`, 4 approved build scripts)                                                       |
-| Formatting         | `pnpm.cmd format:check`                            | Passed (`All matched files use Prettier code style!`)                                                                  |
-| Build              | `pnpm.cmd -r --workspace-concurrency=1 build`      | Passed across all packages & apps (`next build`, `tsc`)                                                                |
-| Typecheck          | `pnpm.cmd -r --workspace-concurrency=1 typecheck`  | Passed (`tsc --noEmit` across all 7 TS projects)                                                                       |
-| Lint               | `pnpm.cmd -r --workspace-concurrency=1 lint`       | Passed (ESLint 9 across all 7 projects, zero errors)                                                                   |
-| Automated Tests    | `pnpm.cmd -r --workspace-concurrency=1 test`       | Passed: `@luxenlo/validation` (6/6), `@luxenlo/worker` (1/1), `@luxenlo/api` (6/6, Jest `--experimental-vm-modules`)   |
-| API Live Probe     | `node apps/api/dist/main.js` (`API_PORT=4010`)     | `GET /api/v1/health` -> `200` (`x-request-id` echoed, `database: not_configured`); `GET /api/v1/health/ready` -> `503` |
-| Web Live Probe     | `next start -p 3010 -H 127.0.0.1`                  | `GET /` -> `200` (verified `LUXENLO` and `Beyond Ordinary Living`)                                                     |
-| Worker Dry-Run     | `WORKER_MODE=check node apps/worker/dist/index.js` | Passed (`0` exit code, structured Pino JSON initialization & shutdown logs)                                            |
+| Check              | Command                                            | Result                                                                                                                                            |
+| :----------------- | :------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Dependency Install | `pnpm.cmd install`                                 | Passed (`0` exit code; `pnpm@12.29.0`, 4 approved build scripts)                                                                                  |
+| Formatting         | `pnpm.cmd format:check`                            | Passed (`All matched files use Prettier code style!`)                                                                                             |
+| Build              | `pnpm.cmd -r --workspace-concurrency=1 build`      | Passed across all packages & apps (`next build`, `tsc`)                                                                                           |
+| Typecheck          | `pnpm.cmd -r --workspace-concurrency=1 typecheck`  | Passed (`tsc --noEmit` across all 7 TS projects)                                                                                                  |
+| Lint               | `pnpm.cmd -r --workspace-concurrency=1 lint`       | Passed (ESLint 9 across all 7 projects, zero errors)                                                                                              |
+| Automated Tests    | `pnpm.cmd -r --workspace-concurrency=1 test`       | Passed: `@luxenlo/validation` (6/6), `@luxenlo/worker` (1/1), `@luxenlo/api` (6/6, Jest `--experimental-vm-modules`, `--detectOpenHandles` clean) |
+| CI Node Alignment  | `.github/workflows/ci.yml` & `.nvmrc`              | Aligned to Node.js 24 LTS (`>= 24.9.0`, `.nvmrc`: `24.15.0`) for Jest 30 native `require(esm)` with `path-to-regexp` 9                            |
+| API Live Probe     | `node apps/api/dist/main.js` (`API_PORT=4010`)     | `GET /api/v1/health` -> `200` (`x-request-id` echoed, `database: not_configured`); `GET /api/v1/health/ready` -> `503`                            |
+| Web Live Probe     | `next start -p 3010 -H 127.0.0.1`                  | `GET /` -> `200` (verified `LUXENLO` and `Beyond Ordinary Living`)                                                                                |
+| Worker Dry-Run     | `WORKER_MODE=check node apps/worker/dist/index.js` | Passed (`0` exit code, structured Pino JSON initialization & shutdown logs)                                                                       |
 
 ---
 

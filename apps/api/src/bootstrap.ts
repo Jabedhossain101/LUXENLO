@@ -87,7 +87,9 @@ export async function createApp(
     defaultVersion: '1',
   });
 
-  app.enableShutdownHooks();
+  if (env.NODE_ENV !== 'test') {
+    app.enableShutdownHooks();
+  }
 
   await app.init();
   await fastifyInstance.ready();
