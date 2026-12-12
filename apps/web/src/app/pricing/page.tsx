@@ -31,7 +31,7 @@ export default async function PricingPage() {
             <div
               key={tier.id}
               className={cn(
-                'flex flex-col justify-between rounded-[2px] border p-8 sm:p-9',
+                'flex min-w-0 flex-col justify-between rounded-[2px] border p-6 sm:p-9',
                 tier.highlighted
                   ? 'border-[#D6BF8B] bg-[#14251E] text-[#F7F5EF]'
                   : 'border-[#101512]/10 bg-white text-[#101512]',
@@ -92,7 +92,8 @@ export default async function PricingPage() {
                   className={buttonVariants({
                     variant: tier.highlighted ? 'gold' : 'primary',
                     size: 'md',
-                    className: 'w-full',
+                    className:
+                      'w-full whitespace-normal px-5 text-center sm:whitespace-nowrap sm:px-8',
                   })}
                 >
                   {tier.ctaLabel}

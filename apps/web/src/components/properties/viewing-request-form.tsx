@@ -200,7 +200,11 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
 
       <button
         type="submit"
-        className={buttonVariants({ variant: 'primary', size: 'md', className: 'w-full' })}
+        className={buttonVariants({
+          variant: 'primary',
+          size: 'md',
+          className: 'w-full whitespace-normal px-5 text-center sm:whitespace-nowrap sm:px-8',
+        })}
       >
         Validate Viewing Request (Demo)
       </button>

@@ -101,7 +101,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
         <DemoNotice message="This residence is a demonstration listing with illustrative architecture, pricing, floor plans, and inquiry workflows pending Phase 04–06 backend services." />
 
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-12 lg:col-span-8">
+          <div className="min-w-0 space-y-12 lg:col-span-8">
             <div className="grid grid-cols-2 gap-4 rounded-[2px] border border-[#101512]/10 bg-white p-6 sm:grid-cols-4">
               <div className="space-y-1">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#14251E]/60">
@@ -202,7 +202,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
             <FloorPlanTabs floorPlans={property.floorPlans} />
           </div>
 
-          <aside className="space-y-6 lg:col-span-4">
+          <aside className="min-w-0 space-y-6 lg:col-span-4">
             {agent && agency ? (
               <div className="rounded-[2px] border border-[#14251E]/15 bg-[#14251E] p-6 text-[#F7F5EF] sm:p-7">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D6BF8B]">

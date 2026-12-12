@@ -88,7 +88,7 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute inset-x-0 -bottom-[21px] h-[2px] bg-[#14251E] transition-transform duration-300',
+                    'absolute inset-x-0 bottom-0 h-[2px] bg-[#14251E] transition-transform duration-300 sm:-bottom-[21px]',
                     active ? 'scale-x-100' : 'scale-x-0',
                   )}
                 />
