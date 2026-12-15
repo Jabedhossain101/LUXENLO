@@ -5,44 +5,58 @@
 @source '../../../../packages/ui/src';
 
 :root {
-  /* Brand */
-  --lux-primary: #14251e;
-  --lux-primary-hover: #1d352b;
-  --lux-primary-deep: #0e1a15;
-  --lux-accent: #d6bf8b;
-  --lux-accent-strong: #c2a66b;
-  --lux-gold-ink: #7a6532; /* gold for text on light surfaces — 5.1:1 on ivory */
-  --lux-bg: #f7f5ef;
+  /* Phase 02.2 Luxury Editorial Palette */
+  --lux-midnight: #101820;
+  --lux-midnight-soft: #16212c;
+  --lux-mediterranean: #183f76;
+  --lux-mediterranean-deep: #12305b;
+  --lux-coastal: #b5cedb;
+  --lux-coastal-soft: #d9e6ee;
+  --lux-ivory: #f4f1e8;
+  --lux-ivory-muted: #e9e4d7;
+  --lux-champagne: #c5a87c;
+  --lux-champagne-light: #dcc59f;
+  --lux-gold-ink: #785f36; /* WCAG AA 5.3:1 on ivory */
+  --lux-emerald: #14251e;
+  --lux-emerald-hover: #1d352b;
+
+  /* Semantic Aliases */
+  --lux-primary: #101820;
+  --lux-primary-hover: #183f76;
+  --lux-primary-deep: #0b1117;
+  --lux-accent: #c5a87c;
+  --lux-accent-strong: #b3925f;
+  --lux-bg: #f4f1e8;
   --lux-surface: #ffffff;
-  --lux-surface-muted: #efece3;
-  --lux-dark: #101512;
-  --lux-dark-surface: #171e1a;
+  --lux-surface-muted: #e9e4d7;
+  --lux-dark: #101820;
+  --lux-dark-surface: #16212c;
 
   /* Ink */
-  --lux-ink: #101512;
-  --lux-ink-secondary: rgba(16, 21, 18, 0.74);
-  --lux-ink-muted: rgba(16, 21, 18, 0.62);
-  --lux-border: rgba(16, 21, 18, 0.12);
-  --lux-border-strong: rgba(20, 37, 30, 0.3);
-  --lux-border-gold: rgba(214, 191, 139, 0.4);
+  --lux-ink: #101820;
+  --lux-ink-secondary: rgba(16, 24, 32, 0.76);
+  --lux-ink-muted: rgba(16, 24, 32, 0.6);
+  --lux-border: rgba(16, 24, 32, 0.12);
+  --lux-border-strong: rgba(16, 24, 32, 0.28);
+  --lux-border-gold: rgba(197, 168, 124, 0.42);
 
   /* Radii / shadow */
   --lux-radius-none: 0px;
   --lux-radius-xs: 2px;
   --lux-radius-sm: 4px;
-  --lux-shadow-subtle: 0 14px 40px -22px rgba(16, 21, 18, 0.28);
-  --lux-shadow-elevated: 0 40px 80px -30px rgba(16, 21, 18, 0.42);
+  --lux-shadow-subtle: 0 18px 46px -24px rgba(16, 24, 32, 0.28);
+  --lux-shadow-elevated: 0 42px 84px -32px rgba(16, 24, 32, 0.46);
 
   /* Layout */
   --lux-container: 90rem;
   --lux-gutter: clamp(1.25rem, 0.5rem + 3vw, 4rem);
-  --lux-section: clamp(5rem, 3rem + 7vw, 10rem);
+  --lux-section: clamp(5rem, 3rem + 7.5vw, 10.5rem);
   --lux-header-h: 5.5rem;
 
   /* Motion */
   --lux-duration-fast: 180ms;
-  --lux-duration-base: 320ms;
-  --lux-duration-editorial: 900ms;
+  --lux-duration-base: 340ms;
+  --lux-duration-editorial: 950ms;
   --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --lux-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
@@ -54,18 +68,27 @@
 }
 
 @theme inline {
-  --color-lux-primary: #14251e;
-  --color-lux-primary-hover: #1d352b;
-  --color-lux-accent: #d6bf8b;
-  --color-lux-accent-strong: #c2a66b;
-  --color-lux-gold-ink: #7a6532;
-  --color-lux-bg: #f7f5ef;
-  --color-lux-surface: #ffffff;
-  --color-lux-surface-muted: #efece3;
-  --color-lux-dark: #101512;
-  --color-lux-dark-surface: #171e1a;
+  --color-lux-midnight: #101820;
+  --color-lux-mediterranean: #183f76;
+  --color-lux-coastal: #b5cedb;
+  --color-lux-ivory: #f4f1e8;
+  --color-lux-champagne: #c5a87c;
+  --color-lux-emerald: #14251e;
 
+  --color-lux-primary: #101820;
+  --color-lux-primary-hover: #183f76;
+  --color-lux-accent: #c5a87c;
+  --color-lux-accent-strong: #b3925f;
+  --color-lux-gold-ink: #785f36;
+  --color-lux-bg: #f4f1e8;
+  --color-lux-surface: #ffffff;
+  --color-lux-surface-muted: #e9e4d7;
+  --color-lux-dark: #101820;
+  --color-lux-dark-surface: #16212c;
+
+  --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
@@ -73,32 +96,45 @@
   --breakpoint-xs: 30rem;
 }
 
-/* ---------- Fluid typography (named "type-*" so tailwind-merge never confuses them with colours) ---------- */
-@utility type-display {
-  font-family: var(--font-serif);
+/* ---------- Fluid Editorial Typography ---------- */
+@utility type-monument {
+  font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.85rem, 1.35rem + 6.4vw, 7.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.022em;
+  font-size: clamp(3.15rem, 1.2rem + 8.6vw, 9.75rem);
+  line-height: 0.9;
+  letter-spacing: 0.08em;
+}
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 1.1rem + 5.6vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+@utility type-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 1.3rem + 2.8vw, 4.4rem);
+  line-height: 1.05;
 }
 @utility type-title-xl {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.5rem, 1.5rem + 3.8vw, 5.25rem);
+  font-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.85rem);
   line-height: 1.02;
   letter-spacing: -0.018em;
 }
 @utility type-title-lg {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.1rem, 1.4rem + 2.5vw, 3.75rem);
+  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.6rem);
   line-height: 1.06;
   letter-spacing: -0.014em;
 }
 @utility type-title-md {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.4rem);
+  font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.35rem);
   line-height: 1.12;
   letter-spacing: -0.01em;
 }

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-const BREAKPOINTS = [360, 390, 768, 1024, 1440, 1920] as const;
+const BREAKPOINTS = [320, 360, 375, 390, 430, 768, 1024, 1440, 1920] as const;
 
-test.describe('Luxenlo Phase 02.1 Public Experience', () => {
+test.describe('Luxenlo Phase 02.2 Public Experience', () => {
   test('homepage renders cleanly with zero console errors, proper CTA sizing, and loaded images', async ({
     page,
   }) => {
@@ -46,6 +46,13 @@ test.describe('Luxenlo Phase 02.1 Public Experience', () => {
 
     const hero = page.locator('section[aria-roledescription="carousel"]');
     await expect(hero).toContainText('01');
+    await expect(hero).toHaveAttribute('data-ambiance', 'night');
+
+    // Verify BY DAY / BY NIGHT interactive transition
+    await page.getByRole('button', { name: /by day/i }).click();
+    await expect(hero).toHaveAttribute('data-ambiance', 'day');
+    await page.getByRole('button', { name: /by night/i }).click();
+    await expect(hero).toHaveAttribute('data-ambiance', 'night');
 
     await page.getByRole('button', { name: /next residence slide/i }).click();
     await expect(hero).toContainText('02');
@@ -74,7 +81,7 @@ test.describe('Luxenlo Phase 02.1 Public Experience', () => {
 
     await page.evaluate(() => window.scrollTo(0, 320));
     await expect(header).toHaveAttribute('data-scrolled', 'true');
-    await expect(header).toHaveCSS('background-color', 'rgb(20, 37, 30)');
+    await expect(header).toHaveCSS('background-color', 'rgb(16, 24, 32)');
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(header).toHaveAttribute('data-scrolled', 'false');

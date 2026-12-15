@@ -29,6 +29,34 @@ const CATEGORY_IMAGES: Record<PropertyCategory, string> = {
   'commercial-properties': '/images/prop-commercial-zurich.jpg',
 };
 
+const ARCHITECTURAL_PILLARS = [
+  {
+    index: '01',
+    title: 'Natural Light & Orientation',
+    description:
+      'Every residence is evaluated for solar geometry, horizon sightlines, and how daylight transforms stone, timber, and water from dawn through blue hour.',
+    imageSrc: '/images/interior-suite-terrace.jpg',
+    imageAlt: 'Sunlit luxury suite opening onto a tranquil architectural terrace at dawn',
+  },
+  {
+    index: '02',
+    title: 'Material Honesty',
+    description:
+      'Honed travertine, wide-plank European oak, hand-rubbed bronze, and regional limestone chosen to age with quiet dignity rather than trend cycles.',
+    imageSrc: '/images/interior-kitchen-marble.jpg',
+    imageAlt: 'Sculptural Calacatta Viola marble kitchen island and bespoke bronze cabinetry',
+  },
+  {
+    index: '03',
+    title: 'Sanctuary & Privacy',
+    description:
+      'Discreet arrivals, terraced landscaping, and acoustic stillness engineered for principals, collectors, and multi-generational family offices.',
+    imageSrc: '/images/prop-estate-provence.jpg',
+    imageAlt:
+      'Restored Provençal limestone country estate surrounded by olive groves and cypresses',
+  },
+] as const;
+
 export default async function HomePage() {
   const [featuredProperties, categoryCounts, locations, destinations, featuredAgents, articles] =
     await Promise.all([
@@ -48,34 +76,123 @@ export default async function HomePage() {
   const otherArticles = articles.slice(1, 4);
 
   return (
-    <div className="bg-[#F7F5EF] text-[#101512]">
-      {/* 1. Cinematic Full-Viewport Hero Slider */}
+    <div className="bg-[#F4F1E8] text-[#101820]">
+      {/* Section 01 — Cinematic Hero with Matched BY DAY / BY NIGHT */}
       <HeroSlider />
 
-      {/* 2. Architectural Property Search Band (cleanly framed, zero hero overlap) */}
+      {/* Section 02 — Brand Manifesto (Coastal Blue Editorial Band) */}
       <section
-        aria-label="Property search"
-        className="border-b border-[#101512]/10 bg-[#EFECE3]/65 py-10 sm:py-14"
+        id="manifesto"
+        className="section-y border-b border-[#101820]/12 bg-[#B5CEDB] text-[#101820]"
       >
         <Container size="wide">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="space-y-8 lg:col-span-7">
+              <div className="flex items-center gap-4">
+                <span className="font-serif text-sm italic text-[#183F76]">01</span>
+                <span aria-hidden="true" className="h-px w-10 bg-[#101820]/35" />
+                <p className="type-eyebrow !text-[10px] text-[#183F76]">The Luxenlo Manifesto</p>
+              </div>
+
+              <WordReveal
+                as="h2"
+                text="Architecture Chosen for _Quiet_ Permanence."
+                emphasisClassName="font-serif italic font-light text-[#183F76]"
+                className="type-title-xl text-[#101820]"
+              />
+
+              <Reveal className="max-w-2xl space-y-5 text-[#101820]/82">
+                <p className="type-lead">
+                  Remarkable homes deserve more than crowded portals. Luxenlo curates international
+                  residences as architectural monographs—honoring proportion, regional stonework,
+                  waterline light, and enduring craft.
+                </p>
+                <p className="type-body text-[#101820]/74">
+                  Designed for discerning buyers and independent luxury brokerages alike, the
+                  platform pairs serene public discovery with tenant-isolated private
+                  representation.
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.1} className="flex flex-wrap items-center gap-4 pt-2">
+                <Link href="/about" className={buttonVariants({ variant: 'primary', size: 'md' })}>
+                  Our Philosophy
+                  <ArrowRightIcon />
+                </Link>
+                <Link
+                  href="/agencies"
+                  className={buttonVariants({ variant: 'outline', size: 'md' })}
+                >
+                  Partner Agencies
+                </Link>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-5">
+              <ImageReveal className="rounded-[2px] border border-[#101820]/15">
+                <ParallaxFrame className="relative aspect-[3/4] overflow-hidden bg-[#101820]">
+                  <div
+                    data-parallax-target=""
+                    data-reveal-img=""
+                    className="absolute -inset-y-[12%] inset-x-0"
+                  >
+                    <Image
+                      src="/images/brand-story-atrium.jpg"
+                      alt="Sunlit double-height travertine gallery atrium with sculptural bronze staircase and indoor olive tree"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      quality={85}
+                      className="object-cover"
+                    />
+                  </div>
+                </ParallaxFrame>
+              </ImageReveal>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Section 03 — Property Discovery (Warm Ivory Editorial Search Band) */}
+      <section
+        aria-label="Property search"
+        className="border-b border-[#101820]/10 bg-[#F4F1E8] py-14 sm:py-20"
+      >
+        <Container size="wide" className="space-y-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="flex items-center gap-4">
+              <span className="font-serif text-sm italic text-[#785F36]">02</span>
+              <span aria-hidden="true" className="h-px w-8 bg-[#101820]/25" />
+              <p className="type-eyebrow !text-[10px] text-[#785F36]">Residence Discovery</p>
+            </div>
+            <p className="text-xs text-[#101820]/62">
+              Filter by acquisition or lease, destination, typology, valuation, and suite count.
+            </p>
+          </div>
           <HeroSearchBar locations={locations} />
         </Container>
       </section>
 
-      {/* 3. Featured Properties — Asymmetric Editorial Gallery */}
-      <section className="section-y">
+      {/* Section 04 — The Curated Collection (Midnight Navy Dark Cinematic Showcase) */}
+      <section className="section-y bg-[#101820] text-[#F4F1E8]">
         <Container size="wide" className="space-y-14">
           <Reveal>
-            <div className="flex flex-col justify-between gap-6 border-b border-[#101512]/10 pb-8 md:flex-row md:items-end">
-              <SectionHeading
-                eyebrow="Signature Residences"
-                title="Featured Architectural Collection"
-                subtitle="Private lakeside pavilions, metropolitan penthouses, coastal decks, and restored heritage domains curated across six international enclaves."
-              />
+            <div className="flex flex-col justify-between gap-6 border-b border-[#C5A87C]/20 pb-8 md:flex-row md:items-end">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <span className="font-serif text-sm italic text-[#C5A87C]">03</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-[#C5A87C]/60" />
+                  <p className="type-eyebrow !text-[10px] text-[#C5A87C]">Signature Residences</p>
+                </div>
+                <h2 className="type-title-xl text-[#F4F1E8]">The Curated Collection</h2>
+                <p className="type-lead max-w-2xl text-[#F4F1E8]/75">
+                  Private lakeside pavilions, lateral penthouses, coastal decks, and restored
+                  heritage domains across six international enclaves.
+                </p>
+              </div>
               <Link
                 href="/properties"
                 className={buttonVariants({
-                  variant: 'outline',
+                  variant: 'outlineLight',
                   size: 'md',
                   className: 'shrink-0 self-start md:self-auto',
                 })}
@@ -104,84 +221,85 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 4. Brand Story — Asymmetric Split-Screen with Scrubbed Parallax */}
-      <section className="section-y border-y border-[#101512]/10 bg-[#EFECE3]/70">
+      {/* Section 05 — Architectural Experiences (Sticky Editorial Storytelling on Warm Ivory) */}
+      <section className="section-y border-b border-[#101820]/10 bg-[#F4F1E8] text-[#101820]">
         <Container size="wide">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <ImageReveal className="rounded-[2px]">
-                <ParallaxFrame className="relative aspect-[3/4] overflow-hidden bg-[#14251E]">
-                  <div
-                    data-parallax-target=""
-                    data-reveal-img=""
-                    className="absolute -inset-y-[12%] inset-x-0"
-                  >
-                    <Image
-                      src="/images/brand-story-atrium.jpg"
-                      alt="Sunlit double-height travertine gallery atrium with sculptural bronze staircase and indoor olive tree"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 48vw"
-                      quality={82}
-                      className="object-cover"
-                    />
-                  </div>
-                </ParallaxFrame>
-              </ImageReveal>
-            </div>
-
-            <div className="space-y-8 lg:col-span-6">
-              <p className="type-eyebrow inline-flex items-center gap-4 text-[#7A6532]">
-                <span aria-hidden="true" className="h-px w-8 bg-[#7A6532]" />
-                The Luxenlo Ethos
-              </p>
-
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="space-y-6 lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
+              <div className="flex items-center gap-4">
+                <span className="font-serif text-sm italic text-[#785F36]">04</span>
+                <span aria-hidden="true" className="h-px w-8 bg-[#101820]/25" />
+                <p className="type-eyebrow !text-[10px] text-[#785F36]">
+                  Architectural Experiences
+                </p>
+              </div>
               <WordReveal
                 as="h2"
-                text="Where Architecture Meets _Quiet_ Permanence."
-                className="type-title-xl text-[#14251E]"
+                text="Crafted Around _Light,_ Stone & Silence."
+                emphasisClassName="font-serif italic font-light text-[#183F76]"
+                className="type-title-lg text-[#101820]"
               />
+              <p className="type-lead text-[#101820]/74">
+                Beyond square footage, true residential luxury lives in tactile materials,
+                considered proportions, and effortless privacy.
+              </p>
+              <p className="type-script text-[#785F36]">Timeless Proportion</p>
+            </div>
 
-              <Reveal className="space-y-5 text-[#101512]/76">
-                <p className="type-lead">
-                  Exceptional residences deserve more than crowded portals. Luxenlo presents every
-                  home as an editorial monograph—honoring natural light, regional stonework,
-                  floor-plan proportion, and landscape context.
-                </p>
-                <p className="type-body">
-                  Built for international collectors and independent luxury brokerages alike, the
-                  platform pairs serene public discovery with private, tenant-isolated agency
-                  representation.
-                </p>
-              </Reveal>
-
-              <Reveal delay={0.12} className="flex flex-wrap items-center gap-4 pt-2">
-                <Link href="/about" className={buttonVariants({ variant: 'primary', size: 'md' })}>
-                  Our Philosophy
-                  <ArrowRightIcon />
-                </Link>
-                <Link
-                  href="/agencies"
-                  className={buttonVariants({ variant: 'outline', size: 'md' })}
+            <div className="space-y-12 lg:col-span-7">
+              {ARCHITECTURAL_PILLARS.map((pillar) => (
+                <article
+                  key={pillar.index}
+                  className="grid gap-6 border-t border-[#101820]/12 pt-8 sm:grid-cols-12 sm:items-center"
                 >
-                  Partner Agencies
-                </Link>
-              </Reveal>
+                  <div className="sm:col-span-6">
+                    <ImageReveal className="rounded-[2px]">
+                      <div
+                        data-reveal-img=""
+                        className="relative aspect-[4/3] overflow-hidden bg-[#101820]"
+                      >
+                        <Image
+                          src={pillar.imageSrc}
+                          alt={pillar.imageAlt}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 35vw"
+                          quality={82}
+                          className="object-cover"
+                        />
+                      </div>
+                    </ImageReveal>
+                  </div>
+                  <div className="space-y-3 sm:col-span-6 sm:pl-2">
+                    <span className="font-serif text-lg italic text-[#785F36]">{pillar.index}</span>
+                    <h3 className="type-title-sm text-[#101820]">{pillar.title}</h3>
+                    <p className="text-sm leading-relaxed text-[#101820]/72">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </Container>
       </section>
 
-      {/* 5. Exclusive Destinations — Immersive Deep Emerald Mosaic */}
-      <section className="section-y bg-[#14251E] text-[#F7F5EF]">
+      {/* Section 06 — Exclusive Destinations (Mediterranean Blue Showcase) */}
+      <section className="section-y bg-[#183F76] text-[#F4F1E8]">
         <Container size="wide" className="space-y-14">
           <Reveal>
-            <div className="flex flex-col justify-between gap-6 border-b border-[#D6BF8B]/20 pb-8 md:flex-row md:items-end">
-              <SectionHeading
-                eyebrow="International Enclaves"
-                title="Exclusive Destinations"
-                subtitle="Explore residences positioned across Europe's historic lakes, capitals, coastlines, and the Gulf."
-                tone="dark"
-              />
+            <div className="flex flex-col justify-between gap-6 border-b border-[#F4F1E8]/20 pb-8 md:flex-row md:items-end">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <span className="font-serif text-sm italic text-[#C5A87C]">05</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-[#C5A87C]/70" />
+                  <p className="type-eyebrow !text-[10px] text-[#C5A87C]">International Enclaves</p>
+                </div>
+                <h2 className="type-title-xl text-[#F4F1E8]">Exclusive Destinations</h2>
+                <p className="type-lead max-w-2xl text-[#F4F1E8]/80">
+                  From Italian lakefronts and Mediterranean peninsulas to European capitals and
+                  Swiss alpine valleys.
+                </p>
+              </div>
               <Link
                 href="/properties"
                 className={buttonVariants({
@@ -190,81 +308,76 @@ export default async function HomePage() {
                   className: 'shrink-0 self-start md:self-auto',
                 })}
               >
-                All Locations
-                <ArrowUpRightIcon />
+                Explore All Regions
+                <ArrowRightIcon />
               </Link>
             </div>
           </Reveal>
 
-          {/* Top row: 2 panoramic editorial destinations */}
           <div className="grid gap-6 lg:grid-cols-2">
-            {featuredDestinations.map((destination, index) => (
-              <ImageReveal key={destination.slug} delay={index * 0.1} className="rounded-[2px]">
-                <Link
-                  href={buildPropertiesUrl({ location: destination.locationQuery })}
-                  className="group relative flex aspect-[16/10] flex-col justify-end overflow-hidden bg-[#101512] p-8 sm:p-10"
-                >
-                  <div data-reveal-img="" className="absolute inset-0">
-                    <Image
-                      src={destination.imageSrc}
-                      alt={`${destination.name}, ${destination.country}`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      quality={82}
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
-                    />
+            {featuredDestinations.map((dest) => (
+              <Link
+                key={dest.slug}
+                href={buildPropertiesUrl({ location: dest.locationQuery })}
+                className="group relative block aspect-[16/11] overflow-hidden rounded-[2px] border border-[#F4F1E8]/15 bg-[#101820]"
+              >
+                <Image
+                  src={dest.imageSrc}
+                  alt={`${dest.name}, ${dest.country}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  quality={82}
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#101820]/85 via-[#101820]/20 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-7 sm:p-9">
+                  <div className="space-y-2">
+                    <p className="type-eyebrow !text-[10px] text-[#C5A87C]">{dest.country}</p>
+                    <h3 className="type-title-md text-[#F4F1E8] transition-colors group-hover:text-[#DCC59F]">
+                      {dest.name}
+                    </h3>
+                    <p className="max-w-md text-xs leading-relaxed text-[#F4F1E8]/78">
+                      {dest.subtitle}
+                    </p>
                   </div>
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#101512]/80 via-[#101512]/20 to-transparent"
-                  />
-                  <div className="relative z-10 flex items-end justify-between gap-4">
-                    <div className="space-y-1.5">
-                      <p className="type-eyebrow !text-[10px] text-[#D6BF8B]">
-                        {destination.country}
-                      </p>
-                      <h3 className="type-title-md text-[#F7F5EF]">{destination.name}</h3>
-                      <p className="max-w-md text-xs text-[#F7F5EF]/80 sm:text-sm">
-                        {destination.subtitle}
-                      </p>
-                    </div>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D6BF8B]/45 text-[#D6BF8B] transition-colors group-hover:bg-[#D6BF8B] group-hover:text-[#101512]">
-                      <ArrowUpRightIcon animated={false} />
-                    </span>
-                  </div>
-                </Link>
-              </ImageReveal>
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#C5A87C]/50 text-[#C5A87C] transition-colors group-hover:bg-[#C5A87C] group-hover:text-[#101820]">
+                    <ArrowUpRightIcon />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
 
-          {/* Bottom row: 4 architectural destination tiles */}
-          <Reveal stagger={0.09} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {galleryDestinations.map((destination) => (
-              <div key={destination.slug} {...revealItemProps}>
+          <Reveal stagger={0.09} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {galleryDestinations.map((dest) => (
+              <div key={dest.slug} {...revealItemProps}>
                 <Link
-                  href={buildPropertiesUrl({ location: destination.locationQuery })}
-                  className="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[2px] bg-[#101512] p-6"
+                  href={buildPropertiesUrl({ location: dest.locationQuery })}
+                  className="group relative block aspect-[4/5] overflow-hidden rounded-[2px] border border-[#F4F1E8]/15 bg-[#101820]"
                 >
                   <Image
-                    src={destination.imageSrc}
-                    alt={`${destination.name}, ${destination.country}`}
+                    src={dest.imageSrc}
+                    alt={`${dest.name}, ${dest.country}`}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    quality={75}
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+                    quality={82}
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#101512]/85 via-[#101512]/20 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#101820]/85 via-[#101820]/20 to-transparent"
                   />
-                  <div className="relative z-10 space-y-1">
-                    <p className="type-eyebrow !text-[10px] text-[#D6BF8B]">
-                      {destination.country}
-                    </p>
-                    <h3 className="font-serif text-2xl font-medium text-[#F7F5EF]">
-                      {destination.name}
+                  <div className="absolute inset-x-0 bottom-0 space-y-1.5 p-6">
+                    <p className="type-eyebrow !text-[10px] text-[#C5A87C]">{dest.country}</p>
+                    <h3 className="font-serif text-2xl font-medium text-[#F4F1E8] transition-colors group-hover:text-[#DCC59F]">
+                      {dest.name}
                     </h3>
-                    <p className="line-clamp-2 text-xs text-[#F7F5EF]/75">{destination.subtitle}</p>
+                    <p className="line-clamp-2 text-xs leading-relaxed text-[#F4F1E8]/72">
+                      {dest.subtitle}
+                    </p>
                   </div>
                 </Link>
               </div>
@@ -273,49 +386,56 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 6. Property Categories — Asymmetric Architectural Index */}
-      <section className="section-y">
+      {/* Section 07 — Property Categories (Warm Ivory Typologies) */}
+      <section className="section-y bg-[#F4F1E8] text-[#101820]">
         <Container size="wide" className="space-y-14">
           <Reveal>
-            <SectionHeading
-              eyebrow="By Architectural Form"
-              title="Property Categories"
-              subtitle="Filter the portfolio directly by residential or heritage commercial typology."
-            />
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <span className="font-serif text-sm italic text-[#785F36]">06</span>
+                <span aria-hidden="true" className="h-px w-8 bg-[#101820]/25" />
+                <p className="type-eyebrow !text-[10px] text-[#785F36]">Architectural Typologies</p>
+              </div>
+              <SectionHeading
+                eyebrow="Curated Portfolio"
+                title="Browse by Property Category"
+                subtitle="Explore six distinct residential and institutional asset classes curated across international markets."
+              />
+            </div>
           </Reveal>
 
-          <Reveal stagger={0.08} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Reveal stagger={0.08} className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PROPERTY_CATEGORIES.map((category) => {
-              const count = categoryCounts[category];
+              const count = categoryCounts[category] ?? 0;
               return (
                 <div key={category} {...revealItemProps}>
                   <Link
                     href={buildPropertiesUrl({ category })}
-                    className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[2px] bg-[#14251E] p-7 text-[#F7F5EF]"
+                    className="group relative block aspect-[4/3] overflow-hidden rounded-[2px] border border-[#101820]/10 bg-[#101820]"
                   >
                     <Image
                       src={CATEGORY_IMAGES[category]}
                       alt={CATEGORY_LABELS[category]}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      quality={75}
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      quality={82}
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none"
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#101512]/85 via-[#101512]/30 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#101820]/85 via-[#101820]/25 to-transparent"
                     />
-                    <div className="relative z-10 space-y-2">
-                      <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D6BF8B]">
-                        <span>
+                    <div className="absolute inset-x-0 bottom-0 space-y-2 p-7">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="type-eyebrow !text-[10px] text-[#C5A87C]">
                           {count} {count === 1 ? 'Residence' : 'Residences'}
                         </span>
-                        <ArrowUpRightIcon />
+                        <ArrowUpRightIcon className="h-4 w-4 text-[#F4F1E8]/80 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C5A87C]" />
                       </div>
-                      <h3 className="font-serif text-3xl font-medium text-[#F7F5EF]">
+                      <h3 className="type-title-sm text-[#F4F1E8] transition-colors group-hover:text-[#DCC59F]">
                         {CATEGORY_LABELS[category]}
                       </h3>
-                      <p className="line-clamp-2 text-xs leading-relaxed text-[#F7F5EF]/80">
+                      <p className="line-clamp-2 text-xs leading-relaxed text-[#F4F1E8]/76">
                         {CATEGORY_DESCRIPTIONS[category]}
                       </p>
                     </div>
@@ -327,16 +447,23 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 7. Featured Advisors — Quiet Editorial Presentation */}
-      <section className="section-y border-y border-[#101512]/10 bg-[#EFECE3]/65">
+      {/* Section 08 — Featured Advisors (Soft Coastal Blue with Preserved Luxury Monograms) */}
+      <section className="section-y border-y border-[#101820]/10 bg-[#D9E6EE]/65 text-[#101820]">
         <Container size="wide" className="space-y-12">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <SectionHeading
-                eyebrow="Private Representation"
-                title="Featured Advisors"
-                subtitle="Regional specialists representing architectural residences across Europe, the United Kingdom, Switzerland, and the Gulf."
-              />
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <span className="font-serif text-sm italic text-[#183F76]">07</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-[#101820]/25" />
+                  <p className="type-eyebrow !text-[10px] text-[#183F76]">Private Representation</p>
+                </div>
+                <h2 className="type-title-lg text-[#101820]">Featured Advisors</h2>
+                <p className="type-lead max-w-2xl text-[#101820]/74">
+                  Regional specialists representing architectural residences across Europe, the
+                  United Kingdom, Switzerland, and the Gulf.
+                </p>
+              </div>
               <Link
                 href="/agents"
                 className={buttonVariants({
@@ -356,7 +483,7 @@ export default async function HomePage() {
               <div key={agent.id} {...revealItemProps}>
                 <Link
                   href={`/agents/${agent.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-[2px] border border-[#101512]/10 bg-white transition-shadow duration-300 hover:shadow-[var(--lux-shadow-subtle)]"
+                  className="group flex flex-col overflow-hidden rounded-[2px] border border-[#101820]/10 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-[#C5A87C]/70 hover:shadow-[var(--lux-shadow-subtle)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-[#14251E]">
                     <AdvisorMonogram
@@ -366,11 +493,11 @@ export default async function HomePage() {
                     />
                   </div>
                   <div className="space-y-2 p-7">
-                    <p className="type-eyebrow !text-[10px] text-[#7A6532]">{agent.location}</p>
-                    <h3 className="type-title-sm text-[#14251E] transition-colors group-hover:text-[#7A6532]">
+                    <p className="type-eyebrow !text-[10px] text-[#785F36]">{agent.location}</p>
+                    <h3 className="type-title-sm text-[#101820] transition-colors group-hover:text-[#183F76]">
                       {agent.name}
                     </h3>
-                    <p className="text-xs leading-relaxed text-[#101512]/70">
+                    <p className="text-xs leading-relaxed text-[#101820]/70">
                       {agent.specialization}
                     </p>
                   </div>
@@ -381,16 +508,25 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 8. Journal & Insights — Magazine Layout */}
-      <section className="section-y">
+      {/* Section 09 — The Luxenlo Journal (Magazine Editorial Layout) */}
+      <section className="section-y bg-[#F4F1E8] text-[#101820]">
         <Container size="wide" className="space-y-14">
           <Reveal>
-            <div className="flex flex-col justify-between gap-6 border-b border-[#101512]/10 pb-8 md:flex-row md:items-end">
-              <SectionHeading
-                eyebrow="The Journal"
-                title="Architecture, Materiality & Markets"
-                subtitle="Essays examining timeless residential proportion, regional craft, and cross-border stewardship."
-              />
+            <div className="flex flex-col justify-between gap-6 border-b border-[#101820]/10 pb-8 md:flex-row md:items-end">
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <span className="font-serif text-sm italic text-[#785F36]">08</span>
+                  <span aria-hidden="true" className="h-px w-8 bg-[#101820]/25" />
+                  <p className="type-eyebrow !text-[10px] text-[#785F36]">The Luxenlo Journal</p>
+                </div>
+                <h2 className="type-title-lg text-[#101820]">
+                  Architecture, Materiality &amp; Markets
+                </h2>
+                <p className="type-lead max-w-2xl text-[#101820]/74">
+                  Essays examining timeless residential proportion, regional craft, and cross-border
+                  stewardship.
+                </p>
+              </div>
               <Link
                 href="/journal"
                 className={buttonVariants({
@@ -410,31 +546,31 @@ export default async function HomePage() {
               <div className="lg:col-span-6">
                 <Link
                   href={`/journal/${leadArticle.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-[2px] border border-[#101512]/10 bg-white"
+                  className="group flex h-full flex-col overflow-hidden rounded-[2px] border border-[#101820]/10 bg-white transition-shadow duration-300 hover:shadow-[var(--lux-shadow-subtle)]"
                 >
-                  <ImageReveal className="aspect-[16/10] bg-[#14251E]">
+                  <ImageReveal className="aspect-[16/10] bg-[#101820]">
                     <div data-reveal-img="" className="relative h-full w-full">
                       <Image
                         src={leadArticle.coverImage}
                         alt={leadArticle.title}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        sizes="(max-width: 1024px) 100vw, 48vw"
                         quality={82}
-                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045] motion-reduce:transition-none"
                       />
                     </div>
                   </ImageReveal>
                   <div className="flex flex-1 flex-col justify-between space-y-5 p-8">
                     <div className="space-y-3">
-                      <p className="type-eyebrow !text-[10px] text-[#7A6532]">
+                      <p className="type-eyebrow !text-[10px] text-[#785F36]">
                         {leadArticle.category} · {leadArticle.readTimeMinutes} Min Read
                       </p>
-                      <h3 className="type-title-md text-[#14251E] transition-colors group-hover:text-[#7A6532]">
+                      <h3 className="type-title-md text-[#101820] transition-colors group-hover:text-[#183F76]">
                         {leadArticle.title}
                       </h3>
-                      <p className="type-body text-[#101512]/72">{leadArticle.excerpt}</p>
+                      <p className="type-body text-[#101820]/72">{leadArticle.excerpt}</p>
                     </div>
-                    <span className="group/btn inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#14251E]">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#101820] group-hover:text-[#183F76]">
                       Read Essay
                       <ArrowRightIcon />
                     </span>
@@ -443,31 +579,31 @@ export default async function HomePage() {
               </div>
             ) : null}
 
-            <Reveal stagger={0.1} className="flex flex-col justify-between gap-5 lg:col-span-6">
+            <Reveal stagger={0.1} className="flex flex-col justify-between gap-6 lg:col-span-6">
               {otherArticles.map((article) => (
                 <div key={article.slug} {...revealItemProps}>
                   <Link
                     href={`/journal/${article.slug}`}
-                    className="group grid gap-5 rounded-[2px] border border-[#101512]/10 bg-white p-5 transition-colors hover:border-[#14251E]/35 sm:grid-cols-12"
+                    className="group grid gap-5 rounded-[2px] border border-[#101820]/10 bg-white p-5 transition-colors hover:border-[#C5A87C]/70 sm:grid-cols-12 sm:items-center"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[#14251E] sm:col-span-4">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[#101820] sm:col-span-5">
                       <Image
                         src={article.coverImage}
                         alt={article.title}
                         fill
-                        sizes="(max-width: 640px) 100vw, 200px"
-                        quality={75}
-                        className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                        sizes="(max-width: 640px) 100vw, 22vw"
+                        quality={82}
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05] motion-reduce:transition-none"
                       />
                     </div>
-                    <div className="flex flex-col justify-center space-y-2 sm:col-span-8">
-                      <p className="type-eyebrow !text-[10px] text-[#7A6532]">
-                        {article.category} · {article.readTimeMinutes} Min Read
+                    <div className="space-y-2.5 sm:col-span-7">
+                      <p className="type-eyebrow !text-[10px] text-[#785F36]">
+                        {article.category} · {article.readTimeMinutes} Min
                       </p>
-                      <h3 className="type-title-sm text-[#14251E] transition-colors group-hover:text-[#7A6532]">
+                      <h3 className="font-serif text-xl font-medium leading-snug text-[#101820] transition-colors group-hover:text-[#183F76]">
                         {article.title}
                       </h3>
-                      <p className="line-clamp-2 text-xs leading-relaxed text-[#101512]/70">
+                      <p className="line-clamp-2 text-xs leading-relaxed text-[#101820]/70">
                         {article.excerpt}
                       </p>
                     </div>
@@ -479,51 +615,53 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* 9. Final Full-Width Cinematic CTA */}
-      <section className="relative overflow-hidden bg-[#101512] py-28 text-[#F7F5EF] sm:py-36">
-        <Image
-          src="/images/hero-residence.jpg"
-          alt="Cantilevered Mediterranean cliffside residence glowing warmly at twilight"
-          fill
-          sizes="100vw"
-          quality={82}
-          className="object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,21,18,0.82)_0%,rgba(20,37,30,0.58)_55%,rgba(16,21,18,0.38)_100%)]"
-        />
+      {/* Section 10 — Cinematic Final CTA (Full-Bleed Midnight Navy & Architecture) */}
+      <section className="relative overflow-hidden bg-[#101820] py-28 text-[#F4F1E8] sm:py-36">
+        <div className="absolute inset-0">
+          <Image
+            src="/images/hero-twilight-3.jpg"
+            alt="Illuminated architectural residence at blue hour"
+            fill
+            sizes="100vw"
+            quality={85}
+            className="object-cover opacity-40"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#101820]/95 via-[#101820]/78 to-[#183F76]/55"
+          />
+        </div>
 
         <Container size="wide" className="relative z-10">
-          <div className="max-w-2xl space-y-8">
-            <p className="type-eyebrow inline-flex items-center gap-4 text-[#D6BF8B]">
-              <span aria-hidden="true" className="h-px w-8 bg-[#D6BF8B]" />
-              Beyond Ordinary Living
-            </p>
+          <div className="max-w-3xl space-y-7">
+            <p className="type-script text-[#C5A87C]">Private Representation</p>
             <WordReveal
               as="h2"
-              text="Begin Your Private _Search_ Today."
-              className="type-title-xl text-[#F7F5EF]"
+              text="Elevate Your Residence or _Brokerage_ Practice."
+              emphasisClassName="font-serif italic font-light text-[#DCC59F]"
+              className="type-title-xl text-[#F4F1E8]"
             />
-            <Reveal className="type-lead max-w-xl text-[#F7F5EF]/85">
-              Explore our curated portfolio of villas, penthouses, and estates—or inquire about
-              bringing your brokerage onto the Luxenlo platform.
-            </Reveal>
-            <Reveal delay={0.1} className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/properties"
-                className={buttonVariants({ variant: 'secondary', size: 'lg' })}
-              >
-                Explore Properties
-                <ArrowRightIcon />
-              </Link>
-              <Link
-                href="/contact"
-                className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
-              >
-                Speak With Us
-                <ArrowUpRightIcon />
-              </Link>
+            <Reveal className="space-y-7">
+              <p className="type-lead max-w-2xl text-[#F4F1E8]/80">
+                Explore curated international properties, inquire about listing representation, or
+                review Luxenlo’s multi-tenant agency workspace architecture.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  href="/properties"
+                  className={buttonVariants({ variant: 'secondary', size: 'lg' })}
+                >
+                  Explore Residences
+                  <ArrowRightIcon />
+                </Link>
+                <Link
+                  href="/pricing"
+                  className={buttonVariants({ variant: 'outlineLight', size: 'lg' })}
+                >
+                  Agency Plans
+                  <ArrowUpRightIcon />
+                </Link>
+              </div>
             </Reveal>
           </div>
         </Container>

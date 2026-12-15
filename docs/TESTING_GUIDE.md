@@ -41,3 +41,11 @@ pnpm --filter @luxenlo/worker test
 - **No Fake Production Success:** Integration tests must never alter production behavior to return synthetic `200 OK` health checks.
 - **No Unbounded Mocks:** Prefer Fastify `app.inject()` with real NestJS DI, pipes, filters, and interceptors over superficial controller unit mocks.
 - **Report Honest Results:** Only report tests as passing after executing them against the final edited code.
+
+### Phase 02.2 Playwright E2E Coverage (`apps/web/e2e/public-experience.spec.ts`)
+
+- Verifies zero console/page errors, CTA sizing, and loaded imagery on `/`.
+- Verifies interactive `BY DAY` / `BY NIGHT` ambiance switching (`data-ambiance`) and hero slide navigation/pause without reload.
+- Verifies transparent homepage navbar (`rgba(0, 0, 0, 0)`, `backdrop-filter: none`), solid Midnight Navy (`rgb(16, 24, 32)`) transition on scroll, return-to-top transparency, and Escape-dismissible mobile menu.
+- Verifies URL-driven property search filtering, property detail navigation, shortlist toggle, and full-screen gallery lightbox.
+- Verifies zero horizontal overflow across all 9 responsive breakpoints (`320`, `360`, `375`, `390`, `430`, `768`, `1024`, `1440`, `1920`) under `prefers-reduced-motion: reduce`.

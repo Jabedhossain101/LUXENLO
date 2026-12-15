@@ -81,8 +81,8 @@ export function SiteHeader() {
         className={cn(
           'fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
           transparentOverHero
-            ? 'border-b border-[#F7F5EF]/15 bg-transparent text-[#F7F5EF]'
-            : 'border-b border-[#D6BF8B]/20 bg-[#14251E] text-[#F7F5EF] shadow-[0_14px_34px_-22px_rgba(16,21,18,0.65)]',
+            ? 'border-b border-[#F4F1E8]/15 bg-transparent text-[#F4F1E8]'
+            : 'border-b border-[#C5A87C]/20 bg-[#101820] text-[#F4F1E8] shadow-[0_14px_34px_-22px_rgba(16,24,32,0.75)]',
         )}
       >
         <Container
@@ -185,7 +185,7 @@ export function SiteHeader() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-              className="ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto bg-[#14251E] p-7 text-[#F7F5EF] shadow-2xl sm:p-9"
+              className="ml-auto flex h-full w-full max-w-sm flex-col justify-between overflow-y-auto bg-[#101820] p-7 text-[#F4F1E8] shadow-2xl sm:p-9"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="space-y-8">

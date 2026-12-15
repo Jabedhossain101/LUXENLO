@@ -52,3 +52,31 @@
 - **Motion (`MotionConfig reducedMotion="user"`):** Reserved for UI state transitions (mobile navigation drawer, filter drawer, gallery lightbox, FAQ accordion, portal modal, favorite tap micro-interaction).
 - **Scrolling Policy:** Native browser scrolling is preserved intentionally (Lenis omitted) to guarantee zero scroll-hijacking and clean keyboard/reduced-motion accessibility.
 - **Icons & Visual Assets:** `lucide-react` + custom directional SVG arrows (`@luxenlo/ui`) paired with self-hosted original architectural `.jpg` assets in `apps/web/public/images/` (generated exclusively for Luxenlo; optimized at runtime to AVIF/WebP via `next/image`), 2 bespoke monogram SVGs (`agent-2.svg`, `agent-3.svg`), and 3 architectural floor plan SVGs (`apps/web/public/images/floorplans/`).
+
+---
+
+## Phase 02.2 Creative Transformation Addendum
+
+### Coordinated Multi-Theme Palette
+
+- **Midnight Navy:** `#101820` — Dark cinematic showcases, scrolled sticky navigation, night hero base, monumental footer, primary ink on light surfaces.
+- **Mediterranean Blue:** `#183F76` — Exclusive Destinations showcase and editorial italic emphasis.
+- **Coastal Blue:** `#B5CEDB` (and soft tint `#D9E6EE`) — Brand Manifesto band, Featured Advisors surface, and property detail header band.
+- **Warm Ivory:** `#F4F1E8` — Primary editorial light surface and reading canvas.
+- **Champagne Gold:** `#C5A87C` (dark-surface accents, hairlines, primary hero/header CTAs; `#785F36` on light surfaces for WCAG AA contrast).
+- **Heritage Emerald:** `#14251E` — Preserved signature heritage tone used inside advisor monogram cards and brand continuity moments.
+
+### Editorial Typography System (Self-Hosted `@fontsource/*`)
+
+- **Display Serif:** `Bodoni Moda` (`400`, `400-italic`, `500`) — Monumental high-contrast Didone headlines (`type-monument`, `type-display`, `type-title-xl`, `type-title-lg`).
+- **Editorial Serif:** `Cormorant Garamond` (`300`–`600`, italic) — Refined subtitles, card titles, and italic emphasis.
+- **Calligraphic Script Accent:** `Pinyon Script` (`400`) — Signature editorial accents (`type-script`, e.g., _"Beyond Ordinary Living"_).
+- **Body & UI Sans:** `Manrope` (`400`–`700`) — Clean, legible body copy, navigation, and form controls.
+
+### Motion Architecture & Hero Day/Night System
+
+- **GSAP + ScrollTrigger:** `BrandIntro` (session-once, interruptible curtain), `ScrollProgress` (hairline top indicator), `HeroSlider` (matched 4K `BY DAY` / `BY NIGHT` crossfade, smooth `1.08 → 1.0` zoom, staggered word/CTA reveals, progress bar), `WordReveal`, `ImageReveal`, `ParallaxFrame`, and `Reveal`.
+- **Motion (`motion/react`):** `PageTransition` (route transitions + `ScrollTrigger.refresh()`), `layoutId` hero ambiance pill indicator, mobile drawer, and modal transitions.
+- **Reduced Motion:** All animations honor `prefers-reduced-motion: reduce`; `BrandIntro` and `ScrollProgress` disable automatically.
+- **Matched 4K Day/Night Hero Assets:** `hero-estate-day.jpg` and `hero-estate-night.jpg` (`3840×2561`, Pexels License Photo 28054849, pixel-locked color-graded pair of the same Mediterranean villa), supplemented by `hero-twilight-1.jpg` (`3840×2560`, Unsplash License) and `hero-twilight-3.jpg` (`3840×2560`, Unsplash License).
+- **Advisor Identity:** All demonstration advisors use the dynamic `AdvisorMonogram` SVG card component (deep emerald gradient, champagne-gold decorative framing, dynamic initials and location) rather than stock or AI-generated human portraits.

@@ -1,3 +1,6 @@
+import '@fontsource/bodoni-moda/400.css';
+import '@fontsource/bodoni-moda/400-italic.css';
+import '@fontsource/bodoni-moda/500.css';
 import '@fontsource/cormorant-garamond/300.css';
 import '@fontsource/cormorant-garamond/400.css';
 import '@fontsource/cormorant-garamond/400-italic.css';
@@ -8,12 +11,15 @@ import '@fontsource/manrope/400.css';
 import '@fontsource/manrope/500.css';
 import '@fontsource/manrope/600.css';
 import '@fontsource/manrope/700.css';
+import '@fontsource/pinyon-script/400.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '../components/layout/site-footer';
 import { SiteHeader } from '../components/layout/site-header';
+import { BrandIntro } from '../components/motion/brand-intro';
 import { MotionProvider } from '../components/motion/motion-provider';
 import { PageTransition } from '../components/motion/page-transition';
+import { ScrollProgress } from '../components/motion/scroll-progress';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -32,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#14251E',
+  themeColor: '#101820',
   width: 'device-width',
   initialScale: 1,
 };
@@ -50,14 +56,16 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_GATE_SCRIPT }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-[#F7F5EF] font-sans text-[#101512] antialiased">
+      <body className="flex min-h-screen flex-col bg-[#F4F1E8] font-sans text-[#101820] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[2px] focus:bg-[#14251E] focus:px-5 focus:py-3 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.16em] focus:text-[#F7F5EF]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[2px] focus:bg-[#101820] focus:px-5 focus:py-3 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.16em] focus:text-[#F4F1E8]"
         >
           Skip to content
         </a>
         <MotionProvider>
+          <ScrollProgress />
+          <BrandIntro />
           <SiteHeader />
           <main id="main-content" className="flex flex-1 flex-col">
             <PageTransition>{children}</PageTransition>

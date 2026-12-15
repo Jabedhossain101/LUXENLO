@@ -14,8 +14,10 @@
     "clean": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\""
   },
   "dependencies": {
+    "@fontsource/bodoni-moda": "^5.3.1",
     "@fontsource/cormorant-garamond": "^5.2.0",
     "@fontsource/manrope": "^5.2.0",
+    "@fontsource/pinyon-script": "^5.3.1",
     "@luxenlo/types": "workspace:*",
     "@luxenlo/ui": "workspace:*",
     "@luxenlo/validation": "workspace:*",

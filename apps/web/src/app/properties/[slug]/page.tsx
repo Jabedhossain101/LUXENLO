@@ -54,7 +54,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
 
   return (
     <div className="pb-24 pt-[86px]">
-      <section className="border-b border-[#101512]/10 bg-[#EFECE3]/65 py-12 sm:py-16">
+      <section className="border-b border-[#101820]/12 bg-[#D9E6EE]/55 py-12 sm:py-16">
         <Container size="wide" className="space-y-6">
           <Breadcrumb
             linkComponent={Link}

@@ -36,3 +36,18 @@
 | Unit & API Tests  | `pnpm.cmd -r --workspace-concurrency=1 test`      | Passed: `@luxenlo/validation` (2 suites, 10/10), `@luxenlo/worker` (1 suite, 1/1), `@luxenlo/api` (2 suites, 6/6)                                                                                 |
 | Playwright E2E    | `pnpm.cmd --filter @luxenlo/web test:e2e`         | Passed (`5/5` in Chrome: hero CTA sizing & zero console errors, slider controls, header scroll & mobile drawer, search/filter & lightbox/favorites, zero overflow at 360–1920px + reduced motion) |
 | Desktop Home Perf | Chrome `1440×900` (`next start`)                  | `domContentLoaded: 92ms`, `load: 316ms`, `FCP: 788ms`, `LCP: 788ms`, `CLS: 0`                                                                                                                     |
+
+---
+
+## Phase 02.2 Status Update (Creative Frontend Transformation)
+
+- **Status:** Completed and verified across static checks, unit/API tests, production build, and Playwright Chrome E2E (`320px–1920px`).
+- **Implemented in Phase 02.2:**
+  - Coordinated multi-theme editorial palette (`#101820` Midnight Navy, `#183F76` Mediterranean Blue, `#B5CEDB` Coastal Blue, `#F4F1E8` Warm Ivory, `#C5A87C` Champagne Gold, `#14251E` Heritage Emerald).
+  - Self-hosted `Bodoni Moda` + `Pinyon Script` + `Cormorant Garamond` + `Manrope` typography hierarchy.
+  - Full-viewport cinematic hero with pixel-locked 4K `BY DAY` / `BY NIGHT` ambiance switching, chamfered editorial frame, and scroll indicator.
+  - Session-once, interruptible `BrandIntro` curtain, hairline `ScrollProgress`, and smooth `PageTransition` with `ScrollTrigger.refresh()`.
+  - 11-section coordinated editorial homepage, monumental `SiteFooter`, updated `PageHero` across all public routes, and dynamic `AdvisorMonogram` cards for all demonstration advisors.
+- **Preserved / Still Planned for Future Phases:**
+  - All Phase 01 backend/database/worker foundations, Phase 02 routes, filtering/sorting, lightbox, floor plans, and client-side Zod demo forms remain intact.
+  - Authentication (Phase 03), live PostgreSQL property persistence (Phase 04+), real-time messaging, billing, and dashboards remain planned for their respective phases.
