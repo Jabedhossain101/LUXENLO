@@ -8,12 +8,19 @@ import {
 } from '@luxenlo/types';
 import { ArrowRightIcon, buttonVariants, cn } from '@luxenlo/ui';
 import { ChevronDown, Search } from 'lucide-react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import { buildPropertiesUrl, CATEGORY_LABELS } from '../../lib/catalog/format';
 
+export interface HeroEnclaveLink {
+  readonly name: string;
+  readonly query: string;
+}
+
 interface HeroSearchBarProps {
   locations: string[];
+  enclaves?: readonly HeroEnclaveLink[];
 }
 
 const PRICE_PRESETS = [
@@ -23,7 +30,7 @@ const PRICE_PRESETS = [
   { label: '$20M+', value: '20000000-' },
 ] as const;
 
-export function HeroSearchBar({ locations }: HeroSearchBarProps) {
+export function HeroSearchBar({ locations, enclaves }: HeroSearchBarProps) {
   const router = useRouter();
   const [intent, setIntent] = useState<ListingIntent>('buy');
   const [location, setLocation] = useState('');
@@ -63,11 +70,11 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
     <form
       onSubmit={handleSubmit}
       aria-label="Search curated residences"
-      className="rounded-[2px] border border-[#14251E]/14 bg-[#FFFFFF] p-6 shadow-[var(--lux-shadow-subtle)] sm:p-8 lg:p-9"
+      className="rounded-2xl border border-[#D69B7E]/35 bg-[#0B1526]/88 px-4 py-3.5 text-[#F6F3EC] shadow-[0_28px_64px_-20px_rgba(2,8,20,0.82)] backdrop-blur-xl sm:rounded-3xl sm:px-6 sm:py-4"
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#101512]/10 pb-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5 border-b border-[#D69B7E]/16 pb-2.5">
         <div
-          className="inline-flex items-center gap-6"
+          className="inline-flex items-center gap-5"
           role="group"
           aria-label="Acquisition or private lease"
         >
@@ -80,15 +87,15 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
                 onClick={() => setIntent(option)}
                 aria-pressed={active}
                 className={cn(
-                  'relative pb-2 text-xs font-semibold uppercase tracking-[0.22em] transition-colors',
-                  active ? 'text-[#14251E]' : 'text-[#101512]/50 hover:text-[#14251E]',
+                  'relative pb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors',
+                  active ? 'text-[#D69B7E]' : 'text-[#F6F3EC]/62 hover:text-[#F6F3EC]',
                 )}
               >
                 {option === 'buy' ? 'Buy' : 'Rent'}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'absolute inset-x-0 bottom-0 h-[2px] bg-[#14251E] transition-transform duration-300 sm:-bottom-[21px]',
+                    'absolute inset-x-0 bottom-0 h-[2px] bg-[#D69B7E] transition-transform duration-300 sm:-bottom-[11px]',
                     active ? 'scale-x-100' : 'scale-x-0',
                   )}
                 />
@@ -97,14 +104,33 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
           })}
         </div>
 
-        <p className="type-eyebrow !text-[10px] text-[#7A6532]">Curated International Portfolio</p>
+        {enclaves && enclaves.length > 0 ? (
+          <nav
+            aria-label="Featured international enclaves"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {enclaves.map((enclave) => (
+              <Link
+                key={enclave.name}
+                href={buildPropertiesUrl({ location: enclave.query })}
+                className="rounded-full border border-[#D69B7E]/22 bg-[#071631]/70 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F6F3EC]/85 transition-colors hover:border-[#D69B7E] hover:text-[#D69B7E]"
+              >
+                {enclave.name}
+              </Link>
+            ))}
+          </nav>
+        ) : (
+          <p className="type-eyebrow !text-[10px] text-[#D69B7E]">
+            Curated International Portfolio
+          </p>
+        )}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-        <div className="space-y-2 lg:col-span-3">
+      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+        <div className="space-y-1 lg:col-span-3">
           <label
             htmlFor="hero-search-location"
-            className="type-eyebrow block !text-[10px] text-[#14251E]/70"
+            className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-[#D69B7E]/90"
           >
             Location
           </label>
@@ -113,7 +139,7 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               id="hero-search-location"
               value={location}
               onChange={(event) => setLocation(event.target.value)}
-              className="min-h-12 w-full appearance-none rounded-[2px] border border-[#101512]/15 bg-[#F7F5EF]/60 py-3 pl-4 pr-10 text-sm text-[#101512] transition-colors focus:border-[#14251E] focus:outline-none"
+              className="min-h-10 w-full appearance-none rounded-full border border-[#D69B7E]/26 bg-[#071631]/80 py-2 pl-4 pr-9 text-xs text-[#F6F3EC] [color-scheme:dark] transition-colors hover:border-[#D69B7E]/55 focus:border-[#D69B7E] focus:outline-none sm:text-[13px]"
             >
               <option value="">All Destinations</option>
               {locations.map((loc) => (
@@ -123,16 +149,16 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#14251E]/55"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D69B7E]"
               aria-hidden="true"
             />
           </div>
         </div>
 
-        <div className="space-y-2 lg:col-span-3">
+        <div className="space-y-1 lg:col-span-3">
           <label
             htmlFor="hero-search-category"
-            className="type-eyebrow block !text-[10px] text-[#14251E]/70"
+            className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-[#D69B7E]/90"
           >
             Property Type
           </label>
@@ -141,7 +167,7 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               id="hero-search-category"
               value={category}
               onChange={(event) => setCategory(event.target.value as PropertyCategory | '')}
-              className="min-h-12 w-full appearance-none rounded-[2px] border border-[#101512]/15 bg-[#F7F5EF]/60 py-3 pl-4 pr-10 text-sm text-[#101512] transition-colors focus:border-[#14251E] focus:outline-none"
+              className="min-h-10 w-full appearance-none rounded-full border border-[#D69B7E]/26 bg-[#071631]/80 py-2 pl-4 pr-9 text-xs text-[#F6F3EC] [color-scheme:dark] transition-colors hover:border-[#D69B7E]/55 focus:border-[#D69B7E] focus:outline-none sm:text-[13px]"
             >
               <option value="">All Categories</option>
               {PROPERTY_CATEGORIES.map((item) => (
@@ -151,16 +177,16 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#14251E]/55"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D69B7E]"
               aria-hidden="true"
             />
           </div>
         </div>
 
-        <div className="space-y-2 lg:col-span-2">
+        <div className="space-y-1 lg:col-span-2">
           <label
             htmlFor="hero-search-price"
-            className="type-eyebrow block !text-[10px] text-[#14251E]/70"
+            className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-[#D69B7E]/90"
           >
             Price Range
           </label>
@@ -169,7 +195,7 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               id="hero-search-price"
               value={priceRange}
               onChange={(event) => setPriceRange(event.target.value)}
-              className="min-h-12 w-full appearance-none rounded-[2px] border border-[#101512]/15 bg-[#F7F5EF]/60 py-3 pl-4 pr-10 text-sm text-[#101512] transition-colors focus:border-[#14251E] focus:outline-none"
+              className="min-h-10 w-full appearance-none rounded-full border border-[#D69B7E]/26 bg-[#071631]/80 py-2 pl-4 pr-9 text-xs text-[#F6F3EC] [color-scheme:dark] transition-colors hover:border-[#D69B7E]/55 focus:border-[#D69B7E] focus:outline-none sm:text-[13px]"
             >
               {PRICE_PRESETS.map((preset) => (
                 <option key={preset.label} value={preset.value}>
@@ -178,16 +204,16 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#14251E]/55"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D69B7E]"
               aria-hidden="true"
             />
           </div>
         </div>
 
-        <div className="space-y-2 lg:col-span-2">
+        <div className="space-y-1 lg:col-span-2">
           <label
             htmlFor="hero-search-bedrooms"
-            className="type-eyebrow block !text-[10px] text-[#14251E]/70"
+            className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-[#D69B7E]/90"
           >
             Bedrooms
           </label>
@@ -196,7 +222,7 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               id="hero-search-bedrooms"
               value={bedrooms}
               onChange={(event) => setBedrooms(event.target.value)}
-              className="min-h-12 w-full appearance-none rounded-[2px] border border-[#101512]/15 bg-[#F7F5EF]/60 py-3 pl-4 pr-10 text-sm text-[#101512] transition-colors focus:border-[#14251E] focus:outline-none"
+              className="min-h-10 w-full appearance-none rounded-full border border-[#D69B7E]/26 bg-[#071631]/80 py-2 pl-4 pr-9 text-xs text-[#F6F3EC] [color-scheme:dark] transition-colors hover:border-[#D69B7E]/55 focus:border-[#D69B7E] focus:outline-none sm:text-[13px]"
             >
               <option value="">Any Bedrooms</option>
               <option value="2">2+ Bedrooms</option>
@@ -205,7 +231,7 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
               <option value="6">6+ Bedrooms</option>
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#14251E]/55"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D69B7E]"
               aria-hidden="true"
             />
           </div>
@@ -215,12 +241,12 @@ export function HeroSearchBar({ locations }: HeroSearchBarProps) {
           <button
             type="submit"
             className={buttonVariants({
-              variant: 'primary',
-              size: 'md',
-              className: 'w-full',
+              variant: 'secondary',
+              size: 'sm',
+              className: '!min-h-10 w-full',
             })}
           >
-            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Search
             <ArrowRightIcon className="hidden xl:inline-block" />
           </button>

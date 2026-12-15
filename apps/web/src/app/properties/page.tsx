@@ -93,9 +93,9 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
         {totalPages > 1 ? (
           <nav
             aria-label="Property pagination"
-            className="flex flex-wrap items-center justify-between gap-4 border-t border-[#101512]/10 pt-8"
+            className="flex flex-wrap items-center justify-between gap-4 border-t border-[#071631]/12 pt-8"
           >
-            <p className="type-eyebrow !text-[10px] text-[#101512]/60">
+            <p className="type-eyebrow !text-[10px] text-[#1C2430]/65">
               Page {page} of {totalPages}
             </p>
             <div className="flex items-center gap-2">

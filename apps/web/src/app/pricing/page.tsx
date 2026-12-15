@@ -33,8 +33,8 @@ export default async function PricingPage() {
               className={cn(
                 'flex min-w-0 flex-col justify-between rounded-[2px] border p-6 sm:p-9',
                 tier.highlighted
-                  ? 'border-[#D6BF8B] bg-[#14251E] text-[#F7F5EF]'
-                  : 'border-[#101512]/10 bg-white text-[#101512]',
+                  ? 'border-[#D69B7E]/70 bg-[#071631] text-[#F6F3EC]'
+                  : 'border-[#071631]/12 bg-white text-[#071631]',
               )}
             >
               <div className="space-y-6">
@@ -43,7 +43,7 @@ export default async function PricingPage() {
                   <h2
                     className={cn(
                       'pt-2 font-serif text-3xl font-medium',
-                      tier.highlighted ? 'text-[#F7F5EF]' : 'text-[#14251E]',
+                      tier.highlighted ? 'text-[#F6F3EC]' : 'text-[#071631]',
                     )}
                   >
                     {tier.name}
@@ -51,7 +51,7 @@ export default async function PricingPage() {
                   <p
                     className={cn(
                       'font-serif text-2xl font-medium',
-                      tier.highlighted ? 'text-[#D6BF8B]' : 'text-[#14251E]',
+                      tier.highlighted ? 'text-[#D69B7E]' : 'text-[#8F563D]',
                     )}
                   >
                     {tier.priceMonthly}
@@ -59,25 +59,30 @@ export default async function PricingPage() {
                   <p
                     className={cn(
                       'text-sm leading-relaxed',
-                      tier.highlighted ? 'text-[#F7F5EF]/75' : 'text-[#101512]/70',
+                      tier.highlighted ? 'text-[#F6F3EC]/78' : 'text-[#1C2430]/75',
                     )}
                   >
                     {tier.description}
                   </p>
                 </div>
 
-                <ul className="space-y-3 border-t border-current/15 pt-6 text-sm">
+                <ul
+                  className={cn(
+                    'space-y-3 border-t pt-6 text-sm',
+                    tier.highlighted ? 'border-[#D69B7E]/20' : 'border-[#071631]/10',
+                  )}
+                >
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3">
                       <Check
                         className={cn(
                           'mt-0.5 h-4 w-4 shrink-0',
-                          tier.highlighted ? 'text-[#D6BF8B]' : 'text-[#14251E]',
+                          tier.highlighted ? 'text-[#D69B7E]' : 'text-[#8F563D]',
                         )}
                         aria-hidden="true"
                       />
                       <span
-                        className={tier.highlighted ? 'text-[#F7F5EF]/85' : 'text-[#101512]/80'}
+                        className={tier.highlighted ? 'text-[#F6F3EC]/85' : 'text-[#1C2430]/82'}
                       >
                         {feature}
                       </span>
@@ -90,7 +95,7 @@ export default async function PricingPage() {
                 <Link
                   href="/contact?topic=agency-partnership"
                   className={buttonVariants({
-                    variant: tier.highlighted ? 'gold' : 'primary',
+                    variant: tier.highlighted ? 'secondary' : 'primary',
                     size: 'md',
                     className:
                       'w-full whitespace-normal px-5 text-center sm:whitespace-nowrap sm:px-8',
@@ -103,12 +108,12 @@ export default async function PricingPage() {
           ))}
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 rounded-[2px] border border-[#101512]/10 bg-[#EFECE3]/70 p-8 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-[2px] border border-[#071631]/12 bg-[#EFECE4] p-8 text-[#071631] sm:flex-row sm:items-center">
           <div className="space-y-1">
-            <h3 className="font-serif text-2xl font-medium text-[#14251E]">
+            <h3 className="font-serif text-2xl font-medium text-[#071631]">
               Questions about multi-tenant isolation or roadmap timing?
             </h3>
-            <p className="text-sm text-[#101512]/70">
+            <p className="text-sm text-[#1C2430]/75">
               Review our technical architecture FAQ or reach our team directly.
             </p>
           </div>

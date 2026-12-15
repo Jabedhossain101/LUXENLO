@@ -12,9 +12,9 @@ export interface BrandMarkProps {
  * and a champagne-gold keystone diamond on a crisp 36x36 integer grid.
  */
 export function BrandMark({ tone = 'light', className }: BrandMarkProps) {
-  const frameStroke = tone === 'light' ? '#D6BF8B' : '#14251E';
-  const innerStroke = tone === 'light' ? '#F7F5EF' : '#14251E';
-  const accentFill = tone === 'light' ? '#D6BF8B' : '#B89A5B';
+  const frameStroke = tone === 'light' ? '#D69B7E' : '#071631';
+  const innerStroke = tone === 'light' ? '#F6F3EC' : '#071631';
+  const accentFill = tone === 'light' ? '#D69B7E' : '#8F563D';
 
   return (
     <svg
@@ -79,9 +79,9 @@ export interface BrandLockupProps {
 
 const SIZE_STYLES = {
   sm: {
-    mark: 'h-7 w-7',
-    wordmark: 'text-[21px] tracking-[0.24em]',
-    gap: 'gap-2.5',
+    mark: 'hidden h-7 w-7 sm:block',
+    wordmark: 'text-[18px] tracking-[0.2em] sm:text-[21px] sm:tracking-[0.24em]',
+    gap: 'gap-2 sm:gap-2.5',
   },
   md: {
     mark: 'h-8 w-8 sm:h-[34px] sm:w-[34px]',
@@ -109,7 +109,7 @@ export function BrandLockup({ tone = 'light', size = 'md', className }: BrandLoc
         className={cn(
           'font-serif font-medium leading-none',
           styles.wordmark,
-          tone === 'light' ? 'text-[#F7F5EF]' : 'text-[#14251E]',
+          tone === 'light' ? 'text-[#F6F3EC]' : 'text-[#071631]',
         )}
       >
         LUXENLO

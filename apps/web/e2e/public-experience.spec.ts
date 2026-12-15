@@ -17,7 +17,7 @@ test.describe('Luxenlo Phase 02.2 Public Experience', () => {
     });
 
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'load' });
 
     const cta = page.getByRole('link', { name: /explore collection/i });
     await expect(cta).toBeVisible();
@@ -42,7 +42,7 @@ test.describe('Luxenlo Phase 02.2 Public Experience', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'load' });
 
     const hero = page.locator('section[aria-roledescription="carousel"]');
     await expect(hero).toContainText('01');
@@ -72,7 +72,7 @@ test.describe('Luxenlo Phase 02.2 Public Experience', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'load' });
 
     const header = page.locator('header').first();
     await expect(header).toHaveAttribute('data-scrolled', 'false');
@@ -81,7 +81,7 @@ test.describe('Luxenlo Phase 02.2 Public Experience', () => {
 
     await page.evaluate(() => window.scrollTo(0, 320));
     await expect(header).toHaveAttribute('data-scrolled', 'true');
-    await expect(header).toHaveCSS('background-color', 'rgb(16, 24, 32)');
+    await expect(header).toHaveCSS('background-color', 'rgb(7, 22, 49)');
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(header).toHaveAttribute('data-scrolled', 'false');
@@ -100,7 +100,7 @@ test.describe('Luxenlo Phase 02.2 Public Experience', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'load' });
 
     await page.locator('#hero-search-category').selectOption('luxury-villas');
     await page
@@ -136,7 +136,7 @@ test.describe('Luxenlo Phase 02.2 Public Experience', () => {
 
     for (const width of BREAKPOINTS) {
       await page.setViewportSize({ width, height: 844 });
-      await page.goto('/', { waitUntil: 'networkidle' });
+      await page.goto('/', { waitUntil: 'load' });
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

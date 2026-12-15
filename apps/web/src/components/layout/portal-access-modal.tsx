@@ -35,7 +35,7 @@ export function PortalAccessModal({ open, onClose }: PortalAccessModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#101512]/75 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0B0F14]/82 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="portal-modal-title"
@@ -46,21 +46,21 @@ export function PortalAccessModal({ open, onClose }: PortalAccessModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-lg rounded-[2px] border border-[#D6BF8B]/35 bg-[#F7F5EF] p-8 text-[#101512] shadow-2xl sm:p-10"
+            className="relative w-full max-w-lg rounded-[2px] border border-[#D69B7E]/35 bg-[#0E1217] p-8 text-[#F6F3EC] shadow-2xl sm:p-10"
             onClick={(event) => event.stopPropagation()}
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close portal notice"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#14251E]/15 text-[#14251E] transition-colors hover:bg-[#14251E]/5"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#D69B7E]/30 text-[#F6F3EC] transition-colors hover:bg-[#151B22]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
             <div className="space-y-5">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#14251E] text-[#D6BF8B]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#D69B7E]/35 bg-[#151B22] text-[#D69B7E]">
                   <LockKeyhole className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <Badge variant="status">Phases 03–05 · Upcoming</Badge>
@@ -69,18 +69,18 @@ export function PortalAccessModal({ open, onClose }: PortalAccessModalProps) {
               <div className="space-y-2">
                 <h2
                   id="portal-modal-title"
-                  className="font-serif text-3xl font-medium text-[#14251E]"
+                  className="font-serif text-3xl font-medium text-[#F6F3EC]"
                 >
                   Private Client &amp; Agency Workspaces
                 </h2>
-                <p className="text-sm leading-relaxed text-[#101512]/75">
+                <p className="text-sm leading-relaxed text-[#F6F3EC]/78">
                   Authenticated Customer, Advisor, and Multi-Tenant Agency Admin portals—powered by
                   Better Auth and backend-enforced tenant isolation—are scheduled for Phase 03
                   onward.
                 </p>
               </div>
 
-              <div className="rounded-[2px] border border-[#14251E]/15 bg-[#EFECE3]/70 p-4 text-xs leading-relaxed text-[#101512]/75">
+              <div className="rounded-[2px] border border-[#D69B7E]/25 bg-[#151B22] p-4 text-xs leading-relaxed text-[#F6F3EC]/78">
                 In Phase 02, you can explore the full public portfolio, save residences locally to
                 your browser shortlist, and review illustrative agency plans.
               </div>
@@ -89,14 +89,14 @@ export function PortalAccessModal({ open, onClose }: PortalAccessModalProps) {
                 <Link
                   href="/pricing"
                   onClick={onClose}
-                  className={buttonVariants({ variant: 'primary', size: 'sm' })}
+                  className={buttonVariants({ variant: 'secondary', size: 'sm' })}
                 >
                   Agency Plans
                 </Link>
                 <Link
                   href="/contact?topic=agency-partnership"
                   onClick={onClose}
-                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                  className={buttonVariants({ variant: 'outlineLight', size: 'sm' })}
                 >
                   Partner Inquiry
                 </Link>

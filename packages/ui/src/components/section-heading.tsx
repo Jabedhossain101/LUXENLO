@@ -39,7 +39,7 @@ export function SectionHeading({
       <p
         className={cn(
           'type-eyebrow inline-flex items-center gap-4',
-          isDark ? 'text-[#C5A87C]' : 'text-[#785F36]',
+          isDark ? 'text-[#D69B7E]' : 'text-[#8F563D]',
         )}
       >
         <span aria-hidden="true" className="h-px w-8 bg-current opacity-70" />
@@ -49,7 +49,7 @@ export function SectionHeading({
         className={cn(
           SIZE_CLASSES[size],
           'text-balance',
-          isDark ? 'text-[#F4F1E8]' : 'text-[#101820]',
+          isDark ? 'text-[#F6F3EC]' : 'text-[#071631]',
         )}
       >
         {title}
@@ -59,7 +59,7 @@ export function SectionHeading({
           className={cn(
             'type-lead max-w-2xl text-pretty',
             isCentered && 'mx-auto',
-            isDark ? 'text-[#F4F1E8]/78' : 'text-[#101820]/74',
+            isDark ? 'text-[#F6F3EC]/78' : 'text-[#1C2430]/76',
           )}
         >
           {subtitle}

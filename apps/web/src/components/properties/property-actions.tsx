@@ -39,7 +39,7 @@ export function PropertyActions({ propertyId, title }: PropertyActionsProps) {
         onClick={() => toggleFavorite(propertyId)}
         aria-pressed={saved}
         className={buttonVariants({
-          variant: saved ? 'primary' : 'outline',
+          variant: saved ? 'secondary' : 'outlineLight',
           size: 'sm',
         })}
       >
@@ -52,11 +52,11 @@ export function PropertyActions({ propertyId, title }: PropertyActionsProps) {
         onClick={() => {
           void handleShare();
         }}
-        className={buttonVariants({ variant: 'subtle', size: 'sm' })}
+        className={buttonVariants({ variant: 'outlineLight', size: 'sm' })}
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-[#14251E]" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 text-[#D69B7E]" aria-hidden="true" />
             Link Copied
           </>
         ) : (

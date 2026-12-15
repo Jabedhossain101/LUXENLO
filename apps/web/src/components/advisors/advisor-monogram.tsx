@@ -50,7 +50,7 @@ export function AdvisorMonogram({
         role="img"
         aria-label={`${name} monogram`}
         className={cn(
-          'flex h-full w-full items-center justify-center bg-gradient-to-br from-[#192C24] to-[#101512]',
+          'flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0D2042] to-[#071631]',
           className,
         )}
       >
@@ -64,17 +64,17 @@ export function AdvisorMonogram({
               y2="120"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#192C24" />
-              <stop offset="100%" stopColor="#101512" />
+              <stop offset="0%" stopColor="#0D2042" />
+              <stop offset="100%" stopColor="#071631" />
             </linearGradient>
           </defs>
           <rect width="120" height="120" fill={`url(#${gradientId})`} />
-          <circle cx="60" cy="60" r="46" stroke="#D6BF8B" strokeOpacity="0.45" strokeWidth="1.2" />
+          <circle cx="60" cy="60" r="46" stroke="#D69B7E" strokeOpacity="0.48" strokeWidth="1.2" />
           <text
             x="60"
             y="69"
             textAnchor="middle"
-            fill="#F7F5EF"
+            fill="#F6F3EC"
             fontFamily="var(--font-serif), Georgia, 'Times New Roman', serif"
             fontSize="30"
             letterSpacing="3"
@@ -90,7 +90,7 @@ export function AdvisorMonogram({
     <div
       role="img"
       aria-label={`${name}, ${location}`}
-      className={cn('h-full w-full bg-[#14251E]', className)}
+      className={cn('h-full w-full bg-[#071631]', className)}
     >
       <svg
         viewBox="0 0 600 800"
@@ -108,8 +108,8 @@ export function AdvisorMonogram({
             y2="800"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#192C24" />
-            <stop offset="100%" stopColor="#101512" />
+            <stop offset="0%" stopColor="#0D2042" />
+            <stop offset="100%" stopColor="#071631" />
           </linearGradient>
         </defs>
         <rect width="600" height="800" fill={`url(#${gradientId})`} />
@@ -118,22 +118,22 @@ export function AdvisorMonogram({
           y="36"
           width="528"
           height="728"
-          stroke="#D6BF8B"
-          strokeOpacity="0.32"
+          stroke="#D69B7E"
+          strokeOpacity="0.34"
           strokeWidth="1"
         />
         <path
           d="M160 620 V290 C160 190 222 140 300 140 C378 140 440 190 440 290 V620"
-          stroke="#D6BF8B"
-          strokeOpacity="0.22"
+          stroke="#D69B7E"
+          strokeOpacity="0.24"
           strokeWidth="1.2"
         />
-        <circle cx="300" cy="360" r="118" stroke="#D6BF8B" strokeOpacity="0.45" strokeWidth="1" />
+        <circle cx="300" cy="360" r="118" stroke="#D69B7E" strokeOpacity="0.48" strokeWidth="1" />
         <text
           x="300"
           y="384"
           textAnchor="middle"
-          fill="#F7F5EF"
+          fill="#F6F3EC"
           fontFamily="var(--font-serif), Georgia, 'Times New Roman', serif"
           fontSize="72"
           letterSpacing="8"
@@ -145,15 +145,15 @@ export function AdvisorMonogram({
           y1="428"
           x2="370"
           y2="428"
-          stroke="#D6BF8B"
-          strokeOpacity="0.55"
+          stroke="#D69B7E"
+          strokeOpacity="0.58"
           strokeWidth="1"
         />
         <text
           x="300"
           y="468"
           textAnchor="middle"
-          fill="#D6BF8B"
+          fill="#D69B7E"
           fontFamily="var(--font-sans), sans-serif"
           fontSize="11"
           letterSpacing="4"
@@ -164,8 +164,8 @@ export function AdvisorMonogram({
           x="300"
           y="690"
           textAnchor="middle"
-          fill="#F7F5EF"
-          fillOpacity="0.5"
+          fill="#F6F3EC"
+          fillOpacity="0.55"
           fontFamily="var(--font-sans), sans-serif"
           fontSize="10"
           letterSpacing="3"

@@ -13,6 +13,7 @@ import { ImageReveal } from '../motion/image-reveal';
 interface PropertyCardProps {
   property: PropertyRecord;
   variant?: 'grid' | 'list' | 'featured';
+  tone?: 'light' | 'dark';
   priorityImage?: boolean;
   revealMask?: boolean;
 }
@@ -20,6 +21,7 @@ interface PropertyCardProps {
 export function PropertyCard({
   property,
   variant = 'grid',
+  tone = 'light',
   priorityImage = false,
   revealMask = false,
 }: PropertyCardProps) {
@@ -28,6 +30,7 @@ export function PropertyCard({
 
   const isList = variant === 'list';
   const isFeatured = variant === 'featured';
+  const isDark = tone === 'dark';
 
   const mediaFrame = (
     <Link href={`/properties/${property.slug}`} className="block h-full w-full">
@@ -50,7 +53,7 @@ export function PropertyCard({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101512]/45 via-transparent to-[#101512]/15"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071631]/55 via-transparent to-[#071631]/15"
       />
     </Link>
   );
@@ -58,13 +61,16 @@ export function PropertyCard({
   return (
     <article
       className={cn(
-        'group relative overflow-hidden rounded-[2px] border border-[#101512]/10 bg-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#D6BF8B]/75 hover:shadow-[var(--lux-shadow-subtle)] motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        'group relative overflow-hidden rounded-[2px] border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+        isDark
+          ? 'border-[#D69B7E]/25 bg-[#0E1217] text-[#F6F3EC] hover:border-[#D69B7E]/75 hover:shadow-[var(--lux-shadow-subtle)]'
+          : 'border-[#071631]/12 bg-white text-[#071631] hover:border-[#8F563D]/55 hover:shadow-[0_24px_54px_-28px_rgba(7,22,49,0.22)]',
         isList ? 'grid md:grid-cols-12' : 'flex flex-col',
       )}
     >
       <div
         className={cn(
-          'relative overflow-hidden bg-[#14251E]',
+          'relative overflow-hidden bg-[#0E1217]',
           isList
             ? 'aspect-[4/3] md:col-span-7 md:aspect-auto md:min-h-[380px]'
             : isFeatured
@@ -79,10 +85,10 @@ export function PropertyCard({
         )}
 
         <div className="pointer-events-none absolute left-5 top-5 z-10 flex flex-wrap items-center gap-2">
-          <span className="rounded-[2px] bg-[#14251E]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6BF8B]">
+          <span className="rounded-full bg-[#071631]/92 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D69B7E]">
             {formatIntentLabel(property.intent)}
           </span>
-          <span className="rounded-[2px] bg-[#F7F5EF]/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#14251E]">
+          <span className="rounded-full bg-[#D69B7E] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#071631]">
             {CATEGORY_LABELS[property.category]}
           </span>
         </div>
@@ -100,8 +106,8 @@ export function PropertyCard({
           className={cn(
             'absolute right-5 top-5 z-10 flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-sm transition-colors',
             saved
-              ? 'border-[#D6BF8B] bg-[#14251E] text-[#D6BF8B]'
-              : 'border-[#F7F5EF]/50 bg-[#101512]/40 text-[#F7F5EF] hover:border-[#D6BF8B] hover:bg-[#14251E]/85 hover:text-[#D6BF8B]',
+              ? 'border-[#D69B7E] bg-[#071631] text-[#D69B7E]'
+              : 'border-[#F6F3EC]/50 bg-[#071631]/55 text-[#F6F3EC] hover:border-[#D69B7E] hover:bg-[#D69B7E] hover:text-[#071631]',
           )}
         >
           <Heart className={cn('h-4 w-4', saved && 'fill-current')} aria-hidden="true" />
@@ -115,7 +121,12 @@ export function PropertyCard({
         )}
       >
         <div className="space-y-3.5">
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A6532]">
+          <p
+            className={cn(
+              'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em]',
+              isDark ? 'text-[#D69B7E]' : 'text-[#8F563D]',
+            )}
+          >
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             {property.regionLabel}
           </p>
@@ -124,42 +135,76 @@ export function PropertyCard({
             <Link href={`/properties/${property.slug}`} className="group/title inline-block">
               <h3
                 className={cn(
-                  'font-serif font-medium leading-[1.12] text-[#14251E] transition-colors group-hover/title:text-[#7A6532]',
+                  'font-serif font-medium leading-[1.12] transition-colors',
+                  isDark
+                    ? 'text-[#F6F3EC] group-hover/title:text-[#D69B7E]'
+                    : 'text-[#071631] group-hover/title:text-[#8F563D]',
                   isList || isFeatured ? 'type-title-md' : 'type-title-sm',
                 )}
               >
                 {property.title}
               </h3>
             </Link>
-            <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#101512]/72">
+            <p
+              className={cn(
+                'mt-2.5 line-clamp-2 text-sm leading-relaxed',
+                isDark ? 'text-[#F6F3EC]/72' : 'text-[#1C2430]/75',
+              )}
+            >
               {property.subtitle}
             </p>
           </div>
         </div>
 
         <div className="mt-7 space-y-5">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#101512]/10 py-3.5 text-xs font-medium text-[#101512]/75">
+          <div
+            className={cn(
+              'flex flex-wrap items-center gap-x-5 gap-y-2 border-y py-3.5 text-xs font-medium',
+              isDark
+                ? 'border-[#D69B7E]/18 text-[#F6F3EC]/78'
+                : 'border-[#071631]/10 text-[#1C2430]/78',
+            )}
+          >
             <span className="inline-flex items-center gap-1.5">
-              <BedDouble className="h-4 w-4 text-[#14251E]/65" aria-hidden="true" />
+              <BedDouble
+                className={cn('h-4 w-4', isDark ? 'text-[#D69B7E]/85' : 'text-[#8F563D]')}
+                aria-hidden="true"
+              />
               {property.bedrooms} Beds
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Bath className="h-4 w-4 text-[#14251E]/65" aria-hidden="true" />
+              <Bath
+                className={cn('h-4 w-4', isDark ? 'text-[#D69B7E]/85' : 'text-[#8F563D]')}
+                aria-hidden="true"
+              />
               {property.bathrooms} Baths
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Maximize2 className="h-4 w-4 text-[#14251E]/65" aria-hidden="true" />
+              <Maximize2
+                className={cn('h-4 w-4', isDark ? 'text-[#D69B7E]/85' : 'text-[#8F563D]')}
+                aria-hidden="true"
+              />
               {property.areaSqm.toLocaleString('en-US')} m²
             </span>
           </div>
 
           <div className="flex items-center justify-between gap-4">
-            <p className="font-serif text-2xl font-medium text-[#14251E]">
+            <p
+              className={cn(
+                'font-serif text-2xl font-medium',
+                isDark ? 'text-[#F6F3EC]' : 'text-[#071631]',
+              )}
+            >
               {formatPropertyPrice(property.price, property.currency, property.rentPeriod)}
             </p>
             <Link
               href={`/properties/${property.slug}`}
-              className="group/btn inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#14251E] transition-colors hover:text-[#7A6532]"
+              className={cn(
+                'group/btn inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] transition-colors',
+                isDark
+                  ? 'text-[#D69B7E] hover:text-[#E5B39A]'
+                  : 'text-[#071631] hover:text-[#8F563D]',
+              )}
             >
               View Residence
               <ArrowUpRightIcon />

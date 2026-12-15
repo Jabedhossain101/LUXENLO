@@ -5,47 +5,47 @@
 @source '../../../../packages/ui/src';
 
 :root {
-  /* Phase 02.2 Luxury Editorial Palette */
-  --lux-midnight: #101820;
-  --lux-midnight-soft: #16212c;
-  --lux-mediterranean: #183f76;
-  --lux-mediterranean-deep: #12305b;
-  --lux-coastal: #b5cedb;
-  --lux-coastal-soft: #d9e6ee;
-  --lux-ivory: #f4f1e8;
-  --lux-ivory-muted: #e9e4d7;
-  --lux-champagne: #c5a87c;
-  --lux-champagne-light: #dcc59f;
-  --lux-gold-ink: #785f36; /* WCAG AA 5.3:1 on ivory */
-  --lux-emerald: #14251e;
-  --lux-emerald-hover: #1d352b;
+  /* Luxenlo Royal Navy & Rose-Gold Architectural Palette */
+  --lux-midnight: #071631;
+  --lux-midnight-soft: #0d2042;
+  --lux-mediterranean: #122b57;
+  --lux-mediterranean-deep: #0a1a38;
+  --lux-coastal: #193663;
+  --lux-coastal-soft: #10254a;
+  --lux-ivory: #f6f3ec;
+  --lux-ivory-muted: #e9e3d8;
+  --lux-champagne: #d69b7e;
+  --lux-champagne-light: #e5b39a;
+  --lux-gold-ink: #8f563d; /* WCAG AA on light ivory */
+  --lux-emerald: #071631;
+  --lux-emerald-hover: #0f264f;
 
   /* Semantic Aliases */
-  --lux-primary: #101820;
-  --lux-primary-hover: #183f76;
-  --lux-primary-deep: #0b1117;
-  --lux-accent: #c5a87c;
-  --lux-accent-strong: #b3925f;
-  --lux-bg: #f4f1e8;
+  --lux-primary: #071631;
+  --lux-primary-hover: #122b57;
+  --lux-primary-deep: #040e21;
+  --lux-accent: #d69b7e;
+  --lux-accent-strong: #c68566;
+  --lux-bg: #f6f3ec;
   --lux-surface: #ffffff;
-  --lux-surface-muted: #e9e4d7;
-  --lux-dark: #101820;
-  --lux-dark-surface: #16212c;
+  --lux-surface-muted: #efece4;
+  --lux-dark: #0e1217;
+  --lux-dark-surface: #151b22;
 
   /* Ink */
-  --lux-ink: #101820;
-  --lux-ink-secondary: rgba(16, 24, 32, 0.76);
-  --lux-ink-muted: rgba(16, 24, 32, 0.6);
-  --lux-border: rgba(16, 24, 32, 0.12);
-  --lux-border-strong: rgba(16, 24, 32, 0.28);
-  --lux-border-gold: rgba(197, 168, 124, 0.42);
+  --lux-ink: #071631;
+  --lux-ink-secondary: rgba(28, 36, 48, 0.78);
+  --lux-ink-muted: rgba(28, 36, 48, 0.6);
+  --lux-border: rgba(7, 22, 49, 0.12);
+  --lux-border-strong: rgba(7, 22, 49, 0.25);
+  --lux-border-gold: rgba(214, 155, 126, 0.48);
 
   /* Radii / shadow */
   --lux-radius-none: 0px;
   --lux-radius-xs: 2px;
   --lux-radius-sm: 4px;
-  --lux-shadow-subtle: 0 18px 46px -24px rgba(16, 24, 32, 0.28);
-  --lux-shadow-elevated: 0 42px 84px -32px rgba(16, 24, 32, 0.46);
+  --lux-shadow-subtle: 0 18px 46px -24px rgba(2, 8, 20, 0.55);
+  --lux-shadow-elevated: 0 42px 84px -32px rgba(2, 8, 20, 0.72);
 
   /* Layout */
   --lux-container: 90rem;
@@ -68,23 +68,26 @@
 }
 
 @theme inline {
-  --color-lux-midnight: #101820;
-  --color-lux-mediterranean: #183f76;
-  --color-lux-coastal: #b5cedb;
-  --color-lux-ivory: #f4f1e8;
-  --color-lux-champagne: #c5a87c;
-  --color-lux-emerald: #14251e;
+  --color-lux-midnight: #071631;
+  --color-lux-mediterranean: #122b57;
+  --color-lux-coastal: #193663;
+  --color-lux-ivory: #f6f3ec;
+  --color-lux-champagne: #d69b7e;
+  --color-lux-emerald: #071631;
 
-  --color-lux-primary: #101820;
-  --color-lux-primary-hover: #183f76;
-  --color-lux-accent: #c5a87c;
-  --color-lux-accent-strong: #b3925f;
-  --color-lux-gold-ink: #785f36;
-  --color-lux-bg: #f4f1e8;
+  --color-lux-obsidian: #0e1217;
+  --color-lux-stone: #efece4;
+
+  --color-lux-primary: #071631;
+  --color-lux-primary-hover: #122b57;
+  --color-lux-accent: #d69b7e;
+  --color-lux-accent-strong: #c68566;
+  --color-lux-gold-ink: #8f563d;
+  --color-lux-bg: #f6f3ec;
   --color-lux-surface: #ffffff;
-  --color-lux-surface-muted: #e9e4d7;
-  --color-lux-dark: #101820;
-  --color-lux-dark-surface: #16212c;
+  --color-lux-surface-muted: #efece4;
+  --color-lux-dark: #0e1217;
+  --color-lux-dark-surface: #151b22;
 
   --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -211,7 +214,7 @@
     outline-offset: 3px;
   }
 
-  /* Native selects: keep OS popup legible while the closed state is custom styled */
+  /* Native selects: default to light popup styling; dark hero selects opt into [color-scheme:dark] */
   select {
     color-scheme: light;
   }

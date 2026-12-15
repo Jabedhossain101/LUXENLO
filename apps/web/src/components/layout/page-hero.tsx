@@ -11,10 +11,10 @@ interface PageHeroProps {
 
 export function PageHero({ breadcrumbs, eyebrow, title, subtitle }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-[#C5A87C]/20 bg-[#101820] py-16 text-[#F4F1E8] sm:py-22">
+    <section className="relative overflow-hidden border-b border-[#D69B7E]/25 bg-[#071631] py-16 text-[#F6F3EC] sm:py-22">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(24,63,118,0.45)_0%,rgba(16,24,32,0)_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(214,155,126,0.14)_0%,rgba(7,22,49,0)_62%)]"
       />
       <Container size="wide" className="relative z-10 space-y-7">
         <Breadcrumb tone="dark" items={breadcrumbs} linkComponent={Link} />

@@ -40,7 +40,7 @@ export default function AboutPage() {
 
       <Container size="wide" className="mt-14 space-y-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-[#14251E] lg:col-span-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] border border-[#071631]/12 bg-[#EFECE4] lg:col-span-6">
             <Image
               src="/images/brand-story-atrium.jpg"
               alt="Double-height travertine gallery atrium with sculptural bronze staircase"
@@ -53,10 +53,11 @@ export default function AboutPage() {
 
           <div className="space-y-6 lg:col-span-6">
             <SectionHeading
+              tone="light"
               eyebrow="Origin & Purpose"
               title="Restoring quiet authority to digital property discovery."
             />
-            <div className="space-y-4 text-sm leading-relaxed text-[#101512]/75 sm:text-base">
+            <div className="space-y-4 text-sm leading-relaxed text-[#1C2430]/78 sm:text-base">
               <p>
                 Luxury architecture deserves digital spaces built with the same care as the homes
                 they represent. Too often, high-value international real estate is crowded into
@@ -82,18 +83,22 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <section className="space-y-10 border-t border-[#101512]/10 pt-16">
-          <SectionHeading eyebrow="Founding Principles" title="How Luxenlo is Architected" />
+        <section className="space-y-10 border-t border-[#071631]/12 pt-16">
+          <SectionHeading
+            tone="light"
+            eyebrow="Founding Principles"
+            title="How Luxenlo is Architected"
+          />
 
           <div className="grid gap-6 md:grid-cols-3">
             {PRINCIPLES.map((item) => (
               <div
                 key={item.number}
-                className="space-y-4 rounded-[2px] border border-[#101512]/10 bg-white p-8"
+                className="space-y-4 rounded-[2px] border border-[#071631]/12 bg-white p-8 text-[#071631]"
               >
-                <span className="font-serif text-3xl text-[#C2A66B]">{item.number}</span>
-                <h3 className="font-serif text-2xl font-medium text-[#14251E]">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-[#101512]/72">{item.body}</p>
+                <span className="font-serif text-3xl text-[#8F563D]">{item.number}</span>
+                <h3 className="font-serif text-2xl font-medium text-[#071631]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#1C2430]/75">{item.body}</p>
               </div>
             ))}
           </div>

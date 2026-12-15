@@ -6,9 +6,9 @@ export interface DividerProps extends HTMLAttributes<HTMLHRElement> {
 }
 
 const TONE_CLASSES: Record<NonNullable<DividerProps['tone']>, string> = {
-  light: 'border-[#101512]/10',
-  dark: 'border-[#F7F5EF]/15',
-  gold: 'border-[#D6BF8B]/30',
+  light: 'border-[#071631]/12',
+  dark: 'border-[#D69B7E]/22',
+  gold: 'border-[#D69B7E]/40',
 };
 
 export function Divider({ tone = 'light', className, ...props }: DividerProps) {

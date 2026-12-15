@@ -46,7 +46,7 @@ export function Breadcrumb({
               {index > 0 ? (
                 <span
                   aria-hidden="true"
-                  className={isDark ? 'text-[#D6BF8B]/60' : 'text-[#14251E]/40'}
+                  className={isDark ? 'text-[#D69B7E]/65' : 'text-[#071631]/40'}
                 >
                   /
                 </span>
@@ -57,8 +57,8 @@ export function Breadcrumb({
                   className={cn(
                     'transition-colors',
                     isDark
-                      ? 'text-[#F7F5EF]/75 hover:text-[#D6BF8B]'
-                      : 'text-[#101512]/70 hover:text-[#14251E]',
+                      ? 'text-[#F6F3EC]/75 hover:text-[#D69B7E]'
+                      : 'text-[#071631]/65 hover:text-[#8F563D]',
                   )}
                 >
                   {item.label}
@@ -66,7 +66,7 @@ export function Breadcrumb({
               ) : (
                 <span
                   aria-current={isLast ? 'page' : undefined}
-                  className={isDark ? 'text-[#D6BF8B]' : 'text-[#14251E]'}
+                  className={isDark ? 'text-[#D69B7E]' : 'text-[#8F563D]'}
                 >
                   {item.label}
                 </span>

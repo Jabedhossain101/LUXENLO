@@ -4,13 +4,13 @@ import { cn } from '../utils/cn';
 /**
  * Luxenlo button system.
  *
- * - primary     Deep Emerald fill (default action on light surfaces)
- * - secondary   Champagne Gold fill (default action on dark / photographic surfaces)
- * - outline     Hairline emerald outline for light surfaces
- * - outlineLight Hairline ivory/gold outline for dark / photographic surfaces
+ * - primary     Deep Royal Navy fill (default action on warm ivory / light surfaces)
+ * - secondary   Warm Terracotta Rose-Gold fill (high-emphasis CTA on dark / photographic surfaces)
+ * - outline     Hairline navy outline for warm ivory / light surfaces
+ * - outlineLight Hairline Alabaster/Rose-Gold outline for dark / photographic surfaces
  * - text        Inline text action with animated underline
- * - icon        Square icon-only control (48px touch target)
- * - subtle      Tinted neutral chip-style control
+ * - icon        Square icon-only control (44px+ touch target)
+ * - subtle      Tinted neutral chip-style control on light surfaces
  *
  * `gold` and `ghost` are retained as aliases of `secondary` and `outlineLight`.
  */
@@ -28,20 +28,20 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'border border-[#101820] bg-[#101820] text-[#F4F1E8] hover:bg-[#183F76] hover:border-[#183F76] hover:shadow-[0_18px_36px_-18px_rgba(16,24,32,0.72)] focus-visible:outline-[#C5A87C]',
+    'border border-[#071631] bg-[#071631] text-[#F6F3EC] hover:border-[#122B57] hover:bg-[#122B57] hover:shadow-[0_18px_36px_-18px_rgba(7,22,49,0.55)] focus-visible:outline-[#071631]',
   secondary:
-    'border border-[#C5A87C] bg-[#C5A87C] text-[#101820] hover:bg-[#DCC59F] hover:border-[#DCC59F] hover:shadow-[0_18px_36px_-18px_rgba(197,168,124,0.72)] focus-visible:outline-[#F4F1E8]',
+    'border border-[#D69B7E] bg-[#D69B7E] text-[#071631] hover:bg-[#E5B39A] hover:border-[#E5B39A] hover:shadow-[0_18px_36px_-18px_rgba(214,155,126,0.65)] focus-visible:outline-[#F6F3EC]',
   outline:
-    'border border-[#101820]/35 bg-transparent text-[#101820] hover:border-[#101820] hover:bg-[#101820] hover:text-[#F4F1E8] focus-visible:outline-[#101820]',
+    'border border-[#071631]/35 bg-transparent text-[#071631] hover:border-[#071631] hover:bg-[#071631] hover:text-[#F6F3EC] focus-visible:outline-[#071631]',
   outlineLight:
-    'border border-[#F4F1E8]/50 bg-transparent text-[#F4F1E8] hover:border-[#C5A87C] hover:bg-[#C5A87C] hover:text-[#101820] focus-visible:outline-[#C5A87C]',
+    'border border-[#D69B7E]/55 bg-transparent text-[#F6F3EC] hover:border-[#D69B7E] hover:bg-[#D69B7E] hover:text-[#071631] focus-visible:outline-[#D69B7E]',
   text: 'border-0 bg-transparent !px-0 !py-1 !min-h-0 text-current lux-underline focus-visible:outline-current',
-  icon: 'border border-current/35 bg-transparent !p-0 !min-h-12 !min-w-12 text-current hover:border-[#C5A87C] hover:bg-[#C5A87C] hover:text-[#101820] focus-visible:outline-[#C5A87C]',
+  icon: 'border border-[#D69B7E]/45 bg-transparent !p-0 !min-h-11 !min-w-11 text-current hover:border-[#D69B7E] hover:bg-[#D69B7E] hover:text-[#071631] focus-visible:outline-[#D69B7E]',
   subtle:
-    'border border-[#101820]/15 bg-[#101820]/[0.05] text-[#101820] hover:bg-[#101820]/[0.1] focus-visible:outline-[#101820]',
-  gold: 'border border-[#C5A87C] bg-[#C5A87C] text-[#101820] hover:bg-[#DCC59F] hover:border-[#DCC59F] hover:shadow-[0_18px_36px_-18px_rgba(197,168,124,0.72)] focus-visible:outline-[#F4F1E8]',
+    'border border-[#071631]/16 bg-[#071631]/[0.05] text-[#071631] hover:border-[#071631]/32 hover:bg-[#071631]/[0.1] focus-visible:outline-[#071631]',
+  gold: 'border border-[#D69B7E] bg-[#D69B7E] text-[#071631] hover:bg-[#E5B39A] hover:border-[#E5B39A] hover:shadow-[0_18px_36px_-18px_rgba(214,155,126,0.65)] focus-visible:outline-[#F6F3EC]',
   ghost:
-    'border border-[#F4F1E8]/50 bg-transparent text-[#F4F1E8] hover:border-[#C5A87C] hover:bg-[#C5A87C] hover:text-[#101820] focus-visible:outline-[#C5A87C]',
+    'border border-[#D69B7E]/55 bg-transparent text-[#F6F3EC] hover:border-[#D69B7E] hover:bg-[#D69B7E] hover:text-[#071631] focus-visible:outline-[#D69B7E]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -62,7 +62,7 @@ export function buttonVariants({
   className,
 }: ButtonVariantsOptions = {}): string {
   return cn(
-    'group/btn relative inline-flex select-none items-center justify-center gap-3 whitespace-nowrap rounded-[2px] font-semibold uppercase tracking-[0.18em] [transition-property:background-color,color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 active:translate-y-px disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 motion-reduce:transition-none',
+    'group/btn relative inline-flex select-none items-center justify-center gap-3 whitespace-nowrap rounded-full font-semibold uppercase tracking-[0.18em] [transition-property:background-color,color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-4 active:translate-y-px disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45 motion-reduce:transition-none',
     VARIANT_CLASSES[variant],
     variant === 'text' || variant === 'icon' ? undefined : SIZE_CLASSES[size],
     className,

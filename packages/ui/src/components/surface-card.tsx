@@ -11,8 +11,8 @@ export function SurfaceCard({ tone = 'light', className, children, ...props }: S
       className={cn(
         'rounded-sm border p-7 sm:p-8',
         tone === 'dark'
-          ? 'border-[#D6BF8B]/20 bg-[#101512]/60 text-[#F7F5EF]'
-          : 'border-[#101512]/10 bg-white/75 text-[#101512]',
+          ? 'border-[#D69B7E]/22 bg-[#0E1217] text-[#F6F3EC]'
+          : 'border-[#071631]/12 bg-white text-[#071631]',
         className,
       )}
       {...props}

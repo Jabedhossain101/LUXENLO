@@ -117,12 +117,12 @@ export function BrandIntro() {
       ref={overlayRef}
       role="presentation"
       onClick={dismiss}
-      className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center bg-[#101820] text-[#F4F1E8]"
+      className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center bg-[#071631] text-[#F6F3EC]"
     >
-      {/* Subtle chamfered champagne hairline frame */}
+      {/* Subtle chamfered terracotta hairline frame */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 border border-[#C5A87C]/25 sm:inset-7"
+        className="pointer-events-none absolute inset-4 border border-[#D69B7E]/30 sm:inset-7"
       />
 
       <div ref={contentRef} className="flex flex-col items-center gap-5 px-6 text-center">
@@ -131,11 +131,11 @@ export function BrandIntro() {
         </div>
         <p
           data-intro-item=""
-          className="font-display text-4xl font-normal tracking-[0.34em] text-[#F4F1E8] sm:text-6xl"
+          className="font-display text-4xl font-normal tracking-[0.34em] text-[#F6F3EC] sm:text-6xl"
         >
           LUXENLO
         </p>
-        <p data-intro-item="" className="type-script text-[#C5A87C]">
+        <p data-intro-item="" className="type-script text-[#D69B7E]">
           Beyond Ordinary Living
         </p>
       </div>

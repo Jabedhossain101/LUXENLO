@@ -20,6 +20,8 @@ import { BrandIntro } from '../components/motion/brand-intro';
 import { MotionProvider } from '../components/motion/motion-provider';
 import { PageTransition } from '../components/motion/page-transition';
 import { ScrollProgress } from '../components/motion/scroll-progress';
+import { ScrollRail } from '../components/motion/scroll-rail';
+import { SmoothScroll } from '../components/motion/smooth-scroll';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#101820',
+  themeColor: '#071631',
   width: 'device-width',
   initialScale: 1,
 };
@@ -56,15 +58,17 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_GATE_SCRIPT }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-[#F4F1E8] font-sans text-[#101820] antialiased">
+      <body className="flex min-h-screen flex-col bg-[#F6F3EC] font-sans text-[#071631] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[2px] focus:bg-[#101820] focus:px-5 focus:py-3 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.16em] focus:text-[#F4F1E8]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[#D69B7E] focus:px-5 focus:py-3 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.16em] focus:text-[#071631]"
         >
           Skip to content
         </a>
         <MotionProvider>
+          <SmoothScroll />
           <ScrollProgress />
+          <ScrollRail />
           <BrandIntro />
           <SiteHeader />
           <main id="main-content" className="flex flex-1 flex-col">
