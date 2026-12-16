@@ -61,9 +61,9 @@ export function ApiHealthIndicator() {
     return (
       <div
         role="status"
-        className="inline-flex items-center gap-3 border border-[#D69B7E]/30 bg-[#0D2042] px-4 py-2.5 text-xs tracking-wide text-[#F6F3EC]/85"
+        className="inline-flex items-center gap-3 border border-[#C5A876]/30 bg-[#0D2042] px-4 py-2.5 text-xs tracking-wide text-[#F6F2EA]/85"
       >
-        <span className="h-2 w-2 rounded-full bg-[#D69B7E]/80" aria-hidden="true" />
+        <span className="h-2 w-2 rounded-full bg-[#C5A876]/80" aria-hidden="true" />
         <span>Verifying @luxenlo/api live health...</span>
       </div>
     );
@@ -74,7 +74,7 @@ export function ApiHealthIndicator() {
     return (
       <div
         role="status"
-        className="inline-flex flex-wrap items-center gap-3 border border-[#D69B7E]/45 bg-[#0D2042] px-4 py-2.5 text-xs tracking-wide text-[#F6F3EC]"
+        className="inline-flex flex-wrap items-center gap-3 border border-[#C5A876]/45 bg-[#0D2042] px-4 py-2.5 text-xs tracking-wide text-[#F6F2EA]"
       >
         <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
         <span>
@@ -88,9 +88,9 @@ export function ApiHealthIndicator() {
   return (
     <div
       role="status"
-      className="inline-flex flex-wrap items-center gap-3 border border-[#D69B7E]/30 bg-[#0D2042] px-4 py-2.5 text-xs tracking-wide text-[#F6F3EC]/85"
+      className="inline-flex flex-wrap items-center gap-3 border border-[#C5A876]/30 bg-[#0D2042] px-4 py-2.5 text-xs tracking-wide text-[#F6F2EA]/85"
     >
-      <span className="h-2 w-2 rounded-full bg-[#D69B7E]" aria-hidden="true" />
+      <span className="h-2 w-2 rounded-full bg-[#C5A876]" aria-hidden="true" />
       <span>API Offline — {state.reason}</span>
     </div>
   );

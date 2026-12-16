@@ -33,23 +33,23 @@ export function SectionHeading({
 
   return (
     <div
-      className={cn('space-y-5', isCentered && 'mx-auto max-w-3xl text-center', className)}
+      className={cn('space-y-4', isCentered && 'mx-auto max-w-3xl text-center', className)}
       {...props}
     >
       <p
         className={cn(
-          'type-eyebrow inline-flex items-center gap-4',
-          isDark ? 'text-[#D69B7E]' : 'text-[#8F563D]',
+          'type-eyebrow inline-flex items-center gap-3',
+          isDark ? 'text-[#C5A876]' : 'text-[#86693B]',
         )}
       >
-        <span aria-hidden="true" className="h-px w-8 bg-current opacity-70" />
+        <span aria-hidden="true" className="h-px w-8 bg-current opacity-65" />
         {eyebrow}
       </p>
       <Heading
         className={cn(
           SIZE_CLASSES[size],
           'text-balance',
-          isDark ? 'text-[#F6F3EC]' : 'text-[#071631]',
+          isDark ? 'text-[#F6F2EA]' : 'text-[#1C1A17]',
         )}
       >
         {title}
@@ -59,7 +59,7 @@ export function SectionHeading({
           className={cn(
             'type-lead max-w-2xl text-pretty',
             isCentered && 'mx-auto',
-            isDark ? 'text-[#F6F3EC]/78' : 'text-[#1C2430]/76',
+            isDark ? 'text-[#F6F2EA]/76' : 'text-[#1C1A17]/72',
           )}
         >
           {subtitle}

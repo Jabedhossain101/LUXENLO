@@ -62,13 +62,13 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-6 rounded-[2px] border border-[#071631]/12 bg-white p-7 text-[#071631] sm:p-9"
+      className="space-y-6 rounded-2xl border border-[#D5C9B5]/12 bg-white p-7 text-[#1C1A17] sm:p-9"
     >
-      <div className="space-y-2 border-b border-[#071631]/10 pb-5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8F563D]">
+      <div className="space-y-2 border-b border-[#D5C9B5]/10 pb-5">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#86693B]">
           Demonstration Correspondence Form
         </p>
-        <h2 className="font-serif text-3xl font-medium text-[#071631]">
+        <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">
           Connect with {recipientLabel}
         </h2>
       </div>
@@ -77,7 +77,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-name"
-            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
           >
             Full Name
           </label>
@@ -87,7 +87,7 @@ export function ContactForm({
             value={fullName}
             onChange={(event) => setFullName(event.target.value)}
             placeholder="Camille Laurent"
-            className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-4 py-3 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+            className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-4 py-3 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
           />
           {errors.fullName ? <p className="mt-1 text-xs text-red-700">{errors.fullName}</p> : null}
         </div>
@@ -95,7 +95,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-email"
-            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
           >
             Email Address
           </label>
@@ -105,7 +105,7 @@ export function ContactForm({
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="camille@privateoffice.com"
-            className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-4 py-3 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+            className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-4 py-3 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
           />
           {errors.email ? <p className="mt-1 text-xs text-red-700">{errors.email}</p> : null}
         </div>
@@ -115,7 +115,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-topic"
-            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
           >
             Topic
           </label>
@@ -123,7 +123,7 @@ export function ContactForm({
             id="contact-topic"
             value={topic}
             onChange={(event) => setTopic(event.target.value as ContactInquiryInput['topic'])}
-            className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-4 py-3 text-sm text-[#071631] focus:border-[#071631] focus:outline-none"
+            className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-4 py-3 text-sm text-[#1C1A17] focus:border-[#D5C9B5] focus:outline-none"
           >
             {TOPICS.map((item) => (
               <option key={item.value} value={item.value}>
@@ -136,7 +136,7 @@ export function ContactForm({
         <div>
           <label
             htmlFor="contact-org"
-            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+            className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
           >
             Agency / Office (Optional)
           </label>
@@ -146,7 +146,7 @@ export function ContactForm({
             value={organization}
             onChange={(event) => setOrganization(event.target.value)}
             placeholder="Optional firm name"
-            className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-4 py-3 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+            className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-4 py-3 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
           />
         </div>
       </div>
@@ -154,7 +154,7 @@ export function ContactForm({
       <div>
         <label
           htmlFor="contact-message"
-          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
         >
           Message
         </label>
@@ -164,7 +164,7 @@ export function ContactForm({
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           placeholder="Share details about your residence criteria or agency workspace goals..."
-          className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-4 py-3 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+          className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-4 py-3 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
         />
         {errors.message ? <p className="mt-1 text-xs text-red-700">{errors.message}</p> : null}
       </div>
@@ -176,9 +176,9 @@ export function ContactForm({
       {validatedDemo ? (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-[2px] border border-[#071631]/18 bg-[#EFECE4] p-4 text-xs leading-relaxed text-[#071631]"
+          className="flex items-start gap-3 rounded-2xl border border-[#D5C9B5]/18 bg-[#EFE9DD] p-4 text-xs leading-relaxed text-[#1C1A17]"
         >
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8F563D]" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#86693B]" aria-hidden="true" />
           <p>
             <strong>Demonstration Notice:</strong> Your message passed Zod schema validation
             locally. Automated CRM lead capture and Resend email delivery are scheduled for Phase

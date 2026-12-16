@@ -81,7 +81,7 @@ test.describe('Luxenlo Phase 02.2 Public Experience', () => {
 
     await page.evaluate(() => window.scrollTo(0, 320));
     await expect(header).toHaveAttribute('data-scrolled', 'true');
-    await expect(header).toHaveCSS('background-color', 'rgb(7, 22, 49)');
+    await expect(header).toHaveCSS('background-color', 'rgb(250, 247, 241)');
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(header).toHaveAttribute('data-scrolled', 'false');

@@ -30,35 +30,35 @@ export function NewsletterForm() {
     <form onSubmit={handleSubmit} noValidate className="space-y-3">
       <label
         htmlFor="footer-newsletter-email"
-        className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D69B7E]"
+        className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#86693B]"
       >
         Editorial Dispatch (Pre-Launch Preview)
       </label>
-      <div className="flex items-stretch border border-[#D69B7E]/30 bg-[#151B22] focus-within:border-[#D69B7E]">
+      <div className="flex items-stretch overflow-hidden rounded-full border border-[#D5C9B5] bg-[#FFFFFF] focus-within:border-[#C5A876]">
         <input
           id="footer-newsletter-email"
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="your.name@privateoffice.com"
-          className="w-full bg-transparent px-4 py-3 text-xs text-[#F6F3EC] placeholder:text-[#F6F3EC]/45 focus:outline-none"
+          className="w-full bg-transparent px-4 py-3 text-xs text-[#1C1A17] placeholder:text-[#7B7265] focus:outline-none"
           aria-invalid={errorMessage ? 'true' : 'false'}
         />
         <button
           type="submit"
           aria-label="Preview newsletter signup"
-          className="flex items-center justify-center border-l border-[#D69B7E]/30 px-4 text-[#D69B7E] transition-colors hover:bg-[#D69B7E] hover:text-[#071631]"
+          className="flex items-center justify-center border-l border-[#E5DDD0] bg-[#FAF7F1] px-4 text-[#86693B] transition-colors hover:bg-[#C5A876] hover:text-[#1C1A17]"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
       {errorMessage ? (
-        <p role="alert" className="text-xs text-rose-300">
+        <p role="alert" className="text-xs text-rose-700">
           {errorMessage}
         </p>
       ) : null}
       {noticeMessage ? (
-        <p role="status" className="text-xs leading-relaxed text-[#D69B7E]">
+        <p role="status" className="text-xs leading-relaxed text-[#86693B]">
           {noticeMessage}
         </p>
       ) : null}

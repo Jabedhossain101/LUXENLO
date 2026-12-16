@@ -19,17 +19,17 @@ export function DemoNotice({
     <div
       role="note"
       className={cn(
-        'flex flex-col gap-1.5 rounded-[2px] border px-4 py-3 text-xs leading-relaxed sm:flex-row sm:items-center sm:gap-3',
+        'flex flex-col gap-1.5 rounded-xl border px-4 py-3 text-xs leading-relaxed sm:flex-row sm:items-center sm:gap-3',
         isDark
-          ? 'border-[#D69B7E]/28 bg-[#0D2042] text-[#F6F3EC]/80'
-          : 'border-[#071631]/14 bg-[#EFECE4]/85 text-[#1C2430]/80',
+          ? 'border-[#C5A876]/28 bg-[#0C1C38] text-[#F6F2EA]/80'
+          : 'border-[#E5DCCB] bg-[#FAF7F1] text-[#5C564C]',
         className,
       )}
     >
       <span
         className={cn(
           'shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em]',
-          isDark ? 'text-[#D69B7E]' : 'text-[#071631]',
+          isDark ? 'text-[#C5A876]' : 'text-[#86693B]',
         )}
       >
         {label}

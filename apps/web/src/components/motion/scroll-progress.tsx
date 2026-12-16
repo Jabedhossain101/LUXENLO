@@ -43,7 +43,7 @@ export function ScrollProgress() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent"
     >
-      <div ref={barRef} className="h-full w-full origin-left scale-x-0 bg-[#D69B7E]" />
+      <div ref={barRef} className="h-full w-full origin-left scale-x-0 bg-[#C8AE82]" />
     </div>
   );
 }

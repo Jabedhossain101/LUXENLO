@@ -73,9 +73,9 @@ export default async function JournalPage({ searchParams }: JournalPageProps) {
             <Link
               key={article.slug}
               href={`/journal/${article.slug}`}
-              className="group flex flex-col overflow-hidden rounded-[2px] border border-[#071631]/12 bg-white text-[#071631] transition-all hover:border-[#8F563D]/55 hover:shadow-[0_24px_54px_-28px_rgba(7,22,49,0.18)]"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#D5C9B5]/12 bg-white text-[#1C1A17] transition-all hover:border-[#86693B]/55 hover:shadow-[0_24px_54px_-28px_rgba(7,22,49,0.18)]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#EFECE4]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#EFE9DD]">
                 <Image
                   src={article.coverImage}
                   alt={article.title}
@@ -86,15 +86,15 @@ export default async function JournalPage({ searchParams }: JournalPageProps) {
               </div>
               <div className="flex flex-1 flex-col justify-between space-y-5 p-7 sm:p-8">
                 <div className="space-y-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8F563D]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#86693B]">
                     {article.category} · {article.readTimeMinutes} Min Read
                   </p>
-                  <h2 className="font-serif text-3xl font-medium leading-tight text-[#071631] transition-colors group-hover:text-[#8F563D]">
+                  <h2 className="font-serif text-3xl font-medium leading-tight text-[#1C1A17] transition-colors group-hover:text-[#86693B]">
                     {article.title}
                   </h2>
-                  <p className="text-sm leading-relaxed text-[#1C2430]/75">{article.excerpt}</p>
+                  <p className="text-sm leading-relaxed text-[#5E564B]/75">{article.excerpt}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#071631] transition-colors group-hover:text-[#8F563D]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17] transition-colors group-hover:text-[#86693B]">
                   Read Essay
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>

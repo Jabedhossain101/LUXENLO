@@ -7,25 +7,25 @@ import { NewsletterForm } from './newsletter-form';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#D69B7E]/25 bg-[#0E1217] text-[#F6F3EC]">
-      {/* Monumental Editorial Brand Crest Band */}
-      <div className="border-b border-[#D69B7E]/15">
+    <footer className="border-t border-[#DFD5C2] bg-[#EFE9DD] text-[#1C1A17]">
+      {/* Monumental Light Luxury Brand Crest Band */}
+      <div className="border-b border-[#DFD5C2]">
         <Container
           size="wide"
           className="flex flex-col items-start justify-between gap-4 py-12 sm:flex-row sm:items-end sm:py-16"
         >
           <div>
-            <p className="type-eyebrow !text-[10px] text-[#D69B7E]">
+            <p className="type-eyebrow !text-[10px] text-[#86693B]">
               International Architectural Residences
             </p>
             <p
               aria-hidden="true"
-              className="mt-2 font-display text-4xl font-normal tracking-[0.16em] text-[#F6F3EC] sm:text-7xl sm:tracking-[0.22em] lg:text-8xl"
+              className="mt-2 font-display text-4xl font-normal tracking-[0.16em] text-[#1C1A17] sm:text-7xl sm:tracking-[0.22em] lg:text-8xl"
             >
               LUXENLO
             </p>
           </div>
-          <p className="type-script text-[#D69B7E]">Beyond Ordinary Living</p>
+          <p className="type-script text-[#86693B]">Beyond Ordinary Living</p>
         </Container>
       </div>
 
@@ -38,9 +38,9 @@ export function SiteFooter() {
                 aria-label="Luxenlo Home"
                 className="group inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                <BrandLockup tone="light" size="md" />
+                <BrandLockup tone="dark" size="md" />
               </Link>
-              <p className="type-body max-w-sm text-[#F6F3EC]/72">
+              <p className="type-body max-w-sm text-[#5E564B]">
                 An international luxury real estate gallery and multi-tenant property platform
                 dedicated to architectural permanence, private representation, and serene digital
                 craft.
@@ -51,12 +51,12 @@ export function SiteFooter() {
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-12">
             <div className="space-y-5">
-              <h3 className="type-eyebrow !text-[10px] text-[#D69B7E]">Portfolio</h3>
-              <ul className="space-y-3 text-sm text-[#F6F3EC]/78">
+              <h3 className="type-eyebrow !text-[10px] text-[#86693B]">Portfolio</h3>
+              <ul className="space-y-3 text-sm text-[#5E564B]">
                 <li>
                   <Link
                     href="/properties"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     All Residences
                   </Link>
@@ -64,7 +64,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href={buildPropertiesUrl({ intent: 'buy' })}
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     Private Acquisitions
                   </Link>
@@ -72,7 +72,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href={buildPropertiesUrl({ intent: 'rent' })}
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     Executive Leases
                   </Link>
@@ -80,7 +80,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/agencies"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     Partner Agencies
                   </Link>
@@ -88,7 +88,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/agents"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     Private Advisors
                   </Link>
@@ -97,13 +97,13 @@ export function SiteFooter() {
             </div>
 
             <div className="space-y-5">
-              <h3 className="type-eyebrow !text-[10px] text-[#D69B7E]">Typologies</h3>
-              <ul className="space-y-3 text-sm text-[#F6F3EC]/78">
+              <h3 className="type-eyebrow !text-[10px] text-[#86693B]">Typologies</h3>
+              <ul className="space-y-3 text-sm text-[#5E564B]">
                 {PROPERTY_CATEGORIES.map((category) => (
                   <li key={category}>
                     <Link
                       href={buildPropertiesUrl({ category })}
-                      className="lux-underline transition-colors hover:text-[#D69B7E]"
+                      className="lux-underline transition-colors hover:text-[#1C1A17]"
                     >
                       {CATEGORY_LABELS[category]}
                     </Link>
@@ -113,12 +113,12 @@ export function SiteFooter() {
             </div>
 
             <div className="space-y-5">
-              <h3 className="type-eyebrow !text-[10px] text-[#D69B7E]">House &amp; Editorial</h3>
-              <ul className="space-y-3 text-sm text-[#F6F3EC]/78">
+              <h3 className="type-eyebrow !text-[10px] text-[#86693B]">House &amp; Editorial</h3>
+              <ul className="space-y-3 text-sm text-[#5E564B]">
                 <li>
                   <Link
                     href="/about"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     About Luxenlo
                   </Link>
@@ -126,7 +126,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/pricing"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     Agency Plans
                   </Link>
@@ -134,7 +134,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/journal"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     The Journal
                   </Link>
@@ -142,7 +142,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/faq"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     Questions &amp; Answers
                   </Link>
@@ -150,7 +150,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/contact"
-                    className="lux-underline transition-colors hover:text-[#D69B7E]"
+                    className="lux-underline transition-colors hover:text-[#1C1A17]"
                   >
                     Contact Desk
                   </Link>
@@ -160,19 +160,19 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[#D69B7E]/18 pt-8 text-xs text-[#F6F3EC]/62 md:flex-row md:items-center">
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[#DFD5C2] pt-8 text-xs text-[#5E564B] md:flex-row md:items-center">
           <div className="space-y-1">
             <p>&copy; {new Date().getFullYear()} Luxenlo. All rights reserved.</p>
-            <p className="text-[11px] text-[#F6F3EC]/55">
+            <p className="text-[11px] text-[#7B7265]">
               Illustrative portfolio showcase — residences, valuations, advisors, and agencies
               displayed are demonstration records.
             </p>
           </div>
           <div className="flex items-center gap-7">
-            <Link href="/privacy" className="transition-colors hover:text-[#D69B7E]">
+            <Link href="/privacy" className="transition-colors hover:text-[#1C1A17]">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-[#D69B7E]">
+            <Link href="/terms" className="transition-colors hover:text-[#1C1A17]">
               Terms &amp; Conditions
             </Link>
           </div>

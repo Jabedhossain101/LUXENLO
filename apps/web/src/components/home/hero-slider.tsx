@@ -1,7 +1,14 @@
 'use client';
 
-import { ArrowLeftIcon, ArrowRightIcon, buttonVariants, cn, Container } from '@luxenlo/ui';
-import { ChevronDown, MapPin, Moon, Pause, Play, Sun } from 'lucide-react';
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  buttonVariants,
+  cn,
+  Container,
+} from '@luxenlo/ui';
+import { MapPin, Moon, Pause, Play, Sun } from 'lucide-react';
 import { motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -20,78 +27,94 @@ export interface HeroSlide {
   dayImageAlt: string;
   nightImageAlt: string;
   objectPosition?: string;
+  eyebrow: string;
+  headlineLeading: string;
+  headlineAccent: string;
+  subtitle: string;
   locationLabel: string;
   residenceName: string;
   residenceHref: string;
-  topLeftWord: string;
-  bottomLeftWord: string;
-  accentRightWord: string;
-  tagline: string;
+  priceLabel: string;
+  areaLabel: string;
+  bedsLabel: string;
 }
 
-const SLIDE_DURATION_MS = 9000;
+const SLIDE_DURATION_MS = 9500;
 
 export const HERO_SLIDES: readonly HeroSlide[] = [
   {
-    id: 'mediterranean-estate',
-    dayImageSrc: '/images/hero-estate-day.jpg',
-    nightImageSrc: '/images/hero-estate-night.jpg',
+    id: 'alpine-glass-pavilion',
+    videoSrc: '/videos/hero-villa.mp4',
+    dayImageSrc: '/images/hero-v3-coastal-day.jpg',
+    nightImageSrc: '/images/hero-v3-alpine-twilight.jpg',
     dayImageAlt:
-      'Mediterranean limestone luxury villa and turquoise marble infinity pool bathed in golden coastal afternoon light',
+      'Sunlit pale honed limestone coastal villa cantilevered over Mediterranean cliff rocks with vanishing-edge infinity pool',
     nightImageAlt:
-      'Same Mediterranean limestone luxury villa illuminated at midnight with warm architectural sconces reflecting across the infinity pool',
-    objectPosition: 'center 54%',
-    locationLabel: 'Bellagio · Mediterranean Coast',
+      'Cantilevered glass, blackened steel, and warm cedar residence glowing at blue-hour twilight over a calm alpine lake and infinity pool',
+    objectPosition: 'center 46%',
+    eyebrow: 'Coastal & Alpine Sanctuaries',
+    headlineLeading: 'Architectural Living,',
+    headlineAccent: 'Beyond Ordinary',
+    subtitle:
+      'Cantilevered glass pavilions and Mediterranean limestone estates curated for quiet proportion, horizon light, and private stewardship.',
+    locationLabel: 'Bellagio · Lake Como',
     residenceName: 'Villa Serbelloni Horizon',
     residenceHref: '/properties/villa-bellagio-lake-como',
-    topLeftWord: 'PLACE',
-    bottomLeftWord: 'OF',
-    accentRightWord: 'ART',
-    tagline: 'THE PLACE WHERE LIVING BECOMES ART',
+    priceLabel: '€12.8M',
+    areaLabel: '840 m²',
+    bedsLabel: '6 Beds',
   },
   {
-    id: 'dubai-pavilion',
-    dayImageSrc: '/images/hero-twilight-1.jpg',
-    nightImageSrc: '/images/hero-twilight-1.jpg',
+    id: 'mediterranean-cliffside',
+    dayImageSrc: '/images/hero-v3-coastal-day.jpg',
+    nightImageSrc: '/images/hero-estate-night.jpg',
     dayImageAlt:
-      'Contemporary architectural residence in charcoal steel and warm cedar with illuminated double-height glass pavilion at twilight',
+      'Contemporary Mediterranean cliffside limestone villa with travertine sun terrace and turquoise infinity pool overlooking the sea',
     nightImageAlt:
-      'Contemporary architectural residence in charcoal steel and warm cedar glowing against a deep midnight sky',
-    objectPosition: 'center 44%',
-    locationLabel: 'Palm Jumeirah · Dubai',
-    residenceName: 'Crescent Limestone Pavilion',
-    residenceHref: '/properties/pavilion-palm-crescent-dubai',
-    topLeftWord: 'FORM',
-    bottomLeftWord: 'OF',
-    accentRightWord: 'LIGHT',
-    tagline: 'BEYOND ORDINARY ARCHITECTURAL LIVING',
-  },
-  {
-    id: 'monaco-atrium',
-    dayImageSrc: '/images/hero-twilight-3.jpg',
-    nightImageSrc: '/images/hero-twilight-3.jpg',
-    dayImageAlt:
-      'Modernist architectural residence featuring a warm cedar louvered glass atrium and basalt courtyard',
-    nightImageAlt:
-      'Modernist blue-hour residence featuring a warm illuminated cedar louvered glass atrium and basalt courtyard',
-    objectPosition: 'center 46%',
+      'Mediterranean limestone villa illuminated at midnight with warm architectural sconces reflecting across the infinity pool',
+    objectPosition: 'center 52%',
+    eyebrow: 'Mediterranean Collection',
+    headlineLeading: 'Coastal Villas',
+    headlineAccent: 'Above the Horizon',
+    subtitle:
+      'Completed contemporary residences offering seamless indoor-outdoor limestone terraces, olive groves, and uninterrupted sea views.',
     locationLabel: "Côte d'Azur · Monaco",
     residenceName: 'Terrasses du Cap Waterfront',
     residenceHref: '/properties/residence-cap-ferrat-horizon',
-    topLeftWord: 'QUIET',
-    bottomLeftWord: 'BY',
-    accentRightWord: 'DESIGN',
-    tagline: 'CURATED INTERNATIONAL RESIDENCES',
+    priceLabel: '€24.0M',
+    areaLabel: '690 m²',
+    bedsLabel: '5 Beds',
+  },
+  {
+    id: 'grosvenor-sky-residence',
+    dayImageSrc: '/images/hero-estate-day.jpg',
+    nightImageSrc: '/images/hero-twilight-1.jpg',
+    dayImageAlt:
+      'Sunlit limestone architectural residence with marble infinity pool bathed in afternoon light',
+    nightImageAlt:
+      'Modernist architectural residence in charcoal steel and warm timber illuminated at twilight',
+    objectPosition: 'center 48%',
+    eyebrow: 'Private International Offices',
+    headlineLeading: 'Quiet Permanence',
+    headlineAccent: 'in Six Enclaves',
+    subtitle:
+      'Represented exclusively by independent luxury brokerages across Lake Como, Monaco, London, Paris, Zurich, and Dubai.',
+    locationLabel: 'Palm Jumeirah · Dubai',
+    residenceName: 'Crescent Limestone Pavilion',
+    residenceHref: '/properties/pavilion-palm-crescent-dubai',
+    priceLabel: '$19.4M',
+    areaLabel: '1,120 m²',
+    bedsLabel: '6 Beds',
   },
 ];
 
 const ENCLAVE_HORIZON = [
-  { name: 'Lake Como', meta: 'Italy', query: 'Lake Como' },
-  { name: 'Monaco', meta: "Côte d'Azur", query: 'Monaco' },
-  { name: 'London', meta: 'Mayfair', query: 'London' },
-  { name: 'Paris', meta: '7th Arr.', query: 'Paris' },
-  { name: 'Zurich', meta: 'Switzerland', query: 'Zurich' },
-  { name: 'Dubai', meta: 'Palm Jumeirah', query: 'Dubai' },
+  { name: 'Lake Como', query: 'Lake Como' },
+  { name: 'Monaco', query: 'Monaco' },
+  { name: 'London', query: 'London' },
+  { name: 'Paris', query: 'Paris' },
+  { name: 'Zurich', query: 'Zurich' },
+  { name: 'Dubai', query: 'Dubai' },
 ] as const;
 
 export interface HeroSliderProps {
@@ -103,11 +126,12 @@ export function HeroSlider({ locations }: HeroSliderProps) {
   const [ambiance, setAmbiance] = useState<HeroAmbiance>('night');
   const [isPlaying, setIsPlaying] = useState(true);
   const [loadedSlides, setLoadedSlides] = useState<ReadonlySet<number>>(() => new Set([0]));
+
   const rootRef = useRef<HTMLElement | null>(null);
-  const frameRef = useRef<HTMLDivElement | null>(null);
+  const bgParallaxRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
-  const activeImageRef = useRef<HTMLDivElement | null>(null);
+  const activeMediaRef = useRef<HTMLDivElement | null>(null);
 
   const totalSlides = HERO_SLIDES.length;
   const currentSlide = HERO_SLIDES[activeIndex] ?? HERO_SLIDES[0]!;
@@ -148,7 +172,7 @@ export function HeroSlider({ locations }: HeroSliderProps) {
         next.add(nextIdx);
         return next;
       });
-    }, 1000);
+    }, 900);
     return () => window.clearTimeout(timer);
   }, [activeIndex, totalSlides]);
 
@@ -163,18 +187,18 @@ export function HeroSlider({ locations }: HeroSliderProps) {
     return () => window.clearTimeout(timer);
   }, [activeIndex, isPlaying, goToSlide]);
 
-  // Subtle scroll-linked upward lift on the centered architectural centerpiece.
+  // Smooth GSAP ScrollTrigger parallax on the full-bleed architectural stage.
   useIsoLayoutEffect(() => {
     const root = rootRef.current;
-    const frame = frameRef.current;
-    if (!root || !frame || prefersReducedMotion()) {
+    const bgEl = bgParallaxRef.current;
+    if (!root || !bgEl || prefersReducedMotion()) {
       return;
     }
 
     const { gsap } = ensureGsap();
     const ctx = gsap.context(() => {
-      gsap.to(frame, {
-        y: -28,
+      gsap.to(bgEl, {
+        yPercent: 10,
         ease: 'none',
         scrollTrigger: {
           trigger: root,
@@ -188,11 +212,11 @@ export function HeroSlider({ locations }: HeroSliderProps) {
     return () => ctx.revert();
   }, []);
 
-  // GSAP staggered entrance for overlapping editorial words, image zoom & progress bar.
+  // GSAP masked typography entrance, slow cinematic Ken Burns zoom, and progress hairline.
   useIsoLayoutEffect(() => {
     const textRoot = textRef.current;
     const progressEl = progressRef.current;
-    const imageEl = activeImageRef.current;
+    const mediaEl = activeMediaRef.current;
 
     if (!textRoot) {
       return;
@@ -221,7 +245,7 @@ export function HeroSlider({ locations }: HeroSliderProps) {
         {
           yPercent: 0,
           autoAlpha: 1,
-          duration: 1.0,
+          duration: 0.9,
           stagger: 0.08,
           ease: 'power4.out',
           clearProps: 'transform,opacity,visibility',
@@ -234,17 +258,17 @@ export function HeroSlider({ locations }: HeroSliderProps) {
         {
           y: 0,
           autoAlpha: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          delay: 0.16,
+          duration: 0.72,
+          stagger: 0.07,
+          delay: 0.14,
           ease: 'power3.out',
           clearProps: 'transform,opacity,visibility',
         },
       );
 
-      if (imageEl) {
+      if (mediaEl) {
         gsap.fromTo(
-          imageEl,
+          mediaEl,
           { scale: 1.07 },
           {
             scale: 1.0,
@@ -293,79 +317,101 @@ export function HeroSlider({ locations }: HeroSliderProps) {
       aria-roledescription="carousel"
       aria-label="Featured luxury residences"
       onKeyDown={handleKeyDown}
-      className="relative z-20 overflow-x-clip bg-[#071631] pb-0 pt-28 text-[#F6F3EC] sm:pt-32 md:pb-44 lg:min-h-[100svh] lg:pb-28 lg:pt-36"
+      className="relative z-20 flex min-h-[760px] flex-col justify-end overflow-x-clip bg-[#221F1B] pb-0 pt-32 text-[#FAF7F1] md:min-h-[100svh] md:pb-32 lg:pb-36"
     >
-      {/* Delicate Art-Deco Curved Architectural Fan Lines in Background */}
+      {/* Full-Bleed Architectural Media Backdrop (Fresh Photography + Ambient Moving Video) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <svg
-          viewBox="0 0 1440 620"
-          fill="none"
-          className="absolute inset-x-0 top-12 mx-auto w-full max-w-[1440px] opacity-40"
-        >
-          <path
-            d="M720 620 V110 C720 60 660 20 560 0"
-            stroke="#D69B7E"
-            strokeOpacity="0.22"
-            strokeWidth="1"
-          />
-          <path
-            d="M720 620 V110 C720 60 780 20 880 0"
-            stroke="#D69B7E"
-            strokeOpacity="0.22"
-            strokeWidth="1"
-          />
-          <path
-            d="M720 620 C720 350 580 180 340 40"
-            stroke="#D69B7E"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-          />
-          <path
-            d="M720 620 C720 350 860 180 1100 40"
-            stroke="#D69B7E"
-            strokeOpacity="0.16"
-            strokeWidth="1"
-          />
-        </svg>
+        <div ref={bgParallaxRef} className="absolute -inset-y-[6%] inset-x-0">
+          {HERO_SLIDES.map((slide, index) => {
+            const isActive = index === activeIndex;
+            const shouldRender = loadedSlides.has(index) || isActive;
+
+            if (!shouldRender) {
+              return null;
+            }
+
+            return (
+              <div
+                key={slide.id}
+                className={cn(
+                  'absolute inset-0 transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                  isActive ? 'z-[1] opacity-100' : 'z-0 opacity-0',
+                )}
+              >
+                <div ref={isActive ? activeMediaRef : undefined} className="relative h-full w-full">
+                  <Image
+                    src={slide.nightImageSrc}
+                    alt={slide.nightImageAlt}
+                    fill
+                    priority={index === 0}
+                    sizes="100vw"
+                    quality={94}
+                    style={{ objectPosition: slide.objectPosition ?? 'center' }}
+                    className={cn(
+                      'object-cover transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                      isDay ? 'opacity-0' : 'opacity-100',
+                    )}
+                  />
+
+                  <Image
+                    src={slide.dayImageSrc}
+                    alt={slide.dayImageAlt}
+                    fill
+                    sizes="100vw"
+                    quality={94}
+                    style={{ objectPosition: slide.objectPosition ?? 'center' }}
+                    className={cn(
+                      'object-cover transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                      isDay ? 'opacity-100' : 'opacity-0',
+                    )}
+                  />
+
+                  {slide.videoSrc ? (
+                    <div
+                      className={cn(
+                        'absolute inset-0 transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden',
+                        isDay ? 'opacity-28' : 'opacity-24',
+                      )}
+                    >
+                      <AmbientVideo src={slide.videoSrc} poster={slide.nightImageSrc} />
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Refined Warm Architectural Scrims: Keep photography bright & natural with zero cold navy cast */}
+        <div className="absolute inset-x-0 top-0 z-[2] h-32 bg-gradient-to-b from-[#1C1A17]/55 via-[#1C1A17]/16 to-transparent" />
+        <div
+          className={cn(
+            'absolute inset-0 z-[2] transition-opacity duration-700',
+            isDay
+              ? 'bg-gradient-to-r from-[#1C1A17]/52 via-[#1C1A17]/18 to-transparent'
+              : 'bg-gradient-to-r from-[#1C1A17]/64 via-[#1C1A17]/22 to-transparent',
+          )}
+        />
+        <div className="absolute inset-x-0 bottom-0 z-[2] h-64 bg-gradient-to-t from-[#1C1A17]/72 via-[#1C1A17]/24 to-transparent" />
       </div>
 
-      <Container size="wide" className="relative z-10">
-        {/* Asymmetric Monumental Typography Composition Overlapping the Architectural Frame */}
-        <div ref={textRef} key={currentSlide.id} className="relative z-20">
-          <h1 className="sr-only">
-            {currentSlide.topLeftWord} {currentSlide.bottomLeftWord} {currentSlide.accentRightWord}{' '}
-            — Luxenlo
-          </h1>
-
-          {/* Row 1: Giant Left Word + Center Micro-Tagline */}
-          <div className="grid items-start gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <span className="lux-word-mask">
-                <span
-                  data-hero-word=""
-                  data-motion=""
-                  aria-hidden="true"
-                  className="block font-sans text-[clamp(3.1rem,2rem+6.8vw,8.4rem)] font-light uppercase leading-[0.88] tracking-[0.04em] text-[#F6F3EC]"
-                >
-                  {currentSlide.topLeftWord}
-                </span>
+      {/* Main Editorial Stage */}
+      <Container size="wide" className="relative z-10 pb-8 md:pb-10">
+        <div ref={textRef} key={currentSlide.id} className="grid items-end gap-8 lg:grid-cols-12">
+          {/* Left 7 Columns: Balanced Architectural Typography & Glass CTAs */}
+          <div className="space-y-5 lg:col-span-7">
+            <div data-hero-fade="" data-motion="" className="flex flex-wrap items-center gap-3.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F1]/26 bg-[#221F1B]/42 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D9C297] backdrop-blur-md">
+                {String(activeIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                <span aria-hidden="true" className="h-3 w-px bg-[#FAF7F1]/24" />
+                <span className="text-[#FAF7F1]/92">{currentSlide.eyebrow}</span>
               </span>
-            </div>
 
-            <div
-              data-hero-fade=""
-              data-motion=""
-              className="flex flex-col items-start gap-3 pt-2 lg:col-span-4 lg:pt-6"
-            >
-              <p className="max-w-[220px] text-[11px] font-medium uppercase leading-[1.6] tracking-[0.2em] text-[#F6F3EC]/80">
-                {currentSlide.tagline}
-              </p>
-
-              {/* Compact BY DAY / BY NIGHT Pill Toggle */}
+              {/* BY DAY / BY NIGHT Ambiance Toggle */}
               <div
                 role="group"
                 aria-label="Hero scene lighting ambiance"
-                className="inline-flex items-center rounded-full border border-[#D69B7E]/40 bg-[#0D2042]/80 p-1"
+                className="inline-flex items-center rounded-full border border-[#C5A876]/45 bg-[#221F1B]/52 p-0.5 backdrop-blur-md"
               >
                 {(
                   [
@@ -381,15 +427,15 @@ export function HeroSlider({ locations }: HeroSliderProps) {
                       onClick={() => setAmbiance(value)}
                       aria-pressed={active}
                       className={cn(
-                        'relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors',
-                        active ? 'text-[#071631]' : 'text-[#F6F3EC]/80 hover:text-[#D69B7E]',
+                        'relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors',
+                        active ? 'text-[#1C1A17]' : 'text-[#FAF7F1]/86 hover:text-[#D9C297]',
                       )}
                     >
                       {active ? (
                         <motion.span
                           layoutId="hero-ambiance-pill"
                           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                          className="absolute inset-0 rounded-full bg-[#D69B7E]"
+                          className="absolute inset-0 rounded-full bg-[#C5A876]"
                         />
                       ) : null}
                       <Icon className="relative z-10 h-3 w-3" aria-hidden="true" />
@@ -399,244 +445,170 @@ export function HeroSlider({ locations }: HeroSliderProps) {
                 })}
               </div>
             </div>
-          </div>
 
-          {/* Row 2: Giant Left Word + Giant Rose-Gold Right Accent Word (Overlaps Image Top) */}
-          <div className="mt-2 flex items-baseline justify-between gap-4 sm:mt-3">
-            <span className="lux-word-mask">
-              <span
-                data-hero-word=""
-                data-motion=""
-                aria-hidden="true"
-                className="block font-sans text-[clamp(3.1rem,2rem+6.8vw,8.4rem)] font-light uppercase leading-[0.88] tracking-[0.04em] text-[#F6F3EC]"
-              >
-                {currentSlide.bottomLeftWord}
+            <h1 className="font-serif text-[clamp(2.5rem,1.6rem+3.4vw,4.75rem)] font-normal leading-[1.02] tracking-[-0.018em] text-[#F6F2EA]">
+              <span className="lux-word-mask block">
+                <span data-hero-word="" data-motion="" className="block">
+                  {currentSlide.headlineLeading}
+                </span>
               </span>
-            </span>
-
-            <span className="lux-word-mask">
-              <span
-                data-hero-word=""
-                data-motion=""
-                aria-hidden="true"
-                className="block font-sans text-[clamp(3.1rem,2rem+6.8vw,8.4rem)] font-light uppercase leading-[0.88] tracking-[0.04em] text-[#D69B7E]"
-              >
-                {currentSlide.accentRightWord}
-              </span>
-            </span>
-          </div>
-        </div>
-
-        {/* Centered Architectural Centerpiece Overlapping Beneath the Giant Display Words */}
-        <div
-          ref={frameRef}
-          className="relative z-10 mx-auto -mt-5 max-w-[1040px] sm:-mt-10 lg:-mt-16"
-        >
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-[#D69B7E]/25 bg-[#0D2042] shadow-[0_42px_90px_-34px_rgba(2,8,20,0.85)]">
-            {HERO_SLIDES.map((slide, index) => {
-              const isActive = index === activeIndex;
-              const shouldRender = loadedSlides.has(index) || isActive;
-
-              if (!shouldRender) {
-                return null;
-              }
-
-              const hasDistinctDayNight = slide.dayImageSrc !== slide.nightImageSrc;
-
-              return (
-                <div
-                  key={slide.id}
-                  aria-hidden={!isActive}
-                  className={cn(
-                    'absolute inset-0 transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-                    isActive ? 'z-[1] opacity-100' : 'z-0 opacity-0',
-                  )}
+              <span className="lux-word-mask block">
+                <span
+                  data-hero-word=""
+                  data-motion=""
+                  className="block font-light italic text-[#DEC8A2]"
                 >
-                  <div
-                    ref={isActive ? activeImageRef : undefined}
-                    className="relative h-full w-full"
-                  >
-                    <Image
-                      src={slide.nightImageSrc}
-                      alt={slide.nightImageAlt}
-                      fill
-                      priority={index === 0}
-                      sizes="(max-width: 1024px) 100vw, 1040px"
-                      quality={95}
-                      style={{ objectPosition: slide.objectPosition ?? 'center' }}
-                      className={cn(
-                        'object-cover transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-                        hasDistinctDayNight
-                          ? isDay
-                            ? 'opacity-0'
-                            : 'opacity-100'
-                          : isDay
-                            ? 'brightness-115 saturate-110'
-                            : 'brightness-95 contrast-105',
-                      )}
-                    />
+                  {currentSlide.headlineAccent}
+                </span>
+              </span>
+            </h1>
 
-                    {hasDistinctDayNight ? (
-                      <Image
-                        src={slide.dayImageSrc}
-                        alt={slide.dayImageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 1040px"
-                        quality={95}
-                        style={{ objectPosition: slide.objectPosition ?? 'center' }}
-                        className={cn(
-                          'object-cover transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-                          isDay ? 'opacity-100' : 'opacity-0',
-                        )}
-                      />
-                    ) : null}
-
-                    {slide.videoSrc ? (
-                      <div
-                        className={cn(
-                          'absolute inset-0 transition-all duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:hidden',
-                          isDay
-                            ? 'opacity-65 brightness-105'
-                            : 'opacity-40 brightness-80 contrast-110',
-                        )}
-                      >
-                        <AmbientVideo src={slide.videoSrc} poster={slide.nightImageSrc} />
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
-
-            {/* Subtle lower edge gradient for readability of bottom-left residence caption */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-32 bg-gradient-to-t from-[#071631]/80 via-[#071631]/30 to-transparent"
-            />
-
-            {/* Bottom-Left Residence Attribution Inside Frame */}
-            <Link
-              href={currentSlide.residenceHref}
-              className="group absolute bottom-4 left-4 z-10 inline-flex flex-col gap-0.5 sm:bottom-6 sm:left-6"
+            <p
+              data-hero-fade=""
+              data-motion=""
+              className="max-w-lg text-sm leading-relaxed text-[#F6F2EA]/86 sm:text-base"
             >
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D69B7E]">
-                <MapPin className="h-3 w-3" aria-hidden="true" />
-                {currentSlide.locationLabel}
-              </span>
-              <span className="font-serif text-lg font-medium text-[#F6F3EC] transition-colors group-hover:text-[#D69B7E] sm:text-xl">
-                {currentSlide.residenceName}
-              </span>
-            </Link>
+              {currentSlide.subtitle}
+            </p>
 
-            {/* Signature Floating Rose-Gold Pill CTA Bar (Bottom-Right of Centerpiece) */}
-            <div className="absolute bottom-4 right-4 z-10 hidden sm:block sm:bottom-6 sm:right-6">
+            <div
+              data-hero-fade=""
+              data-motion=""
+              className="flex flex-wrap items-center gap-3.5 pt-1"
+            >
               <Link
                 href="/properties"
                 className={buttonVariants({
                   variant: 'secondary',
-                  size: 'md',
-                  className: 'shadow-[0_18px_40px_-14px_rgba(7,22,49,0.85)]',
+                  size: 'lg',
                 })}
               >
                 Explore Collection
                 <ArrowRightIcon />
               </Link>
+
+              <Link
+                href="/agencies"
+                className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border border-[#FAF7F1]/36 bg-[#221F1B]/34 px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF7F1] backdrop-blur-md transition-colors hover:border-[#C5A876] hover:bg-[#C5A876] hover:text-[#1C1A17]"
+              >
+                Private Agencies
+              </Link>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Utility Row: Circular Rose-Gold Scroll Pill + Mobile CTA + Slide Controls */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-5">
-          <div className="flex items-center gap-4">
-            <a
-              href="#manifesto"
-              aria-label="Scroll to architectural manifesto"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#D69B7E] text-[#071631] transition-transform duration-300 hover:translate-y-0.5 hover:bg-[#E5B39A]"
-            >
-              <ChevronDown className="h-4 w-4" aria-hidden="true" />
-            </a>
-
-            <Link
-              href="/properties"
-              className={buttonVariants({
-                variant: 'secondary',
-                size: 'md',
-                className: 'sm:hidden',
-              })}
-            >
-              Explore Collection
-              <ArrowRightIcon />
-            </Link>
-
-            <Link
-              href="/agencies"
-              className="hidden text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F6F3EC]/75 transition-colors hover:text-[#D69B7E] sm:inline-block"
-            >
-              Private Agencies
-            </Link>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#F6F3EC]">
-              <span aria-live="polite" className="tabular-nums text-[#D69B7E]">
-                {String(activeIndex + 1).padStart(2, '0')}
-              </span>
-              <div className="h-[2px] w-20 overflow-hidden bg-[#F6F3EC]/20 sm:w-28">
-                <div ref={progressRef} className="h-full w-full origin-left bg-[#D69B7E]" />
+          {/* Right 5 Columns: Warm Ivory Glass Featured Residence Dossier + Slide Controls */}
+          <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+            <div className="w-full max-w-sm rounded-2xl border border-[#E5DDD0]/80 bg-[#FAF7F1]/92 p-5 text-[#1C1A17] shadow-[0_24px_60px_-20px_rgba(34,31,27,0.45)] backdrop-blur-xl">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#86693B]">
+                    <MapPin className="h-3 w-3" aria-hidden="true" />
+                    {currentSlide.locationLabel}
+                  </p>
+                  <Link
+                    href={currentSlide.residenceHref}
+                    className="block font-serif text-xl font-medium text-[#1C1A17] transition-colors hover:text-[#86693B]"
+                  >
+                    {currentSlide.residenceName}
+                  </Link>
+                </div>
+                <Link
+                  href={currentSlide.residenceHref}
+                  aria-label={`View ${currentSlide.residenceName}`}
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D5C9B5] bg-[#FFFFFF] text-[#86693B] transition-colors hover:border-[#C5A876] hover:bg-[#C5A876] hover:text-[#1C1A17]"
+                >
+                  <ArrowUpRightIcon />
+                </Link>
               </div>
-              <span className="tabular-nums text-[#F6F3EC]/55">
-                {String(totalSlides).padStart(2, '0')}
-              </span>
+
+              <div className="mt-4 grid grid-cols-3 divide-x divide-[#E5DDD0] border-t border-[#E5DDD0] pt-3.5 text-center">
+                <div className="px-1">
+                  <p className="font-serif text-lg font-semibold text-[#86693B]">
+                    {currentSlide.priceLabel}
+                  </p>
+                  <p className="text-[9px] uppercase tracking-[0.18em] text-[#7B7265]">Guide</p>
+                </div>
+                <div className="px-1">
+                  <p className="font-serif text-lg font-medium text-[#1C1A17]">
+                    {currentSlide.areaLabel}
+                  </p>
+                  <p className="text-[9px] uppercase tracking-[0.18em] text-[#7B7265]">Living</p>
+                </div>
+                <div className="px-1">
+                  <p className="font-serif text-lg font-medium text-[#1C1A17]">
+                    {currentSlide.bedsLabel}
+                  </p>
+                  <p className="text-[9px] uppercase tracking-[0.18em] text-[#7B7265]">Suites</p>
+                </div>
+              </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={goPrev}
-                aria-label="Previous residence slide"
-                className={buttonVariants({
-                  variant: 'icon',
-                  className: '!min-h-10 !min-w-10 border-[#D69B7E]/40 text-[#F6F3EC]',
-                })}
-              >
-                <ArrowLeftIcon animated={false} />
-              </button>
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label="Next residence slide"
-                className={buttonVariants({
-                  variant: 'icon',
-                  className: '!min-h-10 !min-w-10 border-[#D69B7E]/40 text-[#F6F3EC]',
-                })}
-              >
-                <ArrowRightIcon animated={false} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsPlaying((prev) => !prev)}
-                aria-pressed={!isPlaying}
-                aria-label={isPlaying ? 'Pause automatic slideshow' : 'Play automatic slideshow'}
-                className={buttonVariants({
-                  variant: 'icon',
-                  className: '!min-h-10 !min-w-10 border-[#D69B7E]/40 text-[#F6F3EC]',
-                })}
-              >
-                {isPlaying ? (
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-              </button>
+            {/* Minimal Slide Progress & Playback Controls */}
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-3 text-xs font-medium tracking-[0.22em] text-[#FAF7F1]">
+                <span aria-live="polite" className="tabular-nums text-[#D9C297]">
+                  {String(activeIndex + 1).padStart(2, '0')}
+                </span>
+                <div className="h-[2px] w-20 overflow-hidden bg-[#FAF7F1]/26 sm:w-24">
+                  <div ref={progressRef} className="h-full w-full origin-left bg-[#C5A876]" />
+                </div>
+                <span className="tabular-nums text-[#FAF7F1]/60">
+                  {String(totalSlides).padStart(2, '0')}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous residence slide"
+                  className={buttonVariants({
+                    variant: 'icon',
+                    className:
+                      '!min-h-10 !min-w-10 border-[#FAF7F1]/32 bg-[#221F1B]/42 text-[#FAF7F1] backdrop-blur-md',
+                  })}
+                >
+                  <ArrowLeftIcon animated={false} />
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next residence slide"
+                  className={buttonVariants({
+                    variant: 'icon',
+                    className:
+                      '!min-h-10 !min-w-10 border-[#FAF7F1]/32 bg-[#221F1B]/42 text-[#FAF7F1] backdrop-blur-md',
+                  })}
+                >
+                  <ArrowRightIcon animated={false} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((prev) => !prev)}
+                  aria-pressed={!isPlaying}
+                  aria-label={isPlaying ? 'Pause automatic slideshow' : 'Play automatic slideshow'}
+                  className={buttonVariants({
+                    variant: 'icon',
+                    className:
+                      '!min-h-10 !min-w-10 border-[#FAF7F1]/32 bg-[#221F1B]/42 text-[#FAF7F1] backdrop-blur-md',
+                  })}
+                >
+                  {isPlaying ? (
+                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </Container>
 
-      {/* Floating Compact Dark Translucent Search Panel Straddling Hero Bottom Boundary (50% Inside / 50% Below) */}
+      {/* Compact Rounded Floating Search Dock Straddling Hero Bottom Boundary (50% Inside / 50% Below) */}
       <div
         data-hero-floating-search=""
-        className="relative z-30 mt-6 translate-y-10 md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:translate-y-1/2"
+        className="relative z-30 mt-2 translate-y-10 md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:translate-y-1/2"
       >
         <Container size="wide">
           <div className="mx-auto max-w-6xl">

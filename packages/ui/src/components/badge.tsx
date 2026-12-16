@@ -8,10 +8,10 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  gold: 'border-[#D69B7E]/50 bg-[#D69B7E]/15 text-[#D69B7E]',
-  forest: 'border-[#071631] bg-[#071631] text-[#F6F3EC]',
-  subtle: 'border-[#071631]/14 bg-[#071631]/[0.05] text-[#071631]/82',
-  status: 'border-[#D69B7E]/50 bg-[#D69B7E] text-[#071631]',
+  gold: 'border-[#C5A876]/60 bg-[#FAF7F1] text-[#7A5E35]',
+  forest: 'border-[#D5C9B5] bg-[#221F1B] text-[#F6F2EA]',
+  subtle: 'border-[#E5DCCB] bg-[#FAF7F1] text-[#5C564C]',
+  status: 'border-[#C5A876]/60 bg-[#C5A876] text-[#1C1A17]',
 };
 
 export function Badge({ variant = 'subtle', className, children, ...props }: BadgeProps) {

@@ -55,17 +55,17 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-5 rounded-[2px] border border-[#071631]/12 bg-white p-6 text-[#071631] sm:p-7"
+      className="space-y-5 rounded-2xl border border-[#D5C9B5]/12 bg-white p-6 text-[#1C1A17] sm:p-7"
     >
-      <div className="space-y-2 border-b border-[#071631]/10 pb-4">
-        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8F563D]">
+      <div className="space-y-2 border-b border-[#D5C9B5]/10 pb-4">
+        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#86693B]">
           <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Demonstration Viewing Interface</span>
         </div>
-        <h3 className="font-serif text-2xl font-medium text-[#071631]">
+        <h3 className="font-serif text-2xl font-medium text-[#1C1A17]">
           Request a Private Viewing
         </h3>
-        <p className="text-xs leading-relaxed text-[#1C2430]/70">
+        <p className="text-xs leading-relaxed text-[#5E564B]/70">
           Preview request workflow for {propertyTitle}. Live appointment scheduling with{' '}
           {advisorName} launches in Phase 06.
         </p>
@@ -87,10 +87,10 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
                 onClick={() => setViewingType(option.value)}
                 aria-pressed={active}
                 className={cn(
-                  'rounded-[2px] border px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors',
+                  'rounded-2xl border px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors',
                   active
-                    ? 'border-[#071631] bg-[#071631] text-[#F6F3EC]'
-                    : 'border-[#071631]/16 bg-[#F6F3EC]/70 text-[#071631] hover:border-[#071631]/40',
+                    ? 'border-[#D5C9B5] bg-[#221F1B] text-[#F6F2EA]'
+                    : 'border-[#D5C9B5]/16 bg-[#F6F2EA]/70 text-[#1C1A17] hover:border-[#D5C9B5]/40',
                 )}
               >
                 {option.label}
@@ -102,7 +102,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
         <div>
           <label
             htmlFor="viewing-full-name"
-            className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+            className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
           >
             Full Name
           </label>
@@ -112,7 +112,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
             value={fullName}
             onChange={(event) => setFullName(event.target.value)}
             placeholder="Alexander Sterling"
-            className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-3.5 py-2.5 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+            className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-3.5 py-2.5 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
           />
           {fieldErrors.fullName ? (
             <p className="mt-1 text-xs text-red-700">{fieldErrors.fullName}</p>
@@ -123,7 +123,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
           <div>
             <label
               htmlFor="viewing-email"
-              className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+              className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
             >
               Email
             </label>
@@ -133,7 +133,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="principal@office.com"
-              className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-3.5 py-2.5 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+              className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-3.5 py-2.5 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
             />
             {fieldErrors.email ? (
               <p className="mt-1 text-xs text-red-700">{fieldErrors.email}</p>
@@ -143,7 +143,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
           <div>
             <label
               htmlFor="viewing-phone"
-              className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+              className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
             >
               Phone
             </label>
@@ -153,7 +153,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="+41 44 000 00 00"
-              className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-3.5 py-2.5 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+              className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-3.5 py-2.5 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
             />
             {fieldErrors.phone ? (
               <p className="mt-1 text-xs text-red-700">{fieldErrors.phone}</p>
@@ -164,7 +164,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
         <div>
           <label
             htmlFor="viewing-date"
-            className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+            className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
           >
             Preferred Date
           </label>
@@ -173,7 +173,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
             type="date"
             value={preferredDate}
             onChange={(event) => setPreferredDate(event.target.value)}
-            className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-3.5 py-2.5 text-sm text-[#071631] [color-scheme:light] focus:border-[#071631] focus:outline-none"
+            className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-3.5 py-2.5 text-sm text-[#1C1A17] [color-scheme:light] focus:border-[#D5C9B5] focus:outline-none"
           />
           {fieldErrors.preferredDate ? (
             <p className="mt-1 text-xs text-red-700">{fieldErrors.preferredDate}</p>
@@ -183,7 +183,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
         <div>
           <label
             htmlFor="viewing-notes"
-            className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#071631]/75"
+            className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1C1A17]/75"
           >
             Notes (Optional)
           </label>
@@ -193,7 +193,7 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
             placeholder="Preferred time window or architectural dossier questions..."
-            className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/60 px-3.5 py-2.5 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+            className="w-full rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/60 px-3.5 py-2.5 text-sm text-[#1C1A17] placeholder:text-[#5E564B]/45 focus:border-[#D5C9B5] focus:outline-none"
           />
         </div>
       </div>
@@ -212,9 +212,9 @@ export function ViewingRequestForm({ propertyTitle, advisorName }: ViewingReques
       {demoSubmitted ? (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-[2px] border border-[#071631]/18 bg-[#EFECE4] p-3.5 text-xs leading-relaxed text-[#071631]"
+          className="flex items-start gap-2.5 rounded-2xl border border-[#D5C9B5]/18 bg-[#EFE9DD] p-3.5 text-xs leading-relaxed text-[#1C1A17]"
         >
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8F563D]" aria-hidden="true" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#86693B]" aria-hidden="true" />
           <p>
             <strong>Demonstration Only:</strong> Your viewing request passed client-side Zod
             validation. Because the Phase 06 appointments backend is not yet connected, no

@@ -22,13 +22,13 @@ export function FloorPlanTabs({ floorPlans }: FloorPlanTabsProps) {
   }
 
   return (
-    <div className="space-y-6 rounded-[2px] border border-[#071631]/12 bg-white p-6 text-[#071631] sm:p-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#071631]/10 pb-4 sm:flex-row sm:items-center">
+    <div className="space-y-6 rounded-2xl border border-[#D5C9B5]/12 bg-white p-6 text-[#1C1A17] sm:p-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#D5C9B5]/10 pb-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8F563D]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#86693B]">
             Architectural Drafting (Illustrative)
           </p>
-          <h2 className="mt-1 font-serif text-3xl font-medium text-[#071631]">Floor Plans</h2>
+          <h2 className="mt-1 font-serif text-3xl font-medium text-[#1C1A17]">Floor Plans</h2>
         </div>
 
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Property floor plans">
@@ -42,10 +42,10 @@ export function FloorPlanTabs({ floorPlans }: FloorPlanTabsProps) {
                 aria-selected={active}
                 onClick={() => setSelectedId(plan.id)}
                 className={cn(
-                  'rounded-[2px] border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors',
+                  'rounded-2xl border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors',
                   active
-                    ? 'border-[#071631] bg-[#071631] text-[#F6F3EC]'
-                    : 'border-[#071631]/16 bg-[#F6F3EC] text-[#071631] hover:border-[#071631]/40',
+                    ? 'border-[#D5C9B5] bg-[#221F1B] text-[#F6F2EA]'
+                    : 'border-[#D5C9B5]/16 bg-[#F6F2EA] text-[#1C1A17] hover:border-[#D5C9B5]/40',
                 )}
               >
                 {plan.label}
@@ -55,7 +55,7 @@ export function FloorPlanTabs({ floorPlans }: FloorPlanTabsProps) {
         </div>
       </div>
 
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-[#071631]/12 bg-[#F6F3EC] p-3">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#D5C9B5]/12 bg-[#F6F2EA] p-3">
         <Image
           src={activePlan.imageSrc}
           alt={`${activePlan.label} architectural floor plan`}
@@ -65,9 +65,9 @@ export function FloorPlanTabs({ floorPlans }: FloorPlanTabsProps) {
         />
       </div>
 
-      <div className="flex flex-col justify-between gap-2 text-xs text-[#1C2430]/75 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-2 text-xs text-[#5E564B]/75 sm:flex-row sm:items-center">
         <p>{activePlan.notes}</p>
-        <p className="shrink-0 font-semibold text-[#071631]">
+        <p className="shrink-0 font-semibold text-[#1C1A17]">
           Approx. {activePlan.areaSqm.toLocaleString('en-US')} m²
         </p>
       </div>

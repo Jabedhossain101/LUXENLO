@@ -135,7 +135,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
       <div>
         <label
           htmlFor="filter-intent"
-          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F563D]"
+          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#86693B]"
         >
           Intent
         </label>
@@ -147,7 +147,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
               intent: (event.target.value || undefined) as PropertySearchFilters['intent'],
             })
           }
-          className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/70 px-3 py-2.5 text-sm text-[#071631] focus:border-[#071631] focus:outline-none"
+          className="w-full rounded-xl border border-[#E5DCCB] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#1A1D21] focus:border-[#C5A876] focus:outline-none"
         >
           <option value="">Buy &amp; Rent</option>
           {LISTING_INTENTS.map((item) => (
@@ -161,7 +161,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
       <div>
         <label
           htmlFor="filter-location"
-          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F563D]"
+          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#86693B]"
         >
           Location
         </label>
@@ -169,7 +169,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
           id="filter-location"
           value={filters.location ?? ''}
           onChange={(event) => navigateWith({ location: event.target.value || undefined })}
-          className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/70 px-3 py-2.5 text-sm text-[#071631] focus:border-[#071631] focus:outline-none"
+          className="w-full rounded-xl border border-[#E5DCCB] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#1A1D21] focus:border-[#C5A876] focus:outline-none"
         >
           <option value="">All Destinations</option>
           {locations.map((loc) => (
@@ -183,7 +183,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
       <div>
         <label
           htmlFor="filter-category"
-          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F563D]"
+          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#86693B]"
         >
           Property Type
         </label>
@@ -195,7 +195,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
               category: (event.target.value || undefined) as PropertyCategory | undefined,
             })
           }
-          className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/70 px-3 py-2.5 text-sm text-[#071631] focus:border-[#071631] focus:outline-none"
+          className="w-full rounded-xl border border-[#E5DCCB] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#1A1D21] focus:border-[#C5A876] focus:outline-none"
         >
           <option value="">All Categories</option>
           {PROPERTY_CATEGORIES.map((category) => (
@@ -209,7 +209,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
       <div>
         <label
           htmlFor="filter-price"
-          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F563D]"
+          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#86693B]"
         >
           Price Range
         </label>
@@ -217,7 +217,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
           id="filter-price"
           value={currentPricePreset}
           onChange={(event) => handlePricePresetChange(event.target.value)}
-          className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/70 px-3 py-2.5 text-sm text-[#071631] focus:border-[#071631] focus:outline-none"
+          className="w-full rounded-xl border border-[#E5DCCB] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#1A1D21] focus:border-[#C5A876] focus:outline-none"
         >
           {PRICE_RANGE_OPTIONS.map((option) => (
             <option key={option.label} value={option.value}>
@@ -230,7 +230,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
       <div>
         <label
           htmlFor="filter-bedrooms"
-          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F563D]"
+          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#86693B]"
         >
           Bedrooms
         </label>
@@ -242,7 +242,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
               bedrooms: event.target.value ? Number(event.target.value) : undefined,
             })
           }
-          className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/70 px-3 py-2.5 text-sm text-[#071631] focus:border-[#071631] focus:outline-none"
+          className="w-full rounded-xl border border-[#E5DCCB] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#1A1D21] focus:border-[#C5A876] focus:outline-none"
         >
           <option value="">Any Bedrooms</option>
           <option value="2">2+ Bedrooms</option>
@@ -257,7 +257,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
 
   return (
     <div className="space-y-6">
-      <div className="rounded-[2px] border border-[#071631]/12 bg-white p-5 text-[#071631] sm:p-6">
+      <div className="rounded-2xl border border-[#E5DCCB] bg-gradient-to-b from-[#FFFFFF] to-[#FAF7F1] p-5 text-[#1A1D21] shadow-[0_18px_44px_-30px_rgba(44,35,22,0.18)] sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <form onSubmit={handleKeywordSubmit} className="flex flex-1 gap-2">
             <label htmlFor="properties-keyword-input" className="sr-only">
@@ -265,7 +265,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
             </label>
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#071631]/45"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1C1A17]/45"
                 aria-hidden="true"
               />
               <input
@@ -275,7 +275,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
                 type="search"
                 defaultValue={filters.q ?? ''}
                 placeholder="Search by residence name, city, or amenity (e.g., limestone, pool, Mayfair)..."
-                className="w-full rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/70 py-2.5 pl-10 pr-4 text-sm text-[#071631] placeholder:text-[#1C2430]/45 focus:border-[#071631] focus:outline-none"
+                className="w-full rounded-xl border border-[#E5DCCB] bg-[#FFFFFF] py-2.5 pl-10 pr-4 text-sm text-[#1A1D21] placeholder:text-[#5C564C]/65 focus:border-[#C5A876] focus:outline-none"
               />
             </div>
             <button type="submit" className={buttonVariants({ variant: 'primary', size: 'sm' })}>
@@ -300,7 +300,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
             <div className="flex items-center gap-2">
               <label
                 htmlFor="sort-select"
-                className="text-[11px] uppercase tracking-[0.16em] text-[#1C2430]/65"
+                className="text-[11px] uppercase tracking-[0.16em] text-[#5E564B]/65"
               >
                 Sort
               </label>
@@ -310,7 +310,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
                 onChange={(event) =>
                   navigateWith({ sort: event.target.value as PropertySortOption })
                 }
-                className="rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/70 px-3 py-2 text-xs font-medium text-[#071631] focus:border-[#071631] focus:outline-none"
+                className="rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/70 px-3 py-2 text-xs font-medium text-[#1C1A17] focus:border-[#D5C9B5] focus:outline-none"
               >
                 {Object.entries(SORT_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -321,7 +321,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
             </div>
 
             <div
-              className="inline-flex rounded-[2px] border border-[#071631]/16 bg-[#F6F3EC]/75 p-0.5"
+              className="inline-flex rounded-2xl border border-[#D5C9B5]/16 bg-[#F6F2EA]/75 p-0.5"
               role="group"
               aria-label="Layout view mode"
             >
@@ -335,10 +335,10 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
                     aria-pressed={active}
                     aria-label={mode === 'grid' ? 'Grid view' : 'List view'}
                     className={cn(
-                      'flex h-8 w-8 items-center justify-center rounded-[2px] transition-colors',
+                      'flex h-8 w-8 items-center justify-center rounded-2xl transition-colors',
                       active
-                        ? 'bg-[#071631] text-[#F6F3EC]'
-                        : 'text-[#071631]/65 hover:text-[#071631]',
+                        ? 'bg-[#221F1B] text-[#F6F2EA]'
+                        : 'text-[#1C1A17]/65 hover:text-[#1C1A17]',
                     )}
                   >
                     {mode === 'grid' ? (
@@ -353,14 +353,14 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
           </div>
         </div>
 
-        <div className="mt-5 hidden border-t border-[#071631]/10 pt-5 lg:block">
+        <div className="mt-5 hidden border-t border-[#D5C9B5]/10 pt-5 lg:block">
           {filterSelectControls}
         </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-[#1C2430]/75">
-          Showing <span className="font-semibold text-[#071631]">{totalResults}</span>{' '}
+        <p className="text-sm text-[#5E564B]/75">
+          Showing <span className="font-semibold text-[#1C1A17]">{totalResults}</span>{' '}
           {totalResults === 1 ? 'demonstration residence' : 'demonstration residences'}
         </p>
 
@@ -371,16 +371,16 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
                 key={chip.label}
                 type="button"
                 onClick={chip.onClear}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#071631]/20 bg-white px-3 py-1 text-[11px] font-medium text-[#071631] transition-colors hover:border-[#071631]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D5C9B5]/20 bg-white px-3 py-1 text-[11px] font-medium text-[#1C1A17] transition-colors hover:border-[#D5C9B5]"
               >
                 <span>{chip.label}</span>
-                <X className="h-3 w-3 text-[#8F563D]" aria-hidden="true" />
+                <X className="h-3 w-3 text-[#86693B]" aria-hidden="true" />
               </button>
             ))}
             <button
               type="button"
               onClick={() => router.push('/properties')}
-              className="px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#071631]/75 underline underline-offset-4 hover:text-[#071631]"
+              className="px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1C1A17]/75 underline underline-offset-4 hover:text-[#1C1A17]"
             >
               Clear All
             </button>
@@ -394,7 +394,7 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0E1217]/75 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-0 z-50 bg-[#1C1A17]/75 backdrop-blur-[2px] lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Filter properties"
@@ -405,16 +405,16 @@ export function PropertiesExplorer({ filters, totalResults, locations }: Propert
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-[4px] bg-[#F6F3EC] p-6 text-[#071631] shadow-2xl"
+              className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-[4px] bg-[#F6F2EA] p-6 text-[#1C1A17] shadow-2xl"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="mb-5 flex items-center justify-between border-b border-[#071631]/12 pb-4">
-                <h2 className="font-serif text-2xl font-medium text-[#071631]">Refine Portfolio</h2>
+              <div className="mb-5 flex items-center justify-between border-b border-[#D5C9B5]/12 pb-4">
+                <h2 className="font-serif text-2xl font-medium text-[#1C1A17]">Refine Portfolio</h2>
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close filters"
-                  className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#071631]/20 text-[#071631] hover:bg-[#EFECE4]"
+                  className="flex h-9 w-9 items-center justify-center rounded-2xl border border-[#D5C9B5]/20 text-[#1C1A17] hover:bg-[#EFE9DD]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>

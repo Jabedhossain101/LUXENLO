@@ -54,7 +54,7 @@ export function PropertyGallery({ images, title }: PropertyLightboxProps) {
         <button
           type="button"
           onClick={() => setActiveIndex(0)}
-          className="group relative aspect-[16/10] overflow-hidden rounded-[2px] border border-[#D69B7E]/25 bg-[#0D2042] text-left lg:col-span-8"
+          className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#C5A876]/25 bg-[#0D2042] text-left lg:col-span-8"
           aria-label={`Open full-screen gallery for ${title}`}
         >
           <Image
@@ -65,8 +65,8 @@ export function PropertyGallery({ images, title }: PropertyLightboxProps) {
             sizes="(max-width: 1024px) 100vw, 66vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
           />
-          <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-[2px] border border-[#D69B7E]/35 bg-[#071631]/85 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F6F3EC] backdrop-blur-sm">
-            <Expand className="h-3.5 w-3.5 text-[#D69B7E]" aria-hidden="true" />
+          <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-2xl border border-[#C5A876]/35 bg-[#221F1B]/85 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F6F2EA] backdrop-blur-sm">
+            <Expand className="h-3.5 w-3.5 text-[#C5A876]" aria-hidden="true" />
             View Gallery ({images.length})
           </span>
         </button>
@@ -77,7 +77,7 @@ export function PropertyGallery({ images, title }: PropertyLightboxProps) {
               key={`${image.src}-${idx}`}
               type="button"
               onClick={() => setActiveIndex(idx + 1)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-[2px] border border-[#D69B7E]/25 bg-[#0D2042] text-left lg:aspect-auto lg:h-full"
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#C5A876]/25 bg-[#0D2042] text-left lg:aspect-auto lg:h-full"
               aria-label={`Inspect image ${idx + 2}: ${image.caption}`}
             >
               <Image
@@ -99,20 +99,20 @@ export function PropertyGallery({ images, title }: PropertyLightboxProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[60] flex flex-col justify-between bg-[#071631]/95 p-4 text-[#F6F3EC] sm:p-8"
+            className="fixed inset-0 z-[60] flex flex-col justify-between bg-[#221F1B]/95 p-4 text-[#F6F2EA] sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={`${title} image gallery`}
           >
             <div className="flex items-center justify-between">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#D69B7E]">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#C5A876]">
                 {activeIndex + 1} / {images.length} — {title}
               </p>
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close image gallery"
-                className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#D69B7E]/40 text-[#F6F3EC] hover:border-[#D69B7E] hover:bg-[#122B57]"
+                className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#C5A876]/40 text-[#F6F2EA] hover:border-[#C5A876] hover:bg-[#122B57]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -129,13 +129,13 @@ export function PropertyGallery({ images, title }: PropertyLightboxProps) {
             </div>
 
             <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <p className="text-sm text-[#F6F3EC]/85">{activeImage.caption}</p>
+              <p className="text-sm text-[#F6F2EA]/85">{activeImage.caption}</p>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous image"
-                  className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#D69B7E]/40 text-[#F6F3EC] hover:border-[#D69B7E] hover:bg-[#122B57]"
+                  className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#C5A876]/40 text-[#F6F2EA] hover:border-[#C5A876] hover:bg-[#122B57]"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -143,7 +143,7 @@ export function PropertyGallery({ images, title }: PropertyLightboxProps) {
                   type="button"
                   onClick={showNext}
                   aria-label="Next image"
-                  className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#D69B7E]/40 text-[#F6F3EC] hover:border-[#D69B7E] hover:bg-[#122B57]"
+                  className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#C5A876]/40 text-[#F6F2EA] hover:border-[#C5A876] hover:bg-[#122B57]"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>

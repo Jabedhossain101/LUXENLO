@@ -1,59 +1,65 @@
 @import 'tailwindcss';
-/* Resolves from apps/web/src/app → <repo>/packages/ui/src. The previous path
-   (../../../packages/ui/src) pointed at apps/packages and silently dropped every
-   utility class used only inside @luxenlo/ui (e.g. button px-8 / py-4). */
+/* Resolves from apps/web/src/app → <repo>/packages/ui/src so Tailwind v4 scans shared UI utilities. */
 @source '../../../../packages/ui/src';
 
 :root {
-  /* Luxenlo Royal Navy & Rose-Gold Architectural Palette */
-  --lux-midnight: #071631;
-  --lux-midnight-soft: #0d2042;
-  --lux-mediterranean: #122b57;
-  --lux-mediterranean-deep: #0a1a38;
-  --lux-coastal: #193663;
-  --lux-coastal-soft: #10254a;
-  --lux-ivory: #f6f3ec;
-  --lux-ivory-muted: #e9e3d8;
-  --lux-champagne: #d69b7e;
-  --lux-champagne-light: #e5b39a;
-  --lux-gold-ink: #8f563d; /* WCAG AA on light ivory */
-  --lux-emerald: #071631;
-  --lux-emerald-hover: #0f264f;
+  /* ==========================================================================
+     LUXENLO — UNIFIED LIGHT LUXURY CREAM / IVORY DESIGN SYSTEM
+     Warm Cream Canvas, Pure White & Soft Ivory Cards, Travertine Sand Bands,
+     Warm Charcoal Typography, Muted Taupe Secondary Ink, & Champagne Gold.
+     ========================================================================== */
+
+  /* Core Light Luxury Surfaces */
+  --surface-cream: #f6f2ea;
+  --surface-ivory: #faf7f1;
+  --surface-white: #ffffff;
+  --surface-sand: #efe9dd;
+  --surface-espresso: #221f1b;
+
+  /* Core Inks (WCAG AA on Cream, Ivory, & White) */
+  --ink-primary: #1c1a17;
+  --ink-heading: #1c1a17;
+  --ink-secondary: #5e564b;
+  --ink-muted: #7b7265;
+  --ink-inverse: #faf7f1;
+  --ink-inverse-secondary: rgba(250, 247, 241, 0.8);
+
+  /* Core Accents */
+  --accent-champagne: #c5a876;
+  --accent-champagne-light: #d9c297;
+  --accent-bronze: #86693b; /* WCAG AA (>4.8:1) on Cream & White */
+
+  /* Subtle Warm Beige Borders & Soft Elevations */
+  --border-beige: #e5ddd0;
+  --border-beige-strong: #d5c9b5;
+  --border-gold: rgba(197, 168, 118, 0.55);
+  --shadow-soft: 0 18px 44px -28px rgba(44, 35, 22, 0.16);
+  --shadow-hover:
+    0 26px 60px -22px rgba(134, 105, 59, 0.24), 0 0 28px -8px rgba(197, 168, 118, 0.34);
 
   /* Semantic Aliases */
-  --lux-primary: #071631;
-  --lux-primary-hover: #122b57;
-  --lux-primary-deep: #040e21;
-  --lux-accent: #d69b7e;
-  --lux-accent-strong: #c68566;
-  --lux-bg: #f6f3ec;
-  --lux-surface: #ffffff;
-  --lux-surface-muted: #efece4;
-  --lux-dark: #0e1217;
-  --lux-dark-surface: #151b22;
+  --lux-bg: var(--surface-cream);
+  --lux-surface: var(--surface-white);
+  --lux-surface-muted: var(--surface-sand);
+  --lux-primary: var(--surface-espresso);
+  --lux-primary-hover: #342f28;
+  --lux-accent: var(--accent-champagne);
+  --lux-accent-strong: var(--accent-bronze);
+  --lux-gold-ink: var(--accent-bronze);
+  --lux-ink: var(--ink-primary);
+  --lux-ink-secondary: var(--ink-secondary);
+  --lux-ink-muted: var(--ink-muted);
+  --lux-border: var(--border-beige);
+  --lux-border-strong: var(--border-beige-strong);
+  --lux-border-gold: var(--border-gold);
 
-  /* Ink */
-  --lux-ink: #071631;
-  --lux-ink-secondary: rgba(28, 36, 48, 0.78);
-  --lux-ink-muted: rgba(28, 36, 48, 0.6);
-  --lux-border: rgba(7, 22, 49, 0.12);
-  --lux-border-strong: rgba(7, 22, 49, 0.25);
-  --lux-border-gold: rgba(214, 155, 126, 0.48);
-
-  /* Radii / shadow */
-  --lux-radius-none: 0px;
-  --lux-radius-xs: 2px;
-  --lux-radius-sm: 4px;
-  --lux-shadow-subtle: 0 18px 46px -24px rgba(2, 8, 20, 0.55);
-  --lux-shadow-elevated: 0 42px 84px -32px rgba(2, 8, 20, 0.72);
-
-  /* Layout */
-  --lux-container: 90rem;
+  /* Layout Rhythm */
+  --lux-container: 88rem;
   --lux-gutter: clamp(1.25rem, 0.5rem + 3vw, 4rem);
-  --lux-section: clamp(5rem, 3rem + 7.5vw, 10.5rem);
+  --lux-section: clamp(4.5rem, 2.8rem + 6vw, 8.75rem);
   --lux-header-h: 5.5rem;
 
-  /* Motion */
+  /* Motion Curves */
   --lux-duration-fast: 180ms;
   --lux-duration-base: 340ms;
   --lux-duration-editorial: 950ms;
@@ -68,26 +74,26 @@
 }
 
 @theme inline {
-  --color-lux-midnight: #071631;
-  --color-lux-mediterranean: #122b57;
-  --color-lux-coastal: #193663;
-  --color-lux-ivory: #f6f3ec;
-  --color-lux-champagne: #d69b7e;
-  --color-lux-emerald: #071631;
+  --color-lux-cream: #f6f2ea;
+  --color-lux-ivory: #faf7f1;
+  --color-lux-white: #ffffff;
+  --color-lux-sand: #efe9dd;
+  --color-lux-espresso: #221f1b;
+  --color-lux-charcoal: #1c1a17;
+  --color-lux-taupe: #5e564b;
+  --color-lux-champagne: #c5a876;
+  --color-lux-champagne-light: #d9c297;
+  --color-lux-bronze: #86693b;
+  --color-lux-beige: #e5ddd0;
 
-  --color-lux-obsidian: #0e1217;
-  --color-lux-stone: #efece4;
-
-  --color-lux-primary: #071631;
-  --color-lux-primary-hover: #122b57;
-  --color-lux-accent: #d69b7e;
-  --color-lux-accent-strong: #c68566;
-  --color-lux-gold-ink: #8f563d;
-  --color-lux-bg: #f6f3ec;
+  --color-lux-primary: #221f1b;
+  --color-lux-primary-hover: #342f28;
+  --color-lux-accent: #c5a876;
+  --color-lux-accent-strong: #86693b;
+  --color-lux-gold-ink: #86693b;
+  --color-lux-bg: #f6f2ea;
   --color-lux-surface: #ffffff;
-  --color-lux-surface-muted: #efece4;
-  --color-lux-dark: #0e1217;
-  --color-lux-dark-surface: #151b22;
+  --color-lux-surface-muted: #efe9dd;
 
   --font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -95,56 +101,62 @@
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
-
   --breakpoint-xs: 30rem;
 }
 
-/* ---------- Fluid Editorial Typography ---------- */
+/* ---------- Fluid Architectural Typography ---------- */
+@utility type-hero {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 1.5rem + 4.4vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
 @utility type-monument {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3.15rem, 1.2rem + 8.6vw, 9.75rem);
-  line-height: 0.9;
+  font-size: clamp(2.85rem, 1.2rem + 7.2vw, 8.25rem);
+  line-height: 0.92;
   letter-spacing: 0.08em;
 }
 @utility type-display {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.25rem, 1.1rem + 5.6vw, 6.75rem);
-  line-height: 0.96;
+  font-size: clamp(2.25rem, 1.1rem + 4.4vw, 5.25rem);
+  line-height: 0.98;
   letter-spacing: -0.02em;
 }
 @utility type-script {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.15rem, 1.3rem + 2.8vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.95rem, 1.25rem + 2.2vw, 3.6rem);
+  line-height: 1.08;
 }
 @utility type-title-xl {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2.35rem, 1.4rem + 3.6vw, 4.85rem);
-  line-height: 1.02;
+  font-size: clamp(2.2rem, 1.35rem + 3vw, 4.15rem);
+  line-height: 1.05;
   letter-spacing: -0.018em;
 }
 @utility type-title-lg {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(2rem, 1.35rem + 2.4vw, 3.6rem);
-  line-height: 1.06;
+  font-size: clamp(1.85rem, 1.3rem + 2vw, 3.1rem);
+  line-height: 1.08;
   letter-spacing: -0.014em;
 }
 @utility type-title-md {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(1.65rem, 1.25rem + 1.2vw, 2.35rem);
-  line-height: 1.12;
+  font-size: clamp(1.5rem, 1.2rem + 0.95vw, 2.15rem);
+  line-height: 1.14;
   letter-spacing: -0.01em;
 }
 @utility type-title-sm {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+  font-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.65rem);
   line-height: 1.18;
 }
 @utility type-eyebrow {
@@ -152,17 +164,17 @@
   font-weight: 600;
   font-size: 0.6875rem;
   line-height: 1.2;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 @utility type-lead {
   font-family: var(--font-sans);
-  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.18rem);
+  font-size: clamp(0.98rem, 0.93rem + 0.26vw, 1.12rem);
   line-height: 1.75;
 }
 @utility type-body {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   line-height: 1.75;
 }
 @utility type-caption {
@@ -184,15 +196,15 @@
 
 @layer base {
   html {
-    background-color: var(--lux-bg);
-    color: var(--lux-ink);
+    background-color: var(--surface-cream);
+    color: var(--ink-primary);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--lux-bg);
-    color: var(--lux-ink);
+    background-color: var(--surface-cream);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -205,30 +217,24 @@
   }
 
   ::selection {
-    background-color: var(--lux-primary);
-    color: var(--lux-bg);
+    background-color: var(--accent-champagne);
+    color: var(--ink-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--lux-accent-strong);
+    outline: 2px solid var(--accent-bronze);
     outline-offset: 3px;
   }
 
-  /* Native selects: default to light popup styling; dark hero selects opt into [color-scheme:dark] */
   select {
     color-scheme: light;
   }
 }
 
-/* ---------- Motion gate ----------
-   Elements that GSAP will animate carry [data-motion]. They are only hidden when
-   (a) the inline script in <head> confirmed JS is running AND the visitor has not
-   requested reduced motion (it adds .js to <html>), and (b) GSAP has not yet taken
-   over (it sets data-ready). If hydration never happens, the fallback animation
-   reveals everything after 3.5s, so content is never permanently hidden. */
+/* ---------- Deterministic Motion Gate ---------- */
 .js [data-motion]:not([data-ready]) {
   opacity: 0;
-  animation: lux-motion-fallback 0.6s var(--lux-ease) 3.5s forwards;
+  animation: lux-motion-fallback 0.6s var(--lux-ease) 3.2s forwards;
 }
 @keyframes lux-motion-fallback {
   to {
@@ -236,7 +242,6 @@
   }
 }
 
-/* Masked word reveal */
 .lux-word-mask {
   display: inline-block;
   overflow: hidden;
@@ -249,7 +254,6 @@
   will-change: transform;
 }
 
-/* Animated link underline */
 .lux-underline {
   position: relative;
 }
@@ -272,13 +276,12 @@
   transform-origin: left center;
 }
 
-/* Slow, continuous hero drift fallback used when GSAP is not driving the zoom */
 @keyframes lux-kenburns {
   from {
     transform: scale(1.02);
   }
   to {
-    transform: scale(1.12);
+    transform: scale(1.1);
   }
 }
 

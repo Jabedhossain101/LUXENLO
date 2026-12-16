@@ -19,10 +19,10 @@ export default function TermsPage() {
 
       <Container
         size="narrow"
-        className="mt-12 space-y-8 text-sm leading-relaxed text-[#1C2430]/82 sm:text-base"
+        className="mt-12 space-y-8 text-sm leading-relaxed text-[#5E564B]/82 sm:text-base"
       >
         <section className="space-y-3">
-          <h2 className="font-serif text-3xl font-medium text-[#071631]">
+          <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">
             1. Illustrative Portfolio Disclaimer
           </h2>
           <p>
@@ -34,7 +34,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-serif text-3xl font-medium text-[#071631]">
+          <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">
             2. Intellectual Property
           </h2>
           <p>
@@ -44,7 +44,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-serif text-3xl font-medium text-[#071631]">
+          <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">
             3. Platform Availability
           </h2>
           <p>

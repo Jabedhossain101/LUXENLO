@@ -31,28 +31,28 @@ export default async function AgentsPage() {
           {agents.map((agent) => (
             <article
               key={agent.id}
-              className="flex flex-col overflow-hidden rounded-[2px] border border-[#071631]/12 bg-white text-[#071631]"
+              className="flex flex-col overflow-hidden rounded-2xl border border-[#D5C9B5]/12 bg-white text-[#1C1A17]"
             >
-              <div className="relative aspect-[3/4] overflow-hidden bg-[#071631]">
+              <div className="relative aspect-[3/4] overflow-hidden bg-[#221F1B]">
                 <AdvisorMonogram name={agent.name} location={agent.location} />
               </div>
 
               <div className="flex flex-1 flex-col justify-between space-y-5 p-7">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8F563D]">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#86693B]">
                       <MapPin className="h-3 w-3" aria-hidden="true" />
                       {agent.location}
                     </span>
                     <Badge variant="subtle">Demo</Badge>
                   </div>
-                  <h2 className="font-serif text-3xl font-medium text-[#071631]">{agent.name}</h2>
-                  <p className="text-xs font-medium text-[#071631]/85">{agent.roleTitle}</p>
-                  <p className="text-sm leading-relaxed text-[#1C2430]/75">
+                  <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">{agent.name}</h2>
+                  <p className="text-xs font-medium text-[#1C1A17]/85">{agent.roleTitle}</p>
+                  <p className="text-sm leading-relaxed text-[#5E564B]/75">
                     {agent.specialization}
                   </p>
-                  <p className="inline-flex items-center gap-1.5 text-xs text-[#1C2430]/65">
-                    <Globe2 className="h-3.5 w-3.5 text-[#8F563D]" aria-hidden="true" />
+                  <p className="inline-flex items-center gap-1.5 text-xs text-[#5E564B]/65">
+                    <Globe2 className="h-3.5 w-3.5 text-[#86693B]" aria-hidden="true" />
                     {agent.languages.join(' · ')}
                   </p>
                 </div>

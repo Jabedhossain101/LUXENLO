@@ -31,61 +31,32 @@ export default async function PricingPage() {
             <div
               key={tier.id}
               className={cn(
-                'flex min-w-0 flex-col justify-between rounded-[2px] border p-6 sm:p-9',
+                'flex min-w-0 flex-col justify-between rounded-2xl border p-6 transition-all duration-300 sm:p-9',
                 tier.highlighted
-                  ? 'border-[#D69B7E]/70 bg-[#071631] text-[#F6F3EC]'
-                  : 'border-[#071631]/12 bg-white text-[#071631]',
+                  ? 'border-[#C5A876] bg-gradient-to-b from-[#FAF7F1] to-[#EFE8D9] text-[#1C1A17] shadow-[0_26px_60px_-22px_rgba(134,105,59,0.24)]'
+                  : 'border-[#E5DDD0] bg-[#FFFFFF] text-[#1C1A17] shadow-[0_18px_44px_-28px_rgba(44,35,22,0.14)]',
               )}
             >
               <div className="space-y-6">
                 <div className="space-y-2">
                   <Badge variant={tier.highlighted ? 'gold' : 'subtle'}>{tier.eyebrow}</Badge>
-                  <h2
-                    className={cn(
-                      'pt-2 font-serif text-3xl font-medium',
-                      tier.highlighted ? 'text-[#F6F3EC]' : 'text-[#071631]',
-                    )}
-                  >
+                  <h2 className="pt-2 font-serif text-3xl font-medium text-[#1C1A17]">
                     {tier.name}
                   </h2>
-                  <p
-                    className={cn(
-                      'font-serif text-2xl font-medium',
-                      tier.highlighted ? 'text-[#D69B7E]' : 'text-[#8F563D]',
-                    )}
-                  >
+                  <p className="font-serif text-2xl font-semibold text-[#86693B]">
                     {tier.priceMonthly}
                   </p>
-                  <p
-                    className={cn(
-                      'text-sm leading-relaxed',
-                      tier.highlighted ? 'text-[#F6F3EC]/78' : 'text-[#1C2430]/75',
-                    )}
-                  >
-                    {tier.description}
-                  </p>
+                  <p className="text-sm leading-relaxed text-[#5E564B]">{tier.description}</p>
                 </div>
 
-                <ul
-                  className={cn(
-                    'space-y-3 border-t pt-6 text-sm',
-                    tier.highlighted ? 'border-[#D69B7E]/20' : 'border-[#071631]/10',
-                  )}
-                >
+                <ul className="space-y-3 border-t border-[#E5DDD0] pt-6 text-sm">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3">
                       <Check
-                        className={cn(
-                          'mt-0.5 h-4 w-4 shrink-0',
-                          tier.highlighted ? 'text-[#D69B7E]' : 'text-[#8F563D]',
-                        )}
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#86693B]"
                         aria-hidden="true"
                       />
-                      <span
-                        className={tier.highlighted ? 'text-[#F6F3EC]/85' : 'text-[#1C2430]/82'}
-                      >
-                        {feature}
-                      </span>
+                      <span className="text-[#5E564B]">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -95,7 +66,7 @@ export default async function PricingPage() {
                 <Link
                   href="/contact?topic=agency-partnership"
                   className={buttonVariants({
-                    variant: tier.highlighted ? 'secondary' : 'primary',
+                    variant: tier.highlighted ? 'secondary' : 'outline',
                     size: 'md',
                     className:
                       'w-full whitespace-normal px-5 text-center sm:whitespace-nowrap sm:px-8',
@@ -108,12 +79,12 @@ export default async function PricingPage() {
           ))}
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 rounded-[2px] border border-[#071631]/12 bg-[#EFECE4] p-8 text-[#071631] sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#D5C9B5]/12 bg-[#EFE9DD] p-8 text-[#1C1A17] sm:flex-row sm:items-center">
           <div className="space-y-1">
-            <h3 className="font-serif text-2xl font-medium text-[#071631]">
+            <h3 className="font-serif text-2xl font-medium text-[#1C1A17]">
               Questions about multi-tenant isolation or roadmap timing?
             </h3>
-            <p className="text-sm text-[#1C2430]/75">
+            <p className="text-sm text-[#5E564B]/75">
               Review our technical architecture FAQ or reach our team directly.
             </p>
           </div>

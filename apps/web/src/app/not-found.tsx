@@ -3,11 +3,11 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[78vh] items-center bg-[#071631] py-32 text-[#F6F3EC]">
+    <div className="flex min-h-[78vh] items-center bg-[#221F1B] py-32 text-[#F6F2EA]">
       <Container size="narrow" className="space-y-7 text-center">
         <Badge variant="gold">404 · Page Not Found</Badge>
-        <h1 className="type-title-xl text-[#F6F3EC]">This Residence Could Not Be Located.</h1>
-        <p className="type-lead mx-auto max-w-lg text-[#F6F3EC]/72">
+        <h1 className="type-title-xl text-[#F6F2EA]">This Residence Could Not Be Located.</h1>
+        <p className="type-lead mx-auto max-w-lg text-[#F6F2EA]/72">
           The address or dossier you requested may have moved or does not exist in our curated
           collection.
         </p>

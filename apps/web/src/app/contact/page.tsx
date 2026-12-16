@@ -45,27 +45,27 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-4">
-            <div className="space-y-6 rounded-[2px] border border-[#D69B7E]/28 bg-[#0E1217] p-8 text-[#F6F3EC]">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D69B7E]">
+            <div className="space-y-6 rounded-2xl border border-[#C5A876]/28 bg-[#1C1A17] p-8 text-[#F6F2EA]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C5A876]">
                 International Desk (Demo)
               </p>
-              <h2 className="font-serif text-3xl font-medium text-[#F6F3EC]">Quiet Discretion</h2>
-              <p className="text-sm leading-relaxed text-[#F6F3EC]/78">
+              <h2 className="font-serif text-3xl font-medium text-[#F6F2EA]">Quiet Discretion</h2>
+              <p className="text-sm leading-relaxed text-[#F6F2EA]/78">
                 Luxenlo is built to route every buyer, tenant, and brokerage inquiry directly to the
                 responsible workspace with full auditability.
               </p>
 
-              <div className="space-y-4 border-t border-[#D69B7E]/20 pt-5 text-sm">
-                <p className="flex items-center gap-3 text-[#F6F3EC]/85">
-                  <Mail className="h-4 w-4 text-[#D69B7E]" aria-hidden="true" />
+              <div className="space-y-4 border-t border-[#C5A876]/20 pt-5 text-sm">
+                <p className="flex items-center gap-3 text-[#F6F2EA]/85">
+                  <Mail className="h-4 w-4 text-[#C5A876]" aria-hidden="true" />
                   concierge@demo.luxenlo.example
                 </p>
-                <p className="flex items-center gap-3 text-[#F6F3EC]/85">
-                  <Globe2 className="h-4 w-4 text-[#D69B7E]" aria-hidden="true" />
+                <p className="flex items-center gap-3 text-[#F6F2EA]/85">
+                  <Globe2 className="h-4 w-4 text-[#C5A876]" aria-hidden="true" />
                   Europe · UK · Switzerland · UAE
                 </p>
-                <p className="flex items-center gap-3 text-[#F6F3EC]/85">
-                  <Clock className="h-4 w-4 text-[#D69B7E]" aria-hidden="true" />
+                <p className="flex items-center gap-3 text-[#F6F2EA]/85">
+                  <Clock className="h-4 w-4 text-[#C5A876]" aria-hidden="true" />
                   Phase 02 Demonstration Mode
                 </p>
               </div>

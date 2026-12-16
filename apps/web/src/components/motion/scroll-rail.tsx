@@ -42,16 +42,16 @@ export function ScrollRail() {
       aria-hidden="true"
       className="pointer-events-none fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-4 mix-blend-difference xl:flex"
     >
-      <span className="font-sans text-[10px] font-semibold tabular-nums tracking-[0.22em] text-[#F6F3EC]">
+      <span className="font-sans text-[10px] font-semibold tabular-nums tracking-[0.22em] text-[#F7F4EE]">
         {String(percent).padStart(2, '0')}
       </span>
-      <div className="relative h-28 w-px overflow-hidden bg-[#F6F3EC]/25">
+      <div className="relative h-28 w-px overflow-hidden bg-[#F7F4EE]/25">
         <div
-          className="absolute inset-x-0 top-0 origin-top bg-[#D69B7E] transition-transform duration-150"
+          className="absolute inset-x-0 top-0 origin-top bg-[#C8AE82] transition-transform duration-150"
           style={{ height: '100%', transform: `scaleY(${Math.max(0.06, percent / 100)})` }}
         />
       </div>
-      <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#F6F3EC]/80 [writing-mode:vertical-rl]">
+      <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-[#F7F4EE]/80 [writing-mode:vertical-rl]">
         Scroll
       </span>
     </aside>

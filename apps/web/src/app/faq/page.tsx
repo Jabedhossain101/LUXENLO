@@ -26,12 +26,12 @@ export default async function FaqPage() {
       <Container size="narrow" className="mt-12 space-y-12">
         <FaqAccordion groups={groups} />
 
-        <div className="flex flex-col items-start justify-between gap-4 rounded-[2px] border border-[#D69B7E]/30 bg-[#071631] p-8 text-[#F6F3EC] sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#C5A876]/30 bg-[#221F1B] p-8 text-[#F6F2EA] sm:flex-row sm:items-center">
           <div className="space-y-1">
-            <h2 className="font-serif text-2xl font-medium text-[#F6F3EC]">
+            <h2 className="font-serif text-2xl font-medium text-[#F6F2EA]">
               Have a specific question?
             </h2>
-            <p className="text-xs text-[#F6F3EC]/75">
+            <p className="text-xs text-[#F6F2EA]/75">
               Reach our demonstration desk via the contact page.
             </p>
           </div>

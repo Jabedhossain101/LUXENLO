@@ -19,10 +19,10 @@ export default function PrivacyPage() {
 
       <Container
         size="narrow"
-        className="mt-12 space-y-8 text-sm leading-relaxed text-[#1C2430]/82 sm:text-base"
+        className="mt-12 space-y-8 text-sm leading-relaxed text-[#5E564B]/82 sm:text-base"
       >
         <section className="space-y-3">
-          <h2 className="font-serif text-3xl font-medium text-[#071631]">
+          <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">
             1. Pre-Launch Demonstration Scope
           </h2>
           <p>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-serif text-3xl font-medium text-[#071631]">
+          <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">
             2. Local Browser Shortlist
           </h2>
           <p>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-serif text-3xl font-medium text-[#071631]">
+          <h2 className="font-serif text-3xl font-medium text-[#1C1A17]">
             3. Future Authenticated Phases
           </h2>
           <p>
