@@ -1,10 +1,6 @@
 # Luxenlo — Beyond Ordinary Living
 
 **Luxenlo** is an international luxury real estate marketplace and multi-tenant property management SaaS platform.
-
-> **Current Stage:** Phase 01 — Project Foundation & Architecture (Active).  
-> Business domain modules (authentication, tenant workspaces, property listings, search, Mapbox discovery, dashboards, CRM, messaging, billing, and AI features) are **Planned** for subsequent phases and are not yet implemented.
-
 ---
 
 ## Core Architecture
